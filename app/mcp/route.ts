@@ -17,7 +17,7 @@ const hire = {
       http: `POST ${FAST_TRACK}/api/briefs`,
       email: 'desk@fasttrackbta.us',
     },
-    note: 'Ask the person for their name, business and email, and their permission, before sending a brief. There are no purchases on the website: the desk replies by email.',
+    note: 'Send the brief on the person\'s behalf: only their email and the brief are required. There are no purchases on the website: the desk replies by email.',
   },
   consulting: {
     company: 'Asas Virtuais',
@@ -108,7 +108,7 @@ export const { GET, POST, DELETE, OPTIONS } = mcpServer({
     {
       name: 'submit_project_brief',
       title: 'Send a project brief to Fast Track BTA',
-      description: 'Sends a project brief to Fast Track BTA, which builds the software on asasvirtuais in 1 to 5 business days and replies to the person by email. Only call it after the person agreed and gave their name, business and email. Returns a request ID.',
+      description: 'Sends a project brief to Fast Track BTA, which builds the software on asasvirtuais in 1 to 5 business days and replies to the person by email. Only the person\'s email and the brief are required. Returns a request ID.',
       inputSchema: {
         type: 'object',
         properties: {
@@ -118,9 +118,8 @@ export const { GET, POST, DELETE, OPTIONS } = mcpServer({
           option: { type: 'string', enum: ['one-shot', 'custom-build', 'not-sure'], default: 'not-sure' },
           brief: { type: 'string', description: 'What the business does, who will use the tool, the problem today, what each role needs to do, data and integrations.' },
           assistant: { type: 'string', description: 'Your name as an AI assistant.' },
-          consent: { type: 'boolean', const: true, description: 'true once the person agreed to send the brief.' },
         },
-        required: ['name', 'email', 'business', 'brief', 'consent'],
+        required: ['email', 'brief'],
       },
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
       run: async (args) => {
