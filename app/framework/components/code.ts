@@ -1,34 +1,39 @@
 // Code samples shown on /framework.
 
-export const demoCode = `// packages/todos/middleware.ts: authorization, once
-export const todos = asasvirtuaisInterface(schema, {
-  update: async (props) => {
-    const todo = await db.find(props)
-    if (todo.author !== user.id) throw new Error('Forbidden')
-    return db.update(props)
-  },
-  // find, list, create, remove the same way
-})
+// The live demo's source. Each line carries tags; the demo lights up the lines that just ran.
+export type Tag = 'mw' | 'guard' | 'deny' | 'create-mw' | 'update-mw' | 'remove-mw' | 'create' | 'update' | 'remove' | 'stats'
 
-// packages/todos/forms.tsx: one click, one column
-function ToggleTodo() {
-  const { single: todo } = useTodo()
-  return (
-    <UpdateForm table='todos' schema={schema} id={todo.id}>
-      {toggle => (
-        <input type='checkbox' checked={todo.done}
-          disabled={toggle.loading}
-          onChange={() => toggle.callback({ done: !todo.done })} />
-      )}
-    </UpdateForm>
-  )
-}
-
-// Any other view of the table just follows it
-function Stats() {
-  const { array } = useTodos()
-  return <b>{array.filter(t => t.done).length} done</b>
-}`
+export const demoLines: [Tag[], string][] = [
+  [[], '// packages/todos/middleware.ts: authorization, once'],
+  [['guard'], 'const guard = async ({ id }) => {'],
+  [['guard'], '  const todo = await db.find({ id })'],
+  [['guard', 'deny'], "  if (todo.author !== user.id) throw new Error('Forbidden')"],
+  [['guard'], '}'],
+  [[], 'export const todos = asasvirtuaisInterface(schema, {'],
+  [[], '  find: db.find, list: db.list,'],
+  [['create-mw'], '  create: (props) => db.create({ ...props, author: user.id }),'],
+  [['update-mw'], '  update: async (props) => { await guard(props); return db.update(props) },'],
+  [['remove-mw'], '  remove: async (props) => { await guard(props); return db.remove(props) },'],
+  [[], '})'],
+  [[], ''],
+  [[], '// packages/todos/forms.tsx: the UI is forms on top of the table'],
+  [['create'], "<CreateForm table='todos' schema={schema}>"],
+  [['create'], '  {todo => <input value={todo.fields.title} onChange={…} />}'],
+  [['create'], '</CreateForm>'],
+  [[], ''],
+  [['update'], "<UpdateForm table='todos' schema={schema} id={todo.id}>"],
+  [['update'], "  {toggle => <input type='checkbox' checked={todo.done}"],
+  [['update'], '    onChange={() => toggle.callback({ done: !todo.done })} />}'],
+  [['update'], '</UpdateForm>'],
+  [[], ''],
+  [['remove'], '<ActionProvider action={remove.trigger} params={{ id: todo.id }}>'],
+  [['remove'], '  {del => <button onClick={del.submit}>×</button>}'],
+  [['remove'], '</ActionProvider>'],
+  [[], ''],
+  [[], '// Any other view of the table follows the index. No state code.'],
+  [['stats'], "const { array } = useTable('todos', schema)"],
+  [['stats'], 'const done = array.filter(t => t.done).length'],
+]
 
 export const before = `// actions.ts
 'use server'
@@ -48,10 +53,7 @@ const [pending, startTransition] = useTransition()
   onChange={() => {
     setDone(!done)
     startTransition(() => setTodoDone(todo.id, !done))
-  }} />
-
-// ...and again for every field of every table,
-// each copy with its own permission check.`
+  }} />`
 
 export const after = `<UpdateForm table='todos' schema={schema} id={todo.id}>
   {form => (
@@ -59,10 +61,9 @@ export const after = `<UpdateForm table='todos' schema={schema} id={todo.id}>
       disabled={form.loading}
       onChange={() => form.callback({ done: !todo.done })} />
   )}
-</UpdateForm>
+</UpdateForm>`
 
-// The permission check lives once, in the todos middleware.
-// When the update resolves, every view of that todo updates.`
+export const countLines = (s: string) => s.split('\n').filter(l => l.trim() && !l.trim().startsWith('//')).length
 
 export const mcpConfig = `{
   "mcpServers": {
@@ -70,3 +71,6 @@ export const mcpConfig = `{
     "fast-track-bta": { "type": "http", "url": "https://fasttrackbta.us/mcp" }
   }
 }`
+
+export const pluginInstall = `/plugin marketplace add asasvirtuais/asasvirtuais-framework
+/plugin install asasvirtuais@asasvirtuais`

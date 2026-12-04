@@ -17,8 +17,8 @@ export function SiteHeader({ current }: { current?: string }) {
         ))}
       </nav>
       <div className="sx-actions">
-        <a href={REPO} className="sx-ghost" target="_blank" rel="noreferrer">★ Star on GitHub</a>
-        <a href={FAST_TRACK} className="sx-solid" target="_blank" rel="noreferrer">Have it built →</a>
+        <a href={REPO} className="sx-ghost" target="_blank" rel="noreferrer">Star on GitHub</a>
+        <a href={FAST_TRACK} className="sx-solid" target="_blank" rel="noreferrer">Have it built</a>
       </div>
     </header>
   )

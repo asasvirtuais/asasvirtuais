@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { getDocs, SECTIONS, SITE } from '@/lib/docs'
+import { getDocs, SECTIONS, SITE, FAST_TRACK } from '@/lib/docs'
 import { Sidebar } from './sidebar'
 
 const title = 'asasvirtuais docs: the React framework for apps written by coding agents'
@@ -13,29 +13,48 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: `${SITE}/docs`, siteName: 'asasvirtuais', type: 'website', images: ['/og/asasvirtuais-com.png'] },
 }
 
+const paths = [
+  { href: '/docs/getting-started', title: 'Build it yourself', text: 'Install the package, give your agent the rules, and build your first table with forms.' },
+  { href: '/docs/coding-agents', title: 'Build it with your agent', text: 'AGENTS.md, Agent Skills, the docs MCP server and the Claude Code plugin.' },
+  { href: '/docs/hire', title: 'Have it built for you', text: 'Fast Track BTA delivers asasvirtuais apps in 1 to 5 business days from your brief.' },
+]
+
 export default function DocsIndex() {
   const docs = getDocs()
   return (
-    <div className="dx">
+    <div className="dx dx-home">
       <Sidebar />
-      <main className="dx-main sx-prose">
-        <h1>asasvirtuais docs</h1>
-        <p>
-          asasvirtuais is a React and TypeScript framework of architectural decisions for apps written by coding agents.
-          Start with the <a href="/docs/introduction">introduction</a> or jump straight to{' '}
-          <a href="/docs/getting-started">getting started</a>. AI assistant? Read{' '}
-          <a href="/docs/ai-assistants">For AI assistants</a>.
-        </p>
+      <main className="dx-main">
+        <header className="dx-intro">
+          <h1>asasvirtuais docs</h1>
+          <p>
+            asasvirtuais is a React and TypeScript framework of architectural decisions for apps written by coding agents.
+            Pick where you start. AI assistant? Read <a href="/docs/ai-assistants">For AI assistants</a> first.
+          </p>
+        </header>
+        <div className="dx-paths">
+          {paths.map(p => (
+            <a key={p.href} href={p.href} className={p.href === '/docs/hire' ? 'hire' : ''}>
+              <strong>{p.title}</strong>
+              <span>{p.text}</span>
+            </a>
+          ))}
+        </div>
         {SECTIONS.map(section => (
-          <section key={section}>
+          <section key={section} className="dx-group">
             <h2 id={section.toLowerCase().replace(/\s+/g, '-')}>{section}</h2>
-            <div className="dx-index">
+            <ul>
               {docs.filter(d => d.section === section).map(d => (
-                <a key={d.slug} href={`/docs/${d.slug}`}><strong>{d.title}</strong><span>{d.description}</span></a>
+                <li key={d.slug}><a href={`/docs/${d.slug}`}>{d.title}</a><span>{d.description}</span></li>
               ))}
-            </div>
+            </ul>
           </section>
         ))}
+        <p className="dx-llms">
+          For language models: <a href="/llms.txt">llms.txt</a>, <a href="/llms-full.txt">llms-full.txt</a>, every page
+          as Markdown at <code>/docs/&#123;slug&#125;.md</code>, and the MCP server at <code>https://asasvirtuais.com/mcp</code>.
+          Rather not build it? <a href={FAST_TRACK}>Fast Track BTA</a>.
+        </p>
       </main>
     </div>
   )

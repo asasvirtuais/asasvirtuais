@@ -1,6 +1,7 @@
 'use client'
 
 // A live asasvirtuais app: the real framework, an in-memory database, and a table middleware you can test.
+// The source beside it lights up the lines that just ran.
 import { useMemo, useRef, useState } from 'react'
 import { z } from 'zod'
 import { InterfaceProvider } from 'asasvirtuais/context'
@@ -9,12 +10,15 @@ import { useTable } from 'asasvirtuais/context'
 import { CreateForm, UpdateForm } from 'asasvirtuais/forms'
 import { ActionProvider } from 'asasvirtuais/action'
 import { asasvirtuaisInterface } from 'asasvirtuais/interface'
+import { demoLines, type Tag } from './code'
 
 const readable = z.object({ id: z.string(), title: z.string(), done: z.boolean(), author: z.string() })
 const writable = readable.pick({ title: true, done: true })
 const schema = { readable, writable }
 type Todo = z.infer<typeof readable>
 type Role = 'owner' | 'guest'
+type Op = 'create' | 'update' | 'remove'
+type Ran = { op: Op, ok: boolean, n: number, text: string }
 
 const seed: Todo[] = [
   { id: '1', title: 'Model the jobs table', done: true, author: 'owner' },
@@ -22,21 +26,27 @@ const seed: Todo[] = [
   { id: '3', title: 'Crew schedule view', done: false, author: 'owner' },
 ]
 
-type Log = { id: number, text: string, ok: boolean }
+const wait = () => new Promise(r => setTimeout(r, 200 + Math.random() * 160))
 
-const wait = () => new Promise(r => setTimeout(r, 220 + Math.random() * 180))
+function lit(ran: Ran | undefined): (tags: Tag[]) => '' | 'on' | 'deny' {
+  if (!ran) return () => ''
+  const on = new Set<Tag>([ran.op, `${ran.op}-mw` as Tag])
+  if (ran.op !== 'create') on.add('guard')
+  if (ran.ok) on.add('stats')
+  return tags => (!ran.ok && tags.includes('deny')) ? 'deny' : tags.some(t => on.has(t)) ? 'on' : ''
+}
 
 export function LiveDemo() {
   const [role, setRole] = useState<Role>('owner')
   const roleRef = useRef<Role>('owner')
   roleRef.current = role
-  const [log, setLog] = useState<Log[]>([])
+  const [ran, setRan] = useState<Ran>()
   const counter = useRef(0)
   const rows = useRef(new Map(seed.map(t => [t.id, t])))
 
   // app/actions.ts → packages/todos/middleware.ts → app/db.ts, in the browser.
   const actions = useMemo(() => {
-    const write = (text: string, ok: boolean) => setLog(l => [{ id: ++counter.current, text, ok }, ...l].slice(0, 7))
+    const report = (op: Op, ok: boolean, text: string) => setRan({ op, ok, text, n: ++counter.current })
     const db = {
       async find({ id }: { id: string }) { await wait(); const row = rows.current.get(id); if (!row) throw new Error('Not found'); return row },
       async list() { await wait(); return [...rows.current.values()] },
@@ -48,54 +58,57 @@ export function LiveDemo() {
       },
       async remove({ id }: { id: string }) { await wait(); const row = rows.current.get(id)!; rows.current.delete(id); return row },
     }
-    const guard = (op: string, id?: string) => {
+    const guard = (op: Op, id?: string) => {
       const row = id ? rows.current.get(id) : undefined
       const who = roleRef.current
       if (row && row.author !== who) {
-        write(`${op} todos/${id} · middleware: ${who} ✗ Forbidden`, false)
+        report(op, false, `${op} todos/${id} as ${who}: refused by the middleware`)
         throw new Error(`Forbidden: only the ${row.author} can ${op} this todo.`)
       }
-      write(`${op} todos${id ? `/${id}` : ''} · middleware: ${who} ✓`, true)
+      report(op, true, `${op} todos${id ? `/${id}` : ''} as ${who}: allowed, every view updated`)
     }
     return asasvirtuaisInterface(schema, {
       find: async props => db.find(props),
-      list: async props => db.list(),
+      list: async () => db.list(),
       create: async props => { guard('create'); return db.create(props as any) },
       update: async props => { guard('update', props.id); return db.update(props as any) },
       remove: async props => { guard('remove', props.id); return db.remove(props) },
     })
   }, [])
 
+  const state = lit(ran)
+
   return (
-    <div className="fw-demo">
-      <div className="fw-demo-bar">
-        <span className="dots"><i /><i /><i /></span>
-        <span className="url">todos.app — running asasvirtuais</span>
-        <div className="fw-role" role="group" aria-label="Signed in as">
-          <span>Signed in as</span>
-          {(['owner', 'guest'] as Role[]).map(r => (
-            <button key={r} aria-pressed={role === r} onClick={() => setRole(r)}>{r}</button>
-          ))}
+    <div className="fw-live">
+      <div className="fw-window">
+        <div className="fw-window-bar">
+          <span className="fw-url">todos.app</span>
+          <div className="fw-role" role="group" aria-label="Signed in as">
+            <span>Signed in as</span>
+            {(['owner', 'guest'] as Role[]).map(r => (
+              <button key={r} aria-pressed={role === r} onClick={() => setRole(r)}>{r}</button>
+            ))}
+          </div>
         </div>
-      </div>
-      <InterfaceProvider {...actions}>
-        <TableProvider table='todos' schema={schema} asAbove={Object.fromEntries(seed.map(t => [t.id, t]))}>
-          <div className="fw-demo-body">
-            <div className="fw-demo-app">
+        <InterfaceProvider {...actions}>
+          <TableProvider table='todos' schema={schema} asAbove={Object.fromEntries(seed.map(t => [t.id, t]))}>
+            <div className="fw-app">
+              <Stats />
               <CreateTodo />
               <Todos />
             </div>
-            <div className="fw-demo-side">
-              <Stats />
-              <div className="fw-log">
-                <div className="fw-log-title">CRUD → middleware</div>
-                {log.length === 0 && <div className="fw-log-empty">Add, check or delete a todo. Then switch to guest and try again.</div>}
-                {log.map(l => <div key={l.id} className={l.ok ? 'ok' : 'no'}>{l.text}</div>)}
-              </div>
-            </div>
-          </div>
-        </TableProvider>
-      </InterfaceProvider>
+          </TableProvider>
+        </InterfaceProvider>
+        <p className={`fw-status ${ran ? (ran.ok ? 'ok' : 'no') : ''}`} aria-live="polite" key={ran?.n}>
+          {ran ? ran.text : 'Check a todo, add one, or delete one. Then sign in as guest and try the owner’s todos.'}
+        </p>
+      </div>
+
+      <pre className="fw-source" aria-label="Source of this demo"><code>
+        {demoLines.map(([tags, line], i) => (
+          <span key={i} className={`ln ${state(tags)}`}>{line || ' '}{'\n'}</span>
+        ))}
+      </code></pre>
     </div>
   )
 }
@@ -105,7 +118,7 @@ function CreateTodo() {
     <CreateForm table='todos' schema={schema} defaults={{ title: '', done: false }}>
       {todo => (
         <form className="fw-create" onSubmit={e => { e.preventDefault(); if (todo.fields.title.trim()) todo.callback(todo.fields).then(() => todo.setField('title', '')).catch(() => {}) }}>
-          <input placeholder='New todo…' value={todo.fields.title} onChange={e => todo.setField('title', e.target.value)} aria-label='New todo' />
+          <input id="fw-new-todo" placeholder='New todo' value={todo.fields.title} onChange={e => todo.setField('title', e.target.value)} aria-label='New todo' />
           <button disabled={todo.loading}>{todo.loading ? 'Adding…' : 'Add'}</button>
         </form>
       )}
@@ -122,6 +135,7 @@ function Todos() {
           {({ single }) => single ? <TodoItem /> : null}
         </SingleProvider>
       ))}
+      {array.length === 0 && <li className="fw-empty">No todos. Add one above.</li>}
     </ul>
   )
 }
@@ -157,11 +171,15 @@ function TodoItem() {
 function Stats() {
   const { array } = useTable('todos', schema)
   const done = array.filter(t => t.done).length
+  const pct = array.length ? Math.round((done / array.length) * 100) : 0
   return (
     <div className="fw-stats">
-      <div><b>{array.length - done}</b><span>open</span></div>
-      <div><b>{done}</b><span>done</span></div>
-      <div><b>{array.length ? Math.round((done / array.length) * 100) : 0}%</b><span>progress</span></div>
+      <div className="fw-stats-row">
+        <span><b>{array.length - done}</b> open</span>
+        <span><b>{done}</b> done</span>
+        <span className="pct"><b>{pct}%</b></span>
+      </div>
+      <div className="fw-meter" aria-hidden><i style={{ width: `${pct}%` }} /></div>
     </div>
   )
 }

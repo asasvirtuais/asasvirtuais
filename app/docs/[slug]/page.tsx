@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getDocs, getDoc, siteLinks, SITE, REPO, FAST_TRACK } from '@/lib/docs'
-import { Markdown } from '@/components/site/markdown'
+import { Markdown, headings } from '@/components/site/markdown'
 import { Sidebar } from '../sidebar'
+import { Toc } from '../toc'
 
 export const dynamicParams = false
 
@@ -74,7 +75,7 @@ export default async function DocPage({ params }: { params: Promise<{ slug: stri
               <strong>Want this built for you?</strong>
               <p>Fast Track BTA, our specialized partner, delivers asasvirtuais apps in 1 to 5 business days.</p>
             </div>
-            <a className="sx-btn" href={FAST_TRACK}>Send your brief →</a>
+            <a className="sx-btn" href={FAST_TRACK}>Send your brief</a>
           </aside>
         )}
 
@@ -90,6 +91,7 @@ export default async function DocPage({ params }: { params: Promise<{ slug: stri
           <a href="/docs/support">Support the project</a>
         </div>
       </main>
+      <Toc items={headings(doc.markdown)} />
     </div>
   )
 }
