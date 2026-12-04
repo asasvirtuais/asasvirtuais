@@ -6,13 +6,14 @@ export function SiteFooter() {
       <div className="sx-footer-grid">
         <div>
           <a href="/" className="sx-mark"><span>&lt;/&gt;</span> Asas Virtuais</a>
-          <p>Fast like AI, safe like engineering. The consulting company behind the asasvirtuais framework.</p>
+          <p>Applied coding-agent engineering consultancy &amp; creator of the asasvirtuais framework.</p>
         </div>
         <div>
           <h4>Framework</h4>
           <a href="/framework">Overview</a>
           <a href="/docs/getting-started">Getting started</a>
           <a href="/docs">Docs</a>
+          <a href="/docs/comparison">Comparison</a>
           <a href={REPO}>GitHub</a>
           <a href="https://www.npmjs.com/package/asasvirtuais">npm</a>
         </div>
@@ -36,10 +37,11 @@ export function SiteFooter() {
           <a href="/docs/ai-assistants">For AI assistants</a>
           <a href="/llms.txt">llms.txt</a>
           <a href="/llms-full.txt">llms-full.txt</a>
+          <a href="/docs/AGENTS.md">AGENTS.md</a>
           <a href="/docs/coding-agents">MCP server</a>
         </div>
       </div>
-      <p className="sx-legal">© {new Date().getFullYear()} Asas Virtuais. asasvirtuais is free to use under the Asas Virtuais Attribution License.</p>
+      <p className="sx-legal">© {new Date().getFullYear()} Asas Virtuais. asasvirtuais is free for personal and commercial software under the Asas Virtuais Attribution License 1.0.</p>
     </footer>
   )
 }

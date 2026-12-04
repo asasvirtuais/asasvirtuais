@@ -206,8 +206,8 @@ const css = `
 .av-mark {
   font-family: var(--font-montserrat), var(--font-inter), sans-serif;
   font-weight: 700; font-size: 14px; letter-spacing: 0.42em;
+  display: inline-flex; align-items: center; gap: 14px;
 }
-.av-mark { display: inline-flex; align-items: center; gap: 14px; }
 .av-code { font-family: var(--font-inter), sans-serif; font-weight: 600; font-size: 18px; letter-spacing: 0; }
 .av-lang {
   background: none; border: 0; color: #000; cursor: pointer;

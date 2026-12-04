@@ -1,4 +1,5 @@
-// A small, stateless MCP server over the Streamable HTTP transport (JSON responses, no sessions).
+// Stateless Model Context Protocol (MCP) server over Streamable HTTP (JSON-RPC 2.0, zero session overhead).
+// Supports Tools, Resources, and Prompts so coding agents and AI assistants can inspect, read, and execute workflows natively.
 // Spec: https://modelcontextprotocol.io/specification/2025-06-18/basic/transports
 
 export type Tool = {
@@ -8,6 +9,29 @@ export type Tool = {
   inputSchema: Record<string, unknown>
   annotations?: Record<string, unknown>
   run: (args: Record<string, unknown>, request: Request) => Promise<ToolResult>
+}
+
+export type Resource = {
+  uri: string
+  name: string
+  title?: string
+  description?: string
+  mimeType?: string
+  read: () => Promise<string> | string
+}
+
+export type PromptArg = {
+  name: string
+  description: string
+  required?: boolean
+}
+
+export type Prompt = {
+  name: string
+  title?: string
+  description: string
+  arguments?: PromptArg[]
+  render: (args: Record<string, string>) => { description?: string, messages: { role: 'user' | 'assistant', content: { type: 'text', text: string } }[] }
 }
 
 export type ToolResult = {
@@ -28,7 +52,9 @@ type Server = {
   version: string
   instructions: string
   tools: Tool[]
-  /** Shown to people and agents who open the endpoint in a browser. */
+  resources?: Resource[]
+  prompts?: Prompt[]
+  /** Shown to developers and agents opening the endpoint directly via HTTP GET. */
   about: Record<string, unknown>
 }
 
@@ -44,9 +70,12 @@ export const cors = {
 }
 
 export function mcpServer(server: Server) {
+  const resources = server.resources ?? []
+  const prompts = server.prompts ?? []
+
   async function handle(message: Message, request: Request) {
     const reply = (result: unknown) => ({ jsonrpc: '2.0', id: message.id, result })
-    const error = (code: number, text: string) => ({ jsonrpc: '2.0', id: message.id ?? null, error: { code, message: text } })
+    const error = (code: number, textMsg: string) => ({ jsonrpc: '2.0', id: message.id ?? null, error: { code, message: textMsg } })
 
     if (message?.jsonrpc !== '2.0' || typeof message.method !== 'string') return error(-32600, 'Invalid request')
     const isNotification = message.id === undefined || message.id === null
@@ -57,7 +86,11 @@ export function mcpServer(server: Server) {
         const asked = message.params?.protocolVersion
         return reply({
           protocolVersion: VERSIONS.includes(asked) ? asked : VERSIONS[0],
-          capabilities: { tools: { listChanged: false } },
+          capabilities: {
+            tools: { listChanged: false },
+            resources: { subscribe: false, listChanged: false },
+            prompts: { listChanged: false },
+          },
           serverInfo: { name: server.name, title: server.title, version: server.version },
           instructions: server.instructions,
         })
@@ -66,7 +99,7 @@ export function mcpServer(server: Server) {
         return reply({})
       case 'tools/list':
         return reply({
-          tools: server.tools.map(({ run, ...tool }) => tool),
+          tools: server.tools.map(({ run: _run, ...tool }) => tool),
         })
       case 'tools/call': {
         const tool = server.tools.find(t => t.name === message.params?.name)
@@ -78,9 +111,27 @@ export function mcpServer(server: Server) {
         }
       }
       case 'resources/list':
-        return reply({ resources: [] })
+        return reply({
+          resources: resources.map(({ read: _read, ...r }) => r),
+        })
+      case 'resources/read': {
+        const uri = String(message.params?.uri ?? '')
+        const res = resources.find(r => r.uri === uri)
+        if (!res) return error(-32602, `Unknown resource URI: ${uri}`)
+        const value = await res.read()
+        return reply({
+          contents: [{ uri: res.uri, mimeType: res.mimeType ?? 'text/markdown', text: value }],
+        })
+      }
       case 'prompts/list':
-        return reply({ prompts: [] })
+        return reply({
+          prompts: prompts.map(({ render: _render, ...p }) => p),
+        })
+      case 'prompts/get': {
+        const prompt = prompts.find(p => p.name === message.params?.name)
+        if (!prompt) return error(-32602, `Unknown prompt: ${message.params?.name}`)
+        return reply(prompt.render(message.params?.arguments ?? {}))
+      }
       default:
         return error(-32601, `Method not found: ${message.method}`)
     }
@@ -98,14 +149,21 @@ export function mcpServer(server: Server) {
     return Response.json(batch ? responses : responses[0], { headers: cors })
   }
 
-  // MCP clients that ask for an SSE stream get 405 (this server doesn't open one). Anyone else gets a description.
+  // MCP clients probing for an SSE stream get 405; browsers and HTTP discovery crawlers receive rich JSON metadata.
   async function GET(request: Request) {
     if (request.headers.get('accept')?.includes('text/event-stream'))
       return new Response(null, { status: 405, headers: { ...cors, Allow: 'POST' } })
     return Response.json({
       ...server.about,
-      mcp: { transport: 'streamable-http', endpoint: new URL(request.url).toString(), authentication: 'none' },
-      tools: server.tools.map(t => ({ name: t.name, description: t.description })),
+      mcp: {
+        transport: 'streamable-http',
+        endpoint: new URL(request.url).toString(),
+        authentication: 'none',
+        supportedProtocolVersions: VERSIONS,
+      },
+      tools: server.tools.map(t => ({ name: t.name, title: t.title, description: t.description })),
+      resources: resources.map(r => ({ uri: r.uri, name: r.name, mimeType: r.mimeType ?? 'text/markdown', description: r.description })),
+      prompts: prompts.map(p => ({ name: p.name, title: p.title, description: p.description, arguments: p.arguments })),
     }, { headers: cors })
   }
 

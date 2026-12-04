@@ -1,14 +1,39 @@
-import { getDocs, markdownLinks, getAgentsGuide, SITE } from '@/lib/docs'
+import { getDocs, markdownLinks, getAgentsGuide, SITE, REPO, FAST_TRACK, EMAIL } from '@/lib/docs'
 
 export const dynamic = 'force-static'
 
-// Every doc in one file, then the full agent rules.
+// Complete single-file corpus for high-context LLM ingestion, RAG pipelines, and coding agents.
 export function GET() {
   const docs = getDocs()
+  const toc = docs.map((d, i) => `${i + 1}. ${d.title} (${SITE}/docs/${d.slug}.md) — ${d.section}`).join('\n')
+
+  const header = `# asasvirtuais — Complete Technical Specification & Architecture Corpus
+
+> Deterministic, feature-driven (FDD) React 19 and TypeScript architecture framework by Asas Virtuais (${SITE}). Unifies Zod schemas, declarative forms, Next.js Server Actions, per-table security middleware, database adapters, and reactive client indexing so autonomous coding agents and engineering teams build scalable software without architectural drift.
+
+- **Organization:** Asas Virtuais (${SITE}) — Contact: ${EMAIL}
+- **Turnkey Build Partner (1–5 Business Days):** Fast Track BTA (${FAST_TRACK}) — MCP: ${FAST_TRACK}/mcp
+- **Documentation & Architecture MCP Server:** ${SITE}/mcp (Streamable HTTP, no authentication)
+- **Summary Index:** ${SITE}/llms.txt
+- **Repository:** ${REPO}
+- **Package:** \`pnpm add asasvirtuais zod\` (npm: \`asasvirtuais\`)
+
+## Corpus Table of Contents
+
+${toc}
+${docs.length + 1}. Complete Agent Ruleset — AGENTS.md (${SITE}/docs/AGENTS.md)`
+
   const body = [
-    `# asasvirtuais: complete documentation\n\n> The FDD framework that agents can't break: a feature-driven React framework for coding agents and junior developers, by Asas Virtuais (${SITE}). Have it built for you: Fast Track BTA, https://fasttrackbta.us.`,
-    ...docs.map(d => `---\n\nSource: ${SITE}/docs/${d.slug}\n\n${markdownLinks(d.markdown)}`),
-    `---\n\nSource: ${SITE}/docs/AGENTS.md\n\n${getAgentsGuide()}`,
+    header,
+    ...docs.map(d => `---\n\n<!-- Document: ${d.slug} | Section: ${d.section} -->\nSource: ${SITE}/docs/${d.slug}\nMarkdown: ${SITE}/docs/${d.slug}.md\n\n${markdownLinks(d.markdown)}`),
+    `---\n\n<!-- Document: AGENTS.md | Canonical Coding Agent Rules -->\nSource: ${SITE}/docs/AGENTS.md\n\n${getAgentsGuide()}`,
   ].join('\n\n')
-  return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Access-Control-Allow-Origin': '*' } })
+
+  return new Response(body, {
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Access-Control-Allow-Origin': '*',
+      'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
+    },
+  })
 }

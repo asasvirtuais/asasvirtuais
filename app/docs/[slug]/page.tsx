@@ -20,7 +20,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     metadataBase: new URL(SITE),
     title,
     description: doc.description,
-    alternates: { canonical: url, types: { 'text/markdown': `${url}.md` } },
+    alternates: {
+      canonical: url,
+      types: {
+        'text/markdown': `${url}.md`,
+        'text/plain': `${SITE}/llms.txt`,
+      },
+    },
     openGraph: { title, description: doc.description, url, siteName: 'asasvirtuais', type: 'article', images: ['/og/asasvirtuais-com.png'] },
     twitter: { card: 'summary_large_image', title, description: doc.description },
   }
@@ -36,7 +42,6 @@ export default async function DocPage({ params }: { params: Promise<{ slug: stri
   const prev = docs[i - 1]
   const next = docs[i + 1]
   const url = `${SITE}/docs/${slug}`
-  // Pages with side by side code take the width of the "on this page" column.
   const wide = /^```\w+ \S/m.test(doc.markdown)
 
   const jsonLd = {
@@ -51,6 +56,7 @@ export default async function DocPage({ params }: { params: Promise<{ slug: stri
         about: { '@type': 'SoftwareSourceCode', name: 'asasvirtuais', codeRepository: REPO },
         publisher: { '@type': 'Organization', name: 'Asas Virtuais', url: SITE },
         isPartOf: { '@type': 'WebSite', name: 'asasvirtuais docs', url: `${SITE}/docs` },
+        encoding: { '@type': 'MediaObject', contentUrl: `${url}.md`, encodingFormat: 'text/markdown' },
       },
       {
         '@type': 'BreadcrumbList',
@@ -71,7 +77,6 @@ export default async function DocPage({ params }: { params: Promise<{ slug: stri
         <div className="dx-crumbs"><a href="/docs">Docs</a><span>/</span><span>{doc.section}</span></div>
         <Markdown>{siteLinks(doc.markdown)}</Markdown>
 
-
         <nav className="dx-pager" aria-label="Pages">
           {prev && <a href={`/docs/${prev.slug}`}><small>← Previous</small>{prev.title}</a>}
           {next && <a className="next" href={`/docs/${next.slug}`}><small>Next →</small>{next.title}</a>}
@@ -79,9 +84,9 @@ export default async function DocPage({ params }: { params: Promise<{ slug: stri
 
         <div className="dx-meta">
           <a href={`${REPO}/blob/main/docs/${slug}.md`}>Edit on GitHub</a>
-          <a href={`/docs/${slug}.md`}>View as Markdown</a>
-          <a href="/llms-full.txt">All docs for LLMs</a>
-          <a href="/docs/support">Support the project</a>
+          <a href={`/docs/${slug}.md`}>View as Markdown (.md)</a>
+          <a href="/llms-full.txt">Complete LLM Corpus</a>
+          <a href="/docs/support">Sponsor the ecosystem</a>
         </div>
       </main>
       {!wide && <Toc items={headings(doc.markdown)} />}

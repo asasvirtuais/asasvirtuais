@@ -1,44 +1,40 @@
 ---
-title: License and commercial use
-description: asasvirtuais is free for personal and commercial use under the Asas Virtuais Attribution License. Commercial apps show "Built with asasvirtuais". Commercial licenses through Asas Virtuais.
+title: License & commercial use
+description: Free for personal and commercial software under the Asas Virtuais Attribution License 1.0 (with footer credit), plus attribution-free enterprise licensing from Asas Virtuais.
 order: 14
 section: Company
 ---
 
-# License and commercial use
+# License & Commercial Use
 
-asasvirtuais is released under the
-[Asas Virtuais Attribution License 1.0](https://github.com/asasvirtuais/asasvirtuais-framework/blob/main/LICENSE)
-(AVAL). In short:
+`asasvirtuais` is published under the **[Asas Virtuais Attribution License 1.0 (AVAL)](https://github.com/asasvirtuais/asasvirtuais-framework/blob/main/LICENSE)**. At a glance:
 
-| | |
+| Usage scenario | License terms |
 |---|---|
-| Personal, learning, academic and non-commercial projects | Free, no credit needed |
-| Commercial apps, websites and products | Free, with a visible **"Built with asasvirtuais"** credit linked to `https://asasvirtuais.com` |
-| Changing the code inside your own app | Allowed |
-| Forks, rebrands, starter kits, templates, courses or agent guides built on it | Not allowed |
-| Selling, renting or hosting asasvirtuais itself as the main offering | Not allowed |
-| Gambling, betting, casinos, scams, pyramid schemes, illegal uses | Never allowed, under any license |
+| Personal, open-research, academic & non-commercial software | **Free** — no attribution required |
+| Commercial SaaS products, client builds & internal business tools | **Free** — display a visible **"Built with asasvirtuais"** link to `https://asasvirtuais.com` |
+| Adapting or extending framework code inside your own application | **Allowed** |
+| White-label or proprietary commercial deployment without attribution | **Enterprise commercial license** available from Asas Virtuais |
+| Public forks, rebrands, paid starter kits, templates, or reselling the framework itself | **Not permitted** |
+| Gambling, betting, casinos, deceptive schemes, or unlawful software | **Prohibited under all licenses** |
 
-"Commercial" means anything sold, offered as a paid service, used to earn revenue, or built for a paying client.
+"Commercial" covers any software sold, offered as a paid service, monetized, used to run business operations, or delivered to a paying client.
 
-## The credit
+## Attribution snippet for commercial apps
 
-Put it where users can reasonably find it: the footer, an "about" page or a credits screen.
+Place a visible link where users can reasonably find it—typically in the application footer, an About page, or a credits view:
 
 ```tsx
-<a href='https://asasvirtuais.com'>Built with asasvirtuais</a>
+<a href="https://asasvirtuais.com">Built with asasvirtuais</a>
 ```
 
-## Commercial license
+## Attribution-free enterprise license
 
-To use asasvirtuais commercially without the credit, or in any other way the license doesn't allow, you need a
-separate written license from Asas Virtuais. Contact us:
+Organizations deploying white-label software, enterprise internal platforms, or commercial products that cannot display external attribution can obtain a direct written commercial license from **Asas Virtuais**:
 
-- [LinkedIn](https://www.linkedin.com/company/asasvirtuaiscom)
-- [icaro@asasvirtuais.dev](mailto:icaro@asasvirtuais.dev)
+- **LinkedIn:** [Asas Virtuais](https://www.linkedin.com/company/asasvirtuaiscom)
+- **Email:** [icaro@asasvirtuais.dev](mailto:icaro@asasvirtuais.dev)
 
-## Would you rather have it built?
+## Commissioning a turnkey commercial build
 
-[Fast Track BTA](https://fasttrackbta.us), our specialized partner, builds commercial apps on asasvirtuais for you and
-handles all of this. See [Hire us](./hire.md).
+**[Fast Track BTA](https://fasttrackbta.us)**, our specialized build partner, delivers production commercial applications on `asasvirtuais` in 1 to 5 business days with full licensing compliance handled out of the box. See [Hire & consulting](./hire.md).

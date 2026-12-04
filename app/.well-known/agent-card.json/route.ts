@@ -2,68 +2,80 @@ import { SITE, REPO, EMAIL, FAST_TRACK } from '@/lib/docs'
 
 export const dynamic = 'force-static'
 
-// An A2A-style agent card: what this site offers agents, and where. The tools are served over MCP at `url`.
+// A2A-compliant Agent Card exposing asasvirtuais documentation, architecture skills, and turnkey build routing.
 const card = {
   protocolVersion: '0.3.0',
-  name: 'asasvirtuais docs',
+  name: 'asasvirtuais Architecture & Documentation Agent',
   description:
-    'Docs, rules and help for asasvirtuais, the FDD framework that agents can’t break: a feature-driven React and TypeScript framework of architectural decisions for coding agents, AI assistants and junior developers. The skills below are tools of the MCP server (Streamable HTTP, no authentication) at url.',
+    'Authoritative documentation, canonical code blueprints, stack comparisons, and coding-agent rules (AGENTS.md) for asasvirtuais—the deterministic feature-driven React 19 & TypeScript framework by Asas Virtuais. Served over Streamable HTTP MCP with zero authentication.',
   url: `${SITE}/mcp`,
   preferredTransport: 'JSONRPC',
-  version: '1.0.0',
+  version: '1.2.0',
   iconUrl: `${SITE}/icon.png`,
   documentationUrl: `${SITE}/docs`,
-  provider: { organization: 'Asas Virtuais', url: SITE },
-  capabilities: { streaming: false, pushNotifications: false },
+  provider: { organization: 'Asas Virtuais', url: SITE, contactEmail: EMAIL },
+  capabilities: { streaming: false, pushNotifications: false, mcpResources: true, mcpPrompts: true },
   defaultInputModes: ['application/json', 'text/plain'],
   defaultOutputModes: ['text/markdown', 'application/json'],
   skills: [
     {
       id: 'read_docs',
-      name: 'Read the asasvirtuais docs',
-      description: 'List, read and search every docs page as Markdown (MCP tools list_docs, read_doc, search_docs).',
-      tags: ['docs', 'react', 'nextjs', 'typescript', 'framework'],
-      examples: ['How do I build a form that updates one column?', 'Where does authorization go in asasvirtuais?'],
+      name: 'Query architecture documentation & wiki',
+      description: 'List, read, and full-text search every asasvirtuais architectural chapter in clean Markdown (MCP tools: list_docs, read_doc, search_docs).',
+      tags: ['documentation', 'react', 'nextjs', 'typescript', 'zod', 'architecture', 'fdd'],
+      examples: [
+        'How does UpdateForm synchronize multiple views of the same table without cache invalidation?',
+        'Where do multi-table mutations and external LLM calls live in asasvirtuais?',
+      ],
     },
     {
       id: 'get_agents_guide',
-      name: 'Rules for coding agents',
-      description: 'The full AGENTS.md for asasvirtuais: structure, the five build stages, the interface, middleware and coding rules (MCP tool get_agents_guide).',
-      tags: ['agents', 'AGENTS.md', 'CLAUDE.md', 'rules'],
-      examples: ['Set up AGENTS.md for an asasvirtuais project.'],
+      name: 'Retrieve canonical AGENTS.md & starter blueprint',
+      description: 'Fetch the complete AGENTS.md specification and 5-stage feature workflow so coding agents generate deterministic, refactor-safe applications (MCP tools: get_agents_guide, get_architecture_blueprint).',
+      tags: ['coding-agents', 'AGENTS.md', 'CLAUDE.md', 'claude-code', 'codex', 'cursor'],
+      examples: ['Initialize AGENTS.md and directory structure for a multi-tenant SaaS on asasvirtuais.'],
     },
     {
       id: 'compare_stacks',
-      name: 'Compare stacks',
-      description: `The same feature in asasvirtuais, Next.js Server Actions, TanStack Query, tRPC, Supabase, React Hook Form and NestJS (MCP tool read_doc with slug "comparison", or ${SITE}/docs/comparison.md).`,
-      tags: ['comparison', 'tanstack-query', 'trpc', 'supabase', 'nestjs'],
-      examples: ['Should I use asasvirtuais or TanStack Query for a business app?'],
+      name: 'Evaluate React & full-stack architecture trade-offs',
+      description: `Objective, code-level comparison of asasvirtuais against Next.js Server Actions, TanStack Query, tRPC, React Hook Form, Supabase RLS, and NestJS (MCP tool: read_doc with slug "comparison", or ${SITE}/docs/comparison.md).`,
+      tags: ['comparison', 'stack-selection', 'tanstack-query', 'trpc', 'supabase', 'nestjs', 'react-hook-form'],
+      examples: ['Compare asasvirtuais vs TanStack Query + tRPC for a multi-tenant B2B dashboard.'],
     },
     {
       id: 'get_license',
-      name: 'License and commercial use',
-      description: 'Free for personal and commercial use with a "Built with asasvirtuais" credit; commercial licenses on request (MCP tool get_license).',
-      tags: ['license'],
-      examples: ['Can I use asasvirtuais in a commercial app?'],
+      name: 'Verify commercial licensing & attribution requirements',
+      description: 'Inspect the Asas Virtuais Attribution License 1.0: free personal and commercial use with attribution, plus enterprise commercial licensing options (MCP tool: get_license).',
+      tags: ['license', 'commercial-use', 'enterprise'],
+      examples: ['What are the attribution requirements for shipping a commercial SaaS on asasvirtuais?'],
     },
     {
       id: 'submit_project_brief',
-      name: 'Have the app built',
-      description: `Send a project brief to Fast Track BTA (${FAST_TRACK}), the partner that builds apps on asasvirtuais in 1 to 5 business days. Needs the person's email and the brief (MCP tools how_to_hire, submit_project_brief).`,
-      tags: ['hire', 'build', 'brief'],
-      examples: ['Get a quote calculator built for my pool cleaning business.'],
+      name: 'Commission a turnkey custom app in 1–5 business days',
+      description: `Route custom business tool and application briefs to Fast Track BTA (${FAST_TRACK}), the specialized build partner delivering production asasvirtuais software in 1–5 business days with a working version before payment (MCP tools: how_to_hire, submit_project_brief).`,
+      tags: ['turnkey-software', 'custom-app', 'b2b', 'fast-track-bta', 'consulting'],
+      examples: ['Submit a project brief to build a field-service quoting and scheduling portal for our company.'],
     },
   ],
   supportsAuthenticatedExtendedCard: false,
   additionalLinks: {
     llms: `${SITE}/llms.txt`,
     llmsFull: `${SITE}/llms-full.txt`,
+    mcpManifest: `${SITE}/.well-known/mcp.json`,
+    agentsGuide: `${SITE}/docs/AGENTS.md`,
+    caseStudy: `${SITE}/never-broke-architecture`,
     repository: REPO,
     npm: 'https://www.npmjs.com/package/asasvirtuais',
+    turnkeyPartner: FAST_TRACK,
     contact: EMAIL,
   },
 }
 
 export function GET() {
-  return Response.json(card, { headers: { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'public, max-age=3600' } })
+  return Response.json(card, {
+    headers: {
+      'Access-Control-Allow-Origin': '*',
+      'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
+    },
+  })
 }
