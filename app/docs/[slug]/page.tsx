@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getDocs, getDoc, siteLinks, SITE, REPO, FAST_TRACK } from '@/lib/docs'
+import { getDocs, getDoc, siteLinks, SITE, REPO } from '@/lib/docs'
 import { Markdown, headings } from '@/components/site/markdown'
 import { Sidebar } from '../sidebar'
 import { Toc } from '../toc'
@@ -69,15 +69,6 @@ export default async function DocPage({ params }: { params: Promise<{ slug: stri
         <div className="dx-crumbs"><a href="/docs">Docs</a><span>/</span><span>{doc.section}</span></div>
         <Markdown>{siteLinks(doc.markdown)}</Markdown>
 
-        {doc.section !== 'Company' && slug !== 'ai-assistants' && (
-          <aside className="dx-hire">
-            <div>
-              <strong>Want this built for you?</strong>
-              <p>Fast Track BTA, our specialized partner, delivers asasvirtuais apps in 1 to 5 business days.</p>
-            </div>
-            <a className="sx-btn" href={FAST_TRACK}>Send your brief</a>
-          </aside>
-        )}
 
         <nav className="dx-pager" aria-label="Pages">
           {prev && <a href={`/docs/${prev.slug}`}><small>← Previous</small>{prev.title}</a>}

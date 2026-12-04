@@ -13,9 +13,6 @@
 .dx-filter:focus { outline: 2px solid var(--blue); outline-offset: 0; border-color: transparent; }
 .dx-none { font-size: 14px; color: var(--muted); }
 .dx-none a { display: inline; padding: 0; margin: 0; color: var(--blue); }
-.dx-cta { margin-top: 26px; padding: 16px; border-radius: 10px; background: var(--ink); color: #c4c7cf; font-size: 13.5px; line-height: 1.5; }
-.dx-cta strong { color: #fff; display: block; margin-bottom: 4px; font-size: 14.5px; }
-.dx-cta a { color: #fff; font-weight: 600; }
 
 /* mobile menu */
 .dx-menu { display: none; }
@@ -33,10 +30,6 @@
 .dx-toc a[aria-current] { color: var(--blue); font-weight: 600; box-shadow: -17px 0 0 -15px var(--blue); }
 
 /* end of page */
-.dx-hire { margin-top: 40px; padding: 22px 24px; border-radius: 12px; background: var(--blue); color: #fff; display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-.dx-hire p { margin: 4px 0 0; color: #dfe5ff; font-size: 14.5px; }
-.dx-hire .sx-btn { background: #fff; color: var(--ink) !important; border-color: #fff; }
-.dx-hire .sx-btn:hover { background: var(--ink); color: #fff !important; border-color: var(--ink); }
 .dx-pager { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-top: 24px; }
 .dx-pager a { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; text-decoration: none; font-weight: 600; }
 .dx-pager a:hover { border-color: var(--blue); color: var(--blue); }

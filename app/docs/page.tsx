@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { getDocs, SECTIONS, SITE, FAST_TRACK } from '@/lib/docs'
+import { getDocs, SECTIONS, SITE } from '@/lib/docs'
 import { Sidebar } from './sidebar'
 
 const title = 'asasvirtuais docs: the feature-driven React framework for coding agents and junior developers'
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const paths = [
   { href: '/docs/getting-started', title: 'Build it yourself', text: 'Install the package, give your agent the rules, and build your first table with forms.' },
   { href: '/docs/coding-agents', title: 'Build it with your agent', text: 'AGENTS.md, Agent Skills, the docs MCP server and the Claude Code plugin.' },
-  { href: '/docs/hire', title: 'Have it built for you', text: 'Fast Track BTA delivers asasvirtuais apps in 1 to 5 business days from your brief.' },
+  { href: '/docs/comparison', title: 'Compare it', text: 'The same feature in asasvirtuais, Next.js Server Actions, TanStack Query, tRPC, Supabase and NestJS.' },
 ]
 
 export default function DocsIndex() {
@@ -34,7 +34,7 @@ export default function DocsIndex() {
         </header>
         <div className="dx-paths">
           {paths.map(p => (
-            <a key={p.href} href={p.href} className={p.href === '/docs/hire' ? 'hire' : ''}>
+            <a key={p.href} href={p.href} className={p.href === '/docs/comparison' ? 'hire' : ''}>
               <strong>{p.title}</strong>
               <span>{p.text}</span>
             </a>
@@ -53,7 +53,6 @@ export default function DocsIndex() {
         <p className="dx-llms">
           For language models: <a href="/llms.txt">llms.txt</a>, <a href="/llms-full.txt">llms-full.txt</a>, every page
           as Markdown at <code>/docs/&#123;slug&#125;.md</code>, and the MCP server at <code>https://asasvirtuais.com/mcp</code>.
-          Rather not build it? <a href={FAST_TRACK}>Fast Track BTA</a>.
         </p>
       </main>
     </div>

@@ -101,3 +101,4 @@
 .sx-prose blockquote { margin: 0 0 18px; padding: 14px 18px; border-left: 4px solid var(--blue); background: var(--blue-soft); border-radius: 0 10px 10px 0; color: #1d2340; }
 .sx-prose blockquote p:last-child { margin: 0; }
 .sx-prose hr { border: 0; border-top: 1px solid var(--line); margin: 36px 0; }
+.sx-prose td code, .sx-prose th code { overflow-wrap: normal; white-space: nowrap; }

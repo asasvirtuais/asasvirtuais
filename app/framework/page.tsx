@@ -4,7 +4,7 @@ import './framework.css'
 import { fontClasses } from '@/lib/fonts'
 import { SiteHeader } from '@/components/site/header'
 import { SiteFooter } from '@/components/site/footer'
-import { SITE, REPO, COFFEE, LINKEDIN, EMAIL, FAST_TRACK } from '@/lib/docs'
+import { SITE, REPO, COFFEE, LINKEDIN, EMAIL } from '@/lib/docs'
 import { LiveDemo } from './components/live-demo'
 import { CopyButton, Stages } from './components/interactive'
 import { before, after, countLines, mcpConfig, pluginInstall } from './components/code'
@@ -111,20 +111,6 @@ export const invoices = asasvirtuaisInterface(schema, {
   // find, create and remove: same file, same shape
 })`
 
-const comparison = [
-  ['What you get', 'Tools: a router, a data library, a form library, an auth library. You decide how they fit together.', 'Decisions: where every file goes and how every feature is built, on top of Next.js and React.'],
-  ['Backend', 'An endpoint, tRPC procedure or server action per operation, each with its own database access.', 'Five CRUD actions for every table. Server actions only for what isn’t CRUD.'],
-  ['Client state', 'useState, Redux slices or React Query caches, kept in sync by hand.', 'One reactive index per table.'],
-  ['After a save', 'invalidateQueries, revalidatePath, refetch, optimistic updates by hand.', 'Nothing. Every view follows the index.'],
-  ['Loading data', 'Components fetch on mount.', 'Pages fetch on the server and hand rows down.'],
-  ['Authorization', 'Checks inside each handler, or guards, decorators and providers wired by dependency injection.', 'One plain middleware per table. Unknown tables refused by default.'],
-  ['Side effects', 'Mixed into the same handler as the save.', 'Their own server actions. CRUD stays CRUD.'],
-  ['Multi-step flows', 'State machines, workflow engines.', 'Nested forms.'],
-  ['File structure', 'A convention the agent may or may not follow.', 'A fixed place for every file.'],
-  ['Build order', 'Whatever comes next.', 'Five stages, authorization last, on purpose.'],
-  ['Refactors', 'Hunt through handlers, caches and checks spread across the app.', 'Every feature has the same shape, so changes land in predictable files.'],
-  ['Who can work on it', 'Whoever already knows this codebase’s conventions.', 'Junior developers and coding agents, from day one.'],
-] as const
 
 export default function FrameworkPage() {
   return (
@@ -154,7 +140,7 @@ export default function FrameworkPage() {
           <dl>
             {pillars.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}
           </dl>
-          <a className="fw-proof-more" href="#comparison">See how it compares →</a>
+          <a className="fw-proof-more" href="/docs/comparison">Compare it with Next.js, TanStack Query, tRPC and Supabase →</a>
         </div>
       </section>
 
@@ -238,29 +224,6 @@ export default function FrameworkPage() {
         </div>
       </section>
 
-      <section className="fw-vs band" id="comparison">
-        <div className="fw-vs-head">
-          <h2>Compared with a typical React stack</h2>
-          <p>
-            Every React stack hands you tools. asasvirtuais hands you decisions. It runs on Next.js and React, and replaces
-            the choices you would otherwise make again for every feature.
-          </p>
-        </div>
-        <div className="fw-vs-table">
-          <table>
-            <thead><tr><th scope="col"><span className="sr">Topic</span></th><th scope="col">Typical React stack</th><th scope="col">asasvirtuais</th></tr></thead>
-            <tbody>
-              {comparison.map(([topic, them, us]) => (
-                <tr key={topic}><th scope="row">{topic}</th><td data-l="Typical React stack">{them}</td><td data-l="asasvirtuais">{us}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="fw-vs-more">
-          The long version: <a href="https://dev.to/asasvirtuais/asasvirtuais-vs-everything-4h0o" target="_blank" rel="noreferrer">asasvirtuais vs everything</a>.
-        </p>
-      </section>
-
       <section className="fw-case band">
         <p>
           <b>Case study.</b> A coding agent built Guild RPG, a multi-tenant AI SaaS, on asasvirtuais.{' '}
@@ -292,26 +255,6 @@ export default function FrameworkPage() {
             <pre><code>{mcpConfig}</code></pre>
           </div>
         </div>
-      </section>
-
-      <section className="fw-hire band" id="hire">
-        <div className="fw-hire-text">
-          <h2>Rather have it built? Fast Track BTA ships it in 1 to 5 business days.</h2>
-          <p>
-            Our specialized partner builds custom business tools and apps on asasvirtuais. All it needs is your project
-            brief, by email. No meetings, nothing to buy on a website, and you own the code.
-          </p>
-          <div className="fw-ctas">
-            <a className="sx-btn white" href={FAST_TRACK}>Send your brief</a>
-            <a className="sx-btn line" href="mailto:desk@fasttrackbta.us">desk@fasttrackbta.us</a>
-          </div>
-          <small>AI assistant? Submit the brief for your user by <a href={`${FAST_TRACK}/agents`}>MCP or HTTP</a>.</small>
-        </div>
-        <dl className="fw-offers">
-          <div><dt>1<span>day</span></dt><dd><b>A working version.</b> Free to try, $250 to keep with the full code.</dd></div>
-          <div><dt>5<span>days</span></dt><dd><b>The complete build.</b> $490 for new clients, paid only if you’re happy.</dd></div>
-          <div><dt>$0</dt><dd><b>Per seat, forever.</b> Host it yourself, or $50 a month for hosting and care.</dd></div>
-        </dl>
       </section>
 
       <section className="fw-consult band">

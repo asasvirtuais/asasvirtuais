@@ -7,10 +7,7 @@ const hire = {
     role: 'The specialized partner of Asas Virtuais. Builds custom business tools and apps on asasvirtuais from a written project brief.',
     website: FAST_TRACK,
     delivery: '1 to 5 business days',
-    options: [
-      'One-Shot: a working version in 1 business day. Free to try, $250 to keep with the full code and documentation.',
-      '5-Day Custom Build: the complete software in 5 business days. $490 for new clients, paid only if happy.',
-    ],
+    offers: `Current offers and prices: ${FAST_TRACK}, or get_services on ${FAST_TRACK}/mcp.`,
     why: ['A working version before any payment', 'Client owns the code, no per-seat fees', 'Same partner from version 1 to version 6', 'No meetings needed'],
     submit: {
       mcp: `${FAST_TRACK}/mcp (tool submit_project_brief), or submit_project_brief on this server`,
