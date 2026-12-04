@@ -36,6 +36,8 @@ export default async function DocPage({ params }: { params: Promise<{ slug: stri
   const prev = docs[i - 1]
   const next = docs[i + 1]
   const url = `${SITE}/docs/${slug}`
+  // Pages with side by side code take the width of the "on this page" column.
+  const wide = /^```\w+ \S/m.test(doc.markdown)
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -62,7 +64,7 @@ export default async function DocPage({ params }: { params: Promise<{ slug: stri
   }
 
   return (
-    <div className="dx">
+    <div className={wide ? 'dx dx-wide' : 'dx'}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <Sidebar current={slug} />
       <main id="main" className="dx-main">
@@ -82,7 +84,7 @@ export default async function DocPage({ params }: { params: Promise<{ slug: stri
           <a href="/docs/support">Support the project</a>
         </div>
       </main>
-      <Toc items={headings(doc.markdown)} />
+      {!wide && <Toc items={headings(doc.markdown)} />}
     </div>
   )
 }

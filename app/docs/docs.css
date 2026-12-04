@@ -2,6 +2,9 @@
 .sx * { box-sizing: border-box; min-width: 0; }
 .dx { display: grid; grid-template-columns: 236px minmax(0, 1fr) 200px; gap: 56px; max-width: 1320px; margin: 0 auto; padding: 36px max(4vw, 16px) 88px; }
 .dx-home { grid-template-columns: 236px minmax(0, 1fr); }
+.dx-wide { grid-template-columns: 236px minmax(0, 1fr); max-width: 1480px; gap: 48px; }
+.dx-wide .dx-main { max-width: 1080px; }
+.dx-wide .sx-prose > p, .dx-wide .sx-prose > ul, .dx-wide .sx-prose > blockquote { max-width: 760px; }
 
 /* sidebar */
 .dx-side { position: sticky; top: 84px; align-self: start; max-height: calc(100vh - 104px); overflow-y: auto; font-size: 14.5px; padding-right: 6px; scrollbar-width: thin; }
