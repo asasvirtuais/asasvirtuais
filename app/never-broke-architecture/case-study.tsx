@@ -34,6 +34,9 @@ const links = (
     <Button component="a" href="https://github.com/asasvirtuais/asasvirtuais-framework" target="_blank" radius="md" leftSection={<FaGithub size={14} />}>
       asasvirtuais on GitHub
     </Button>
+    <Button component="a" href="/framework" variant="default" radius="md">
+      Framework overview
+    </Button>
     <Button component="a" href="https://guildrpg.vercel.app" target="_blank" variant="default" radius="md" rightSection={<FaExternalLinkAlt size={11} />}>
       Open Guild RPG
     </Button>
@@ -139,6 +142,25 @@ export function CaseStudy({ markdown }: { markdown: string }) {
             <Text span c="var(--site-text-strong)" fw={700} inherit>practically zero</Text>.
           </Text>
           {links}
+        </Box>
+
+        <Divider my={80} />
+
+        <Box>
+          <Text size="sm" c="var(--site-accent)" fw={700} tt="uppercase" mb="md" style={{ letterSpacing: '1px' }}>Want yours built?</Text>
+          <Title order={2} fz={{ base: rem(26), sm: rem(34) }} mb="lg" style={{ lineHeight: 1.25 }}>
+            Get an app on this architecture in 1 to 5 business days
+          </Title>
+          <Text c="dimmed" size="lg" style={{ lineHeight: 1.7 }} mb="xl">
+            Fast Track BTA, our specialized partner, builds custom business tools and apps on asasvirtuais from a written
+            project brief: a working version in 1 business day, or a complete build in 5. You try it before you pay, and you
+            own the code. Framework consulting or a commercial license? Talk to Asas Virtuais.
+          </Text>
+          <Group gap="sm">
+            <Button component="a" href="https://fasttrackbta.us" radius="md">Send a brief to Fast Track BTA</Button>
+            <Button component="a" href="https://www.linkedin.com/company/asasvirtuaiscom" target="_blank" variant="default" radius="md">Talk to Asas Virtuais</Button>
+            <Button component="a" href="/docs/support" variant="default" radius="md">Sponsor asasvirtuais</Button>
+          </Group>
         </Box>
       </Container>
     </Box>

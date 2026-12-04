@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from 'react'
 
 const LINKS = {
-  framework: 'https://github.com/asasvirtuais/asasvirtuais-framework',
+  framework: '/framework',
+  docs: '/docs',
+  caseStudy: '/never-broke-architecture',
   fastTrack: 'https://fasttrackbta.us',
   linkedin: 'https://www.linkedin.com/company/asasvirtuaiscom',
   x: '', // ex.: https://x.com/asasvirtuais
@@ -15,6 +17,8 @@ const COPY = {
     kicker: 'Consultoria em agentes de código aplicado',
     title: ['Arquitetura que', 'agentes de código', 'não quebram.'],
     framework: 'Framework',
+    docs: 'Documentação',
+    caseStudy: 'Estudo de caso',
     contact: 'Mande mensagem no LinkedIn',
     bta: 'Business Tools & Apps',
   },
@@ -22,13 +26,15 @@ const COPY = {
     kicker: 'Applied coding agents consulting',
     title: ['Architecture', 'coding agents', "can't break."],
     framework: 'Framework',
+    docs: 'Docs',
+    caseStudy: 'Case study',
     contact: 'Message us on LinkedIn',
     bta: 'Business Tools & Apps',
   },
 }
 
 export default function Landing() {
-  const [lang, setLang] = useState<'pt' | 'en'>('pt')
+  const [lang, setLang] = useState<'pt' | 'en'>('en')
   const t = COPY[lang]
 
   const socials = [
@@ -38,7 +44,7 @@ export default function Landing() {
   ].filter(s => s.href)
 
   return (
-    <main className="av">
+    <main className="av" lang={lang === 'pt' ? 'pt-BR' : 'en'}>
       <style>{css}</style>
       <Fabric />
 
@@ -57,7 +63,9 @@ export default function Landing() {
           {t.title.map((line, i) => <span key={i}>{line}</span>)}
         </h1>
         <nav className="av-links">
-          <a href={LINKS.framework} target="_blank" rel="noreferrer">{t.framework}<i>↗</i></a>
+          <a href={LINKS.framework}>{t.framework}<i>→</i></a>
+          <a href={LINKS.docs}>{t.docs}<i>→</i></a>
+          <a href={LINKS.caseStudy}>{t.caseStudy}<i>→</i></a>
           <a href={LINKS.linkedin} target="_blank" rel="noreferrer">{t.contact}<i>↗</i></a>
         </nav>
       </section>

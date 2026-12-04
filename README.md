@@ -4,8 +4,9 @@
 </picture>
 
 <p align="center">
-  <a href="https://github.com/asasvirtuais/asasvirtuais-framework"><b>Framework</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://asasvirtuais.dev/never-broke-architecture"><b>Case study</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://asasvirtuais.com/framework"><b>Framework</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://asasvirtuais.com/docs"><b>Docs</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://asasvirtuais.com/never-broke-architecture"><b>Case study</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://asasvirtuais.dev">asasvirtuais.dev</a>&nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://linkedin.com/in/asasvirtuais">LinkedIn</a>&nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="mailto:icaro@asasvirtuais.dev">icaro@asasvirtuais.dev</a>
@@ -17,7 +18,7 @@ I'm Icaro Capobianco, a software engineer in São Paulo. I created **[asasvirtua
 
 AI-coded apps usually rot the same way: every session, the agent invents a new place for code and a new way to do the same thing. asasvirtuais makes those decisions once, up front, so the only questions left are about the product.
 
-## [Built by an agent. The architecture never broke.](https://asasvirtuais.dev/never-broke-architecture)
+## [Built by an agent. The architecture never broke.](https://asasvirtuais.com/never-broke-architecture)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/stats-dark-2.svg">
@@ -37,7 +38,14 @@ A coding agent built a multi-tenant, subscription-based AI SaaS on asasvirtuais 
 9. No different error-handling style in every file
 10. No documentation drifting away from the code
 
-**[Read the case study →](https://asasvirtuais.dev/never-broke-architecture)**
+**[Read the case study →](https://asasvirtuais.com/never-broke-architecture)**
+
+**Want an app built on it?** [Fast Track BTA](https://fasttrackbta.us) builds custom business tools and apps on
+asasvirtuais in 1 to 5 business days from a project brief. AI assistants can send the brief through
+[MCP or HTTP](https://fasttrackbta.us/agents).
+
+**asasvirtuais is new and looking for sponsors.** [Buy me a coffee](https://buymeacoffee.com/asasvirtuais.dev),
+[star the repo](https://github.com/asasvirtuais/asasvirtuais-framework), or [sponsor it](https://asasvirtuais.com/docs/support).
 
 ## Experience
 
