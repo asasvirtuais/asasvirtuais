@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from 'react'
 const LINKS = {
   framework: '/framework',
   docs: '/docs',
-  caseStudy: '/never-broke-architecture',
   fastTrack: 'https://fasttrackbta.us',
   linkedin: 'https://www.linkedin.com/company/asasvirtuaiscom',
   x: '', // ex.: https://x.com/asasvirtuais
@@ -18,7 +17,6 @@ const COPY = {
     title: ['Arquitetura que', 'agentes de código', 'não quebram.'],
     framework: 'Framework',
     docs: 'Documentação',
-    caseStudy: 'Estudo de caso',
     contact: 'Mande mensagem no LinkedIn',
     bta: 'Business Tools & Apps',
   },
@@ -27,7 +25,6 @@ const COPY = {
     title: ['Architecture', 'coding agents', "can't break."],
     framework: 'Framework',
     docs: 'Docs',
-    caseStudy: 'Case study',
     contact: 'Message us on LinkedIn',
     bta: 'Business Tools & Apps',
   },
@@ -65,7 +62,6 @@ export default function Landing() {
         <nav className="av-links">
           <a href={LINKS.framework}>{t.framework}<i>→</i></a>
           <a href={LINKS.docs}>{t.docs}<i>→</i></a>
-          <a href={LINKS.caseStudy}>{t.caseStudy}<i>→</i></a>
           <a href={LINKS.linkedin} target="_blank" rel="noreferrer">{t.contact}<i>↗</i></a>
         </nav>
       </section>

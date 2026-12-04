@@ -102,7 +102,7 @@ const flow = [
 const points = [
   ['Zero manual state', 'Mutations merge returned records directly into the table index—every subscribed view updates in place.'],
   ['Composable forms', 'Bind fields to async actions and nest multi-step workflows without external state machines.'],
-  ['Clean separation', 'External APIs, LLM calls, and multi-table workflows live in dedicated actions—never tangled inside CRUD saves.'],
+  ['Clean separation', 'External APIs, LLM calls, and multi-table workflows live in dedicated actions—never tangled inside the interface.'],
   ['Database-agnostic', 'Prototype instantly on IndexedDB in the browser, then swap in Postgres, Prisma, or Firestore.'],
 ] as const
 

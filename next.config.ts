@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
       { source: '/guild-rpg', destination: '/never-broke-architecture', permanent: true },
       { source: '/docs/crud', destination: '/docs/interface', permanent: true },
       { source: '/docs/crud.md', destination: '/docs/interface.md', permanent: true },
+      { source: '/docs/case-study', destination: '/never-broke-architecture', permanent: true },
+      { source: '/docs/case-study.md', destination: '/never-broke-architecture', permanent: true },
       { source: '/llm.txt', destination: '/llms.txt', permanent: true },
       { source: '/.well-known/llms.txt', destination: '/llms.txt', permanent: true },
       { source: '/wiki', destination: '/docs', permanent: true },
