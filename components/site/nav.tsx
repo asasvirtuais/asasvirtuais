@@ -4,13 +4,12 @@ import { usePathname } from 'next/navigation'
 
 const links = [
   { href: '/framework', label: 'Framework' },
-  { href: '/docs', label: 'Wiki & Docs' },
+  { href: '/docs', label: 'Docs' },
   { href: '/docs/comparison', label: 'Comparison' },
-  { href: '/never-broke-architecture', label: 'Case Study' },
-  { href: '/docs/hire', label: 'Consulting' },
+  { href: '/docs/license', label: 'License' },
 ]
 
-// Highlights the most specific navigation item matching the active pathname.
+// The most specific link that matches the current path is the current page.
 export function SiteNav() {
   const path = usePathname() ?? ''
   const current = links
