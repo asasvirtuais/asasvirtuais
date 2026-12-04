@@ -30,7 +30,7 @@ const STAGES = [
   {
     name: 'Authorization',
     file: 'packages/{model}/middleware.ts',
-    text: 'Once the features settle, each table gets its middleware: one secured door per domain, unknown tables refused.',
+    text: 'Once the features settle, each table gets its middleware: one secured door per domain, with the rules you write.',
   },
   {
     name: 'Workflows',

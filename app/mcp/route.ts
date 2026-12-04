@@ -47,7 +47,7 @@ echo '@AGENTS.md' >> CLAUDE.md
 app/
 ├── schema.ts             # Registry of all table schemas
 ├── db.ts                 # Database adapter (Prisma, Postgres, Firestore, or Dexie IndexedDB)
-├── actions.ts            # 'use server' — Single 5-method Interface switch (deny by default)
+├── actions.ts            # 'use server' — Single 5-method Interface switch to each table's middleware
 ├── providers.tsx         # <InterfaceProvider> wrapping client actions
 └── [route]/page.tsx      # Server Component fetching initial rows into <{Model}sProvider asAbove={...}>
 packages/[model]/
@@ -240,7 +240,7 @@ export const { GET, POST, DELETE, OPTIONS } = mcpServer({
     {
       name: 'audit-table-middleware',
       title: 'Audit table authorization & security middleware',
-      description: 'Reviews an asasvirtuais codebase to verify deny-by-default routing in app/actions.ts and complete per-table middleware coverage.',
+      description: 'Reviews an asasvirtuais codebase to verify app/actions.ts routes every table to its middleware and per-table middleware coverage is complete.',
       render: () => ({
         description: 'Security audit against the asasvirtuais per-table middleware model',
         messages: [
@@ -248,7 +248,7 @@ export const { GET, POST, DELETE, OPTIONS } = mcpServer({
             role: 'user',
             content: {
               type: 'text',
-              text: `Audit this asasvirtuais project against its security model:\n\n${getDoc('middleware')?.markdown ?? ''}\n\nVerify:\n1. app/actions.ts rejects unknown tables by default.\n2. Every table in app/schema.ts has a dedicated packages/{model}/middleware.ts enforcing tenant/role checks across find, list, create, update, and remove.\n3. Writable schemas exclude server-owned columns (id, tenantId, authorId, timestamps).\n4. Standalone server actions enforce their own authentication and authorization.`,
+              text: `Audit this asasvirtuais project against its security model:\n\n${getDoc('middleware')?.markdown ?? ''}\n\nVerify:\n1. app/actions.ts routes every table through its middleware.\n2. Every table in app/schema.ts has a dedicated packages/{model}/middleware.ts enforcing tenant/role checks across find, list, create, update, and remove.\n3. Writable schemas exclude server-owned columns (id, tenantId, authorId, timestamps).\n4. Standalone server actions enforce their own authentication and authorization.`,
             },
           },
         ],

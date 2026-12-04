@@ -14,7 +14,7 @@ export function GET() {
 - **Seamless state management.** A save updates every view of the table; no state code, no refetching, no cache keys.
 - **Less boilerplate.** A feature is a form on top of a table; the wiring is already there.
 - **Feature-driven development.** One way to build every feature, in five stages: clear instructions for any AI.
-- **Secured middlewares.** One plain middleware per table, deny by default.
+- **Secured middlewares.** One plain middleware per table, written by you.
 - **Architectural decisions that keep the LLM in check.** The agent follows the architecture instead of inventing one, so heavy refactors hold.
 
 Built for coding agents and junior developers alike: Lego, not rocket science.
@@ -24,7 +24,7 @@ Built for coding agents and junior developers alike: Lego, not rocket science.
 Modern AI-assisted codebases rarely fail on the first feature; they degrade across sessions as agents mix ad-hoc Server Actions, mismatched query cache keys, local \`useState\` copies, and scattered permission checks. \`asasvirtuais\` eliminates architectural drift by making four decisions up front:
 
 1. **The Unified Interface (\`find\`, \`list\`, \`create\`, \`update\`, \`remove\`):** Zod \`readable\` and \`writable\` schemas type the entire vertical slice from React forms to Next.js Server Actions, domain middleware, and any database adapter (PostgreSQL, Prisma, Supabase, Firestore, or browser IndexedDB via Dexie).
-2. **Per-Table Security Middleware (Deny by Default):** Every read and write for a domain model routes through \`packages/{model}/middleware.ts\`—a plain TypeScript module with zero decorators or dependency injection containers. Unknown tables throw \`Unknown table\`, and the middleware parses every write with the table's \`writable\` schema at runtime, so clients can only send writable fields.
+2. **Per-Table Security Middleware:** Every read and write for a domain model routes through \`packages/{model}/middleware.ts\`—a plain TypeScript module with zero decorators or dependency injection containers. You write the rules yourself, and the middleware parses every write with the table's \`writable\` schema at runtime, so clients can only send writable fields.
 3. **Zero-Boilerplate Reactive State:** Every Interface operation automatically merges returned records into an in-memory reactive table index. Every list, detail view, counter, and filter subscribed via \`useTable\` or \`SingleProvider\` updates immediately without manual \`useState\`, \`revalidatePath\`, or query-key invalidation.
 4. **Deterministic Five-Stage Build Order:** Every feature follows the exact same sequence—(1) Zod Data Modeling, (2) Server-Fetched Route Layouts, (3) Declarative Table Forms & Server Actions, (4) Per-Table Authorization Middleware, and (5) Nested Form Workflows—ensuring coding agents and engineers produce identical file structures across hundreds of commits.
 

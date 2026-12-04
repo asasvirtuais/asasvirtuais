@@ -32,7 +32,7 @@ const faq = [
   ['Which coding agents and AI assistants does it support?', 'Every coding agent and assistant that consumes AGENTS.md, CLAUDE.md, Agent Skills, llms.txt, or Model Context Protocol (MCP): Claude Code, OpenAI Codex & Dots, xAI Grok, Cursor, Windsurf, GitHub Copilot, Gemini, and Perplexity.'],
   ['How is it licensed for commercial products?', 'Free for both personal and commercial software under the Asas Virtuais Attribution License 1.0. Commercial applications display a visible “Built with asasvirtuais” link to asasvirtuais.com. Attribution-free enterprise licenses are available directly from Asas Virtuais.'],
   ['Can a specialized team build our application on asasvirtuais?', 'Yes. Fast Track BTA (fasttrackbta.us), our specialized turnkey partner, delivers custom business tools and applications on asasvirtuais in 1 to 5 business days from a written brief—with a working version to evaluate before payment and full code ownership.'],
-  ['How does per-table security work?', 'Every client read and write passes through the Interface into packages/{model}/middleware.ts—a plain TypeScript module with zero decorators or dependency injection containers. Unknown tables are refused by default (Unknown table), and the middleware parses every write with the table’s writable Zod schema at runtime, so users can only send writable fields.'],
+  ['How does per-table security work?', 'Every client read and write passes through the Interface into packages/{model}/middleware.ts—a plain TypeScript module with zero decorators or dependency injection containers. You write the rules yourself, and the middleware parses every write with the table’s writable Zod schema at runtime, so users can only send writable fields.'],
 ] as const
 
 const jsonLd = {
@@ -87,7 +87,7 @@ const pillars = [
   ['Seamless state management', 'Every mutation merges into an in-memory per-table index. Every list, detail view, and counter updates automatically.'],
   ['Less boilerplate', 'Features are declarative forms over typed tables—eliminating per-field endpoints and cache-key wiring.'],
   ['Feature-driven development', 'Every feature follows the exact same five build stages across predictable package files: one clear instruction for any AI.'],
-  ['Secured middlewares', 'One plain TypeScript middleware file per table—deny by default, with zero decorators or DI containers.'],
+  ['Secured middlewares', 'One plain TypeScript middleware file per table, written by you, with zero decorators or DI containers.'],
   ['Keeps the LLM in check', 'The architecture is decided, so agents follow it across sessions instead of inventing one, and full-codebase refactors hold.'],
 ] as const
 
@@ -95,7 +95,7 @@ const flow = [
   ['Zod schema', 'packages/todos/schema.ts', 'Defines readable and writable contracts. Clients can submit only explicitly writable fields.'],
   ['Declarative form', 'UpdateForm', 'Executes the mutation with built-in loading and error state—no manual fetch handler.'],
   ['Interface gateway', 'app/actions.ts', 'Single five-operation Server Action switch (find, list, create, update, remove) across all tables.'],
-  ['Table middleware', 'packages/todos/middleware.ts', 'Domain authorization in one plain TypeScript file. Unregistered tables are rejected by default.'],
+  ['Table middleware', 'packages/todos/middleware.ts', 'Domain authorization in one plain TypeScript file.'],
   ['Database adapter', 'app/db.ts', 'PostgreSQL, Prisma, Supabase, Firestore, or browser IndexedDB with zero backend changes.'],
 ] as const
 
@@ -152,7 +152,7 @@ const tree = [
   ['packages/todos/middleware.ts', 'read & write rules for todos'],
   ['packages/invoices/middleware.ts', 'tenant & lock rules for invoices'],
   ['packages/members/middleware.ts', 'role & membership rules'],
-  ['app/actions.ts', 'single gateway; unregistered tables denied'],
+  ['app/actions.ts', 'single gateway to every table\'s middleware'],
 ] as const
 
 const middlewareCode = `// packages/invoices/middleware.ts
@@ -273,7 +273,6 @@ export default function FrameworkPage() {
           </p>
           <p>
             An engineer, security auditor, or coding agent opens one file and inspects every rule governing that table.
-            Unregistered tables are denied by default.
           </p>
           <ul className="fw-tree">
             {tree.map(([file, what]) => <li key={file}><code>{file}</code><span>{what}</span></li>)}
