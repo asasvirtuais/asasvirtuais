@@ -222,16 +222,20 @@ export default function FrameworkPage() {
         <div>
           <h2>Heavy refactors hold.</h2>
           <p>
-            When every feature has the same shape and every file has a fixed place, changing the data model means changing
-            predictable files, and nothing else. In the <a href="/never-broke-architecture">Guild RPG case study</a>, the
-            whole codebase was refactored five times without breaking.
+            Every feature has the same shape and every file has a fixed place. A change to the data model lands in
+            predictable files, and TypeScript points at each one, so an agent can refactor the whole codebase in one pass
+            without breaking what it didn’t touch.
           </p>
         </div>
-        <dl className="fw-refactor-facts">
-          <div><dt>5</dt><dd>full-codebase refactors, each done in a day or less</dd></div>
-          <div><dt>50</dt><dd>schema changes, landing in the same files every time</dd></div>
-          <div><dt>48</dt><dd>authorization changes, each in one middleware</dd></div>
-        </dl>
+        <div className="fw-refactor-steps">
+          <span>Invoices get a due date</span>
+          <ol>
+            <li><code>packages/invoices/schema.ts</code><em>add the field to readable and writable</em></li>
+            <li><code>packages/invoices/fields.tsx</code><em>its input</em></li>
+            <li><code>packages/invoices/forms.tsx</code><em>wherever the types point</em></li>
+            <li><code>packages/invoices/middleware.ts</code><em>only if a rule changes</em></li>
+          </ol>
+        </div>
       </section>
 
       <section className="fw-vs band" id="comparison">
@@ -254,6 +258,13 @@ export default function FrameworkPage() {
         </div>
         <p className="fw-vs-more">
           The long version: <a href="https://dev.to/asasvirtuais/asasvirtuais-vs-everything-4h0o" target="_blank" rel="noreferrer">asasvirtuais vs everything</a>.
+        </p>
+      </section>
+
+      <section className="fw-case band">
+        <p>
+          <b>Case study.</b> A coding agent built Guild RPG, a multi-tenant AI SaaS, on asasvirtuais.{' '}
+          <a href="/never-broke-architecture">Read it</a>
         </p>
       </section>
 

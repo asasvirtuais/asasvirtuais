@@ -199,10 +199,18 @@
 .fw-refactor > div { justify-self: end; }
 .fw-refactor p { color: var(--muted); margin: 16px 0 0; }
 .fw-refactor p a { color: var(--blue); }
-.fw-refactor-facts { border-top: 6px solid var(--ink); }
-.fw-refactor-facts div { display: grid; grid-template-columns: clamp(64px, 5.4vw, 92px) 1fr; gap: 18px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #dcdde1; }
-.fw-refactor-facts dt { font-size: clamp(36px, 3.6vw, 52px); font-weight: 700; letter-spacing: -.04em; line-height: 1; text-align: right; font-variant-numeric: tabular-nums; }
-.fw-refactor-facts dd { margin: 0; font-size: 16px; }
+.fw-refactor-steps > span { display: block; font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+.fw-refactor-steps ol { list-style: none; margin: 0; padding: 0; border-top: 6px solid var(--ink); counter-reset: step; }
+.fw-refactor-steps li { counter-increment: step; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid #dcdde1; }
+.fw-refactor-steps li::before { content: counter(step); grid-row: span 2; font-weight: 700; color: var(--blue); font-size: 18px; line-height: 1.3; }
+.fw-refactor-steps code { font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
+.fw-refactor-steps em { font-style: normal; font-size: 14.5px; color: var(--muted); }
+
+/* case study, one line */
+.fw-case { padding-block: 24px; border-top: 1px solid var(--line); }
+.fw-case p { margin-block: 0; color: var(--muted); font-size: 15px; }
+.fw-case b { color: var(--ink); }
+.fw-case a { color: var(--blue); font-weight: 600; }
 
 /* comparison */
 .fw-vs-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 64px; align-items: end; margin-bottom: 28px; }
