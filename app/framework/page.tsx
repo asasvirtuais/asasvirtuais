@@ -202,10 +202,10 @@ export default function FrameworkPage() {
 
       <section className="fw-demo band" id="demo" aria-labelledby="fw-demo-title">
         <div className="fw-demo-head">
-          <h2 id="fw-demo-title">Try it. This is the real framework, running in your browser.</h2>
+          <h2 id="fw-demo-title">Read the code. Then run it.</h2>
           <p>
-            Every click goes through the same CRUD interface and table middleware a production app uses, and its source lights up the
-            lines that ran. Sign in as <b>guest</b> to watch the middleware refuse.
+            On the left, the whole app: schema, table middleware, CRUD and forms. On the right, that code running in
+            your browser. Every click lights up the lines that ran. Sign in as <b>guest</b> to watch the middleware refuse.
           </p>
         </div>
         <LiveDemo />
@@ -334,14 +334,28 @@ export default function FrameworkPage() {
         </div>
       </section>
 
-      <section className="fw-consult band" aria-label="Consulting">
-        <p>
-          <b>Adopting asasvirtuais in a team, rescuing a vibe-coded app, or need a commercial license?</b> Talk to Asas
-          Virtuais, the company behind the framework.
-        </p>
-        <div className="fw-ctas">
-          <a className="sx-btn alt" href={LINKEDIN} target="_blank" rel="noreferrer">Message us on LinkedIn</a>
-          <a className="sx-btn alt" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      <section className="fw-licensing band" aria-labelledby="fw-licensing-title">
+        <div className="fw-licensing-head">
+          <h2 id="fw-licensing-title">Licensing</h2>
+          <p>Free to build with, for personal and commercial work. Commercial apps credit it.</p>
+        </div>
+        <div>
+          <table>
+            <caption className="sr-only">What the asasvirtuais license allows</caption>
+            <tbody>
+              <tr><th scope="row">Personal, learning, academic and non-commercial projects</th><td><b>Free.</b> No credit needed.</td></tr>
+              <tr><th scope="row">Commercial apps, websites and products</th><td><b>Free</b>, with a visible <code>Built with asasvirtuais</code> credit linked to asasvirtuais.com.</td></tr>
+              <tr><th scope="row">Commercial use without the credit</th><td><b>Commercial license</b> from Asas Virtuais.</td></tr>
+              <tr><th scope="row">Changing the code inside your own app</th><td><b>Allowed.</b></td></tr>
+              <tr><th scope="row">Forks, rebrands, templates, courses, or selling the framework itself</th><td className="no"><b>Not allowed.</b></td></tr>
+            </tbody>
+          </table>
+          <p className="fw-licensing-note">This is a summary. The LICENSE file in the repository is the version in force.</p>
+          <div className="fw-links">
+            <a href="/docs/license">License and commercial use</a>
+            <a href={`${REPO}/blob/main/LICENSE`} target="_blank" rel="noreferrer">LICENSE on GitHub</a>
+            <a href={`mailto:${EMAIL}?subject=asasvirtuais%20commercial%20license`}>Ask for a commercial license</a>
+          </div>
         </div>
       </section>
 
@@ -371,10 +385,6 @@ export default function FrameworkPage() {
               <p>{a}</p>
             </details>
           ))}
-          <p className="fw-license">
-            Free for personal and commercial use under the <a href="/docs/license">Asas Virtuais Attribution License</a>.
-            Commercial apps show “Built with asasvirtuais”.
-          </p>
         </div>
       </section>
 

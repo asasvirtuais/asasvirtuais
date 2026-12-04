@@ -6,8 +6,7 @@ const links = [
   { href: '/framework', label: 'Framework' },
   { href: '/docs', label: 'Docs' },
   { href: '/docs/comparison', label: 'Comparison' },
-  { href: '/never-broke-architecture', label: 'Case study' },
-  { href: '/docs/hire', label: 'Consulting' },
+  { href: '/docs/license', label: 'License' },
 ]
 
 // The most specific link that matches the current path is the current page.

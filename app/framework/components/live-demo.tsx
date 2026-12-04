@@ -80,6 +80,12 @@ export function LiveDemo() {
 
   return (
     <div className="fw-live">
+      <pre className="fw-source" aria-label="Source of this demo"><code>
+        {demoLines.map(([tags, line], i) => (
+          <span key={i} className={`ln ${state(tags)}`}>{line || ' '}{'\n'}</span>
+        ))}
+      </code></pre>
+
       <div className="fw-window">
         <div className="fw-window-bar">
           <span className="fw-url">todos.app</span>
@@ -103,12 +109,6 @@ export function LiveDemo() {
           {ran ? ran.text : 'Check a todo, add one, or delete one. Then sign in as guest and try the owner’s todos.'}
         </p>
       </div>
-
-      <pre className="fw-source" aria-label="Source of this demo"><code>
-        {demoLines.map(([tags, line], i) => (
-          <span key={i} className={`ln ${state(tags)}`}>{line || ' '}{'\n'}</span>
-        ))}
-      </code></pre>
     </div>
   )
 }
