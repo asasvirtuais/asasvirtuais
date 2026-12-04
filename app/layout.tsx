@@ -17,7 +17,7 @@ const title = 'Asas Virtuais | Software para startups e pequenos negócios'
 const description = 'Assessoria técnica e apoio no desenvolvimento para startups. Sistemas sob medida para pequenos negócios, pensados para cada caso e por um preço justo.'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://asasvirtuais.dev'),
+  metadataBase: new URL('https://asasvirtuais.com'),
   title,
   description,
   openGraph: {

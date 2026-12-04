@@ -1,43 +1,132 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
-import { Metadata } from 'next'
-import { CaseStudy } from './case-study'
+import type { Metadata } from 'next'
+import '@/components/site/site.css'
+import '../docs/docs.css'
+import './case-study.css'
+import { fontClasses } from '@/lib/fonts'
+import { SiteHeader } from '@/components/site/header'
+import { SiteFooter } from '@/components/site/footer'
+import { Markdown, headings } from '@/components/site/markdown'
+import { Toc } from '../docs/toc'
+import { SITE, REPO, FAST_TRACK } from '@/lib/docs'
 
-const title = 'Case study: the architecture never broke | asasvirtuais'
-const description = 'Case study: an autonomous coding agent built Guild RPG, a live multi-tenant platform, strictly within the asasvirtuais framework across 240 commits. The architecture never broke.'
-
-const url = 'https://asasvirtuais.com/never-broke-architecture'
+const name = 'Never Broke Architecture'
+const title = `${name} | asasvirtuais`
+const description =
+  'Guild RPG, a live multi-tenant AI SaaS, was built on asasvirtuais across 240 commits, 50 schema changes, 48 authorization changes and 5 full-app refactors. The architecture never broke.'
+const url = `${SITE}/never-broke-architecture`
+const APP = 'https://guildrpg.vercel.app'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://asasvirtuais.com'),
+  metadataBase: new URL(SITE),
   title,
   description,
   alternates: { canonical: url },
-  openGraph: { title, description, url, siteName: 'Asas Virtuais', images: [{ url: '/software/guild-rpg.png' }], type: 'article' },
-  twitter: { card: 'summary_large_image', title, description, images: ['/software/guild-rpg.png'] },
+  openGraph: { title: name, description, url, siteName: 'asasvirtuais', images: [{ url: '/software/guild-rpg.png' }], type: 'article' },
+  twitter: { card: 'summary_large_image', title: name, description, images: ['/software/guild-rpg.png'] },
 }
 
-export default async function GuildRPGCaseStudyPage() {
+const stats = [
+  ['5', 'full-app refactors', 'each done in a day or less, while features kept shipping'],
+  ['50', 'schema changes', 'types, forms and hooks followed the schema on their own'],
+  ['48', 'authorization changes', 'each one inside the middleware of the table it governs'],
+  ['19', 'tables', 'all behind the same five CRUD actions'],
+  ['240', 'commits', 'every feature wired the same way as the first'],
+  ['0', 'times it broke', 'no competing patterns, no rewrite'],
+] as const
+
+export default async function NeverBrokeArchitecturePage() {
   const markdown = await readFile(path.join(process.cwd(), 'content/guild-rpg-case-study.md'), 'utf8')
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Never Broke Architecture: a coding agent built a live multi-tenant SaaS on asasvirtuais',
+    headline: name,
     description,
     url,
-    image: 'https://asasvirtuais.com/software/guild-rpg.png',
+    image: `${SITE}/software/guild-rpg.png`,
     inLanguage: 'en',
-    author: { '@type': 'Person', name: 'Ícaro Capobianco', url: 'https://asasvirtuais.dev' },
-    publisher: { '@type': 'Organization', name: 'Asas Virtuais', url: 'https://asasvirtuais.com' },
+    author: { '@type': 'Organization', name: 'Asas Virtuais', url: SITE },
+    publisher: { '@type': 'Organization', name: 'Asas Virtuais', url: SITE },
     about: [
-      { '@type': 'SoftwareSourceCode', name: 'asasvirtuais', codeRepository: 'https://github.com/asasvirtuais/asasvirtuais-framework' },
-      { '@type': 'SoftwareApplication', name: 'Guild RPG', url: 'https://guildrpg.vercel.app', applicationCategory: 'GameApplication' },
+      { '@type': 'SoftwareSourceCode', name: 'asasvirtuais', codeRepository: REPO, url: `${SITE}/framework` },
+      { '@type': 'SoftwareApplication', name: 'Guild RPG', url: APP, applicationCategory: 'GameApplication' },
     ],
   }
+
   return (
-    <div lang="en">
+    <div className={`sx ${fontClasses}`} lang="en">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-      <CaseStudy markdown={markdown} />
+      <SiteHeader />
+      <main id="main">
+        <section className="nb-hero" aria-labelledby="nb-title">
+          <div>
+            <p className="nb-kicker">Case study · asasvirtuais</p>
+            <h1 id="nb-title">{name}.</h1>
+            <p className="nb-lead">
+              Guild RPG is a live, multi-tenant AI SaaS built on the asasvirtuais framework by a coding agent. In 240
+              commits it went through 50 schema changes, 48 authorization changes and 5 full-app refactors. Every
+              feature was still built the same way as the first one.
+            </p>
+            <div className="nb-ctas">
+              <a className="sx-btn" href="/framework">See the framework</a>
+              <a className="sx-btn alt" href={APP} target="_blank" rel="noreferrer">Open Guild RPG ↗</a>
+            </div>
+          </div>
+          <figure className="nb-shot">
+            <img src="/software/guild-rpg.png" alt="Guild RPG on a phone: a mission encounter with an AI illustration and the players' turns" width={880} height={1560} />
+            <figcaption>Guild RPG, in production at guildrpg.vercel.app</figcaption>
+          </figure>
+        </section>
+
+        <section className="nb-stats" aria-label="Results">
+          <dl>
+            {stats.map(([n, label, note]) => (
+              <div key={label} className={n === '0' ? 'zero' : undefined}>
+                <dt>{label}</dt>
+                <dd><strong>{n}</strong><span>{note}</span></dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <div className="nb-body">
+          <Toc items={headings(markdown)} />
+          <article className="nb-article">
+            <Markdown>{markdown}</Markdown>
+          </article>
+        </div>
+
+        <section className="nb-framework" aria-labelledby="nb-fw-title">
+          <div>
+            <p className="nb-kicker">The framework behind it</p>
+            <h2 id="nb-fw-title">The FDD framework that agents can’t break.</h2>
+          </div>
+          <div>
+            <p>
+              asasvirtuais decides once how forms, server actions, client state and database operations connect. Every
+              table gets the same five CRUD actions and one middleware for its rules, so a junior developer or a coding
+              agent builds each feature the same way, and a heavy refactor stays a one-day job.
+            </p>
+            <div className="nb-links">
+              <a href="/framework">Framework overview</a>
+              <a href="/docs/getting-started">Getting started</a>
+              <a href="/docs/comparison">Comparison</a>
+              <a href={REPO} target="_blank" rel="noreferrer">GitHub</a>
+            </div>
+          </div>
+        </section>
+
+        <section className="nb-company" aria-label="Asas Virtuais">
+          <p>
+            <b>Asas Virtuais</b> makes and maintains asasvirtuais and helps teams adopt it.{' '}
+            <a href="/">Visit Asas Virtuais</a> · <a href="/docs/hire">Consulting</a>
+          </p>
+          <p>Need an app built on it? Our partner <a href={FAST_TRACK}>Fast Track BTA</a> builds them.
+          </p>
+        </section>
+      </main>
+      <SiteFooter />
     </div>
   )
 }

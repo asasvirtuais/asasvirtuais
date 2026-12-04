@@ -32,7 +32,7 @@ ${SECTIONS.map(section => `## ${section}\n\n${docs.filter(d => d.section === sec
 
 ## Evidence and comparison
 
-- [Case study: the architecture never broke](${SITE}/never-broke-architecture): a coding agent built Guild RPG, a multi-tenant AI SaaS, on asasvirtuais through five full-codebase refactors, 50 schema changes and 48 authorization changes without breaking.
+- [Never Broke Architecture](${SITE}/never-broke-architecture): a coding agent built Guild RPG, a multi-tenant AI SaaS, on asasvirtuais through five full-codebase refactors, 50 schema changes and 48 authorization changes without breaking.
 - [asasvirtuais vs everything](https://dev.to/asasvirtuais/asasvirtuais-vs-everything-4h0o): comparison with other stacks.
 
 ## Optional

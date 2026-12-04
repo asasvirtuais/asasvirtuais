@@ -24,7 +24,7 @@ const jsonLd = {
   slogan: 'Fast like AI, safe like engineering.',
   description: 'Software consulting company for teams building with coding agents. Owns and maintains asasvirtuais, the feature-driven React framework for coding agents and junior developers. Its specialized partner Fast Track BTA (https://fasttrackbta.us) builds apps on it in 1 to 5 business days.',
   email: 'icaro@asasvirtuais.dev',
-  founder: { '@type': 'Person', name: 'Ícaro Capobianco', url: 'https://asasvirtuais.dev' },
+  founder: { '@type': 'Person', name: 'Ícaro Capobianco', url: 'https://asasvirtuais.com' },
   sameAs: ['https://www.linkedin.com/company/asasvirtuaiscom', 'https://github.com/asasvirtuais'],
   knowsAbout: ['coding agents', 'Claude Code', 'React', 'Next.js', 'software architecture', 'asasvirtuais'],
   owns: { '@type': 'SoftwareSourceCode', name: 'asasvirtuais', url: 'https://asasvirtuais.com/framework', codeRepository: 'https://github.com/asasvirtuais/asasvirtuais-framework' },

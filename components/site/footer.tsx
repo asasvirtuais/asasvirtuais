@@ -18,6 +18,7 @@ export function SiteFooter() {
         </div>
         <div>
           <h4>Company</h4>
+          <a href="/">Asas Virtuais</a>
           <a href="/never-broke-architecture">Case study</a>
           <a href="/docs/hire">Hire us</a>
           <a href={FAST_TRACK}>Fast Track BTA</a>
