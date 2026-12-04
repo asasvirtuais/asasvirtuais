@@ -25,6 +25,9 @@ const seed: Todo[] = [
   { id: '2', title: 'Quote form for the office', done: false, author: 'owner' },
   { id: '3', title: 'Crew schedule view', done: false, author: 'owner' },
 ]
+// One object for the life of the page: TableProvider merges asAbove into its index whenever it changes, so a new
+// object on every render would put the seed rows back over every update and delete.
+const seedIndex = Object.fromEntries(seed.map(t => [t.id, t]))
 
 const wait = () => new Promise(r => setTimeout(r, 200 + Math.random() * 160))
 
@@ -54,13 +57,20 @@ export function LiveDemo() {
         await wait(); const row = { ...data, id: String(Date.now()), author: roleRef.current }; rows.current.set(row.id, row); return row
       },
       async update({ id, data }: { id: string, data: Partial<Todo> }) {
-        await wait(); const row = { ...rows.current.get(id)!, ...data }; rows.current.set(id, row); return row
+        await wait(); const row = rows.current.get(id); if (!row) throw new Error('Not found')
+        const next = { ...row, ...data }; rows.current.set(id, next); return next
       },
-      async remove({ id }: { id: string }) { await wait(); const row = rows.current.get(id)!; rows.current.delete(id); return row },
+      async remove({ id }: { id: string }) {
+        await wait(); const row = rows.current.get(id); if (!row) throw new Error('Not found'); rows.current.delete(id); return row
+      },
     }
     const guard = (op: Op, id?: string) => {
       const row = id ? rows.current.get(id) : undefined
       const who = roleRef.current
+      if (id && !row) {
+        report(op, false, `${op} todos/${id} as ${who}: not found`)
+        throw new Error('Not found: this todo was deleted.')
+      }
       if (row && row.author !== who) {
         report(op, false, `${op} todos/${id} as ${who}: refused by the middleware`)
         throw new Error(`Forbidden: only the ${row.author} can ${op} this todo.`)
@@ -97,8 +107,8 @@ export function LiveDemo() {
           </div>
         </div>
         <InterfaceProvider {...actions}>
-          <TableProvider table='todos' schema={schema} asAbove={Object.fromEntries(seed.map(t => [t.id, t]))}>
-            <div className="fw-app">
+          <TableProvider table='todos' schema={schema} asAbove={seedIndex}>
+            <div className="fw-app" key={role}>
               <Stats />
               <CreateTodo />
               <Todos />
