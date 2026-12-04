@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getDocs, getDoc, siteLinks, SITE, REPO } from '@/lib/docs'
+import { getDocs, getDoc, siteLinks, markdownLinks, SITE, REPO } from '@/lib/docs'
 import { Markdown, headings } from '@/components/site/markdown'
 import { Sidebar } from '../sidebar'
 import { Toc } from '../toc'
+import { CopySnippet } from '../copy-md'
 
 export const dynamicParams = false
 
@@ -14,13 +15,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const doc = getDoc((await params).slug)
   if (!doc) return {}
-  const title = `${doc.title} | asasvirtuais docs`
+  const title = `${doc.title} | asasvirtuais Wiki & Docs`
   const url = `${SITE}/docs/${doc.slug}`
   return {
     metadataBase: new URL(SITE),
     title,
     description: doc.description,
-    alternates: { canonical: url, types: { 'text/markdown': `${url}.md` } },
+    alternates: { canonical: url, types: { 'text/markdown': `${url}.md`, 'text/plain': `${SITE}/llms.txt` } },
     openGraph: { title, description: doc.description, url, siteName: 'asasvirtuais', type: 'article', images: ['/og/asasvirtuais-com.png'] },
     twitter: { card: 'summary_large_image', title, description: doc.description },
   }
@@ -32,11 +33,12 @@ export default async function DocPage({ params }: { params: Promise<{ slug: stri
   if (!doc) notFound()
 
   const docs = getDocs()
-  const i = docs.findIndex(d => d.slug === slug)
+  const i = docs.findIndex(d => d.slug === doc.slug)
   const prev = docs[i - 1]
   const next = docs[i + 1]
-  const url = `${SITE}/docs/${slug}`
-  // Pages with side by side code take the width of the "on this page" column.
+  const url = `${SITE}/docs/${doc.slug}`
+  const rawMarkdown = `# ${doc.title}\n\n> ${doc.description}\n\nSource: ${url}\n\n${markdownLinks(doc.markdown.replace(/^# .*\n+/, ''))}`
+  // Pages with side-by-side code comparisons expand into the right TOC column.
   const wide = /^```\w+ \S/m.test(doc.markdown)
 
   const jsonLd = {
@@ -48,15 +50,15 @@ export default async function DocPage({ params }: { params: Promise<{ slug: stri
         description: doc.description,
         url,
         inLanguage: 'en',
-        about: { '@type': 'SoftwareSourceCode', name: 'asasvirtuais', codeRepository: REPO },
+        about: { '@type': 'SoftwareSourceCode', name: 'asasvirtuais', codeRepository: REPO, url: `${SITE}/framework` },
         publisher: { '@type': 'Organization', name: 'Asas Virtuais', url: SITE },
-        isPartOf: { '@type': 'WebSite', name: 'asasvirtuais docs', url: `${SITE}/docs` },
+        isPartOf: { '@type': 'WebSite', name: 'asasvirtuais Architecture Wiki & Docs', url: `${SITE}/docs` },
       },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Docs', item: `${SITE}/docs` },
-          { '@type': 'ListItem', position: 2, name: doc.section },
+          { '@type': 'ListItem', position: 1, name: 'Asas Virtuais', item: SITE },
+          { '@type': 'ListItem', position: 2, name: 'Wiki & Docs', item: `${SITE}/docs` },
           { '@type': 'ListItem', position: 3, name: doc.title, item: url },
         ],
       },
@@ -66,11 +68,21 @@ export default async function DocPage({ params }: { params: Promise<{ slug: stri
   return (
     <div className={wide ? 'dx dx-wide' : 'dx'}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-      <Sidebar current={slug} />
+      <Sidebar current={doc.slug} />
       <main id="main" className="dx-main">
-        <div className="dx-crumbs"><a href="/docs">Docs</a><span>/</span><span>{doc.section}</span></div>
-        <Markdown>{siteLinks(doc.markdown)}</Markdown>
+        <div className="dx-topbar">
+          <div className="dx-crumbs">
+            <a href="/docs">Wiki &amp; Docs</a>
+            <span>/</span>
+            <span>{doc.section}</span>
+          </div>
+          <div className="dx-doc-tools">
+            <CopySnippet value={rawMarkdown} label="Copy page as Markdown" doneLabel="Markdown copied" />
+            <a className="dx-raw-link" href={`/docs/${doc.slug}.md`}>Raw .md</a>
+          </div>
+        </div>
 
+        <Markdown>{siteLinks(doc.markdown)}</Markdown>
 
         <nav className="dx-pager" aria-label="Pages">
           {prev && <a href={`/docs/${prev.slug}`}><small>← Previous</small>{prev.title}</a>}
@@ -78,10 +90,11 @@ export default async function DocPage({ params }: { params: Promise<{ slug: stri
         </nav>
 
         <div className="dx-meta">
-          <a href={`${REPO}/blob/main/docs/${slug}.md`}>Edit on GitHub</a>
-          <a href={`/docs/${slug}.md`}>View as Markdown</a>
-          <a href="/llms-full.txt">All docs for LLMs</a>
-          <a href="/docs/support">Support the project</a>
+          <a href={`${REPO}/blob/main/docs/${doc.slug}.md`}>Source on GitHub</a>
+          <a href={`/docs/${doc.slug}.md`}>View as Markdown (.md)</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/llms-full.txt">llms-full.txt</a>
+          <a href="/docs/hire">Consulting &amp; turnkey builds</a>
         </div>
       </main>
       {!wide && <Toc items={headings(doc.markdown)} />}

@@ -83,8 +83,15 @@ export function searchDocs(query: string, limit = 5) {
   const words = query.toLowerCase().split(/\W+/).filter(w => w.length > 1)
   return getDocs()
     .map(doc => {
-      const haystack = `${doc.title} ${doc.description} ${doc.markdown}`.toLowerCase()
-      const score = words.reduce((sum, w) => sum + (haystack.split(w).length - 1) + (doc.title.toLowerCase().includes(w) ? 10 : 0), 0)
+      const titleLower = doc.title.toLowerCase()
+      const descLower = doc.description.toLowerCase()
+      const haystack = `${titleLower} ${descLower} ${doc.markdown.toLowerCase()}`
+      const score = words.reduce((sum, w) => (
+        sum
+        + (haystack.split(w).length - 1)
+        + (titleLower.includes(w) ? 14 : 0)
+        + (descLower.includes(w) ? 6 : 0)
+      ), 0)
       const at = words.map(w => doc.markdown.toLowerCase().indexOf(w)).filter(i => i >= 0).sort((a, b) => a - b)[0] ?? 0
       return { doc, score, excerpt: doc.markdown.slice(Math.max(0, at - 160), at + 340).replace(/\s+/g, ' ').trim() }
     })

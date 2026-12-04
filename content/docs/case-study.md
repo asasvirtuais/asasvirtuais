@@ -1,36 +1,34 @@
 ---
 title: "Never Broke Architecture"
-description: A coding agent built Guild RPG, a live multi-tenant AI SaaS, on asasvirtuais in about 10 working days. 240 commits, 19 tables, 5 refactors, 0 architecture breaks.
+description: Production benchmark: an autonomous coding agent built Guild RPG, a live multi-tenant subscription AI SaaS, on asasvirtuais across 240 commits, 19 tables, and 5 full-codebase refactors with zero architecture breaks.
 order: 12
 section: Company
 ---
 
 # Never Broke Architecture
 
-A coding agent built [Guild RPG](https://guildrpg.vercel.app), a live multi-tenant, subscription-based AI SaaS, on
-asasvirtuais from a written spec. Mostly from a phone, entirely by Claude Code, with no lines changed by hand.
+An autonomous coding agent built **[Guild RPG](https://guildrpg.vercel.app)**—a live, multi-tenant, subscription-based AI SaaS—entirely on `asasvirtuais` from a written product specification. Prompted largely from a phone through Claude Code, with zero lines edited by hand, the repository scaled continuously without a single architectural regression.
 
-| | |
+| Engineering Metric | Production Telemetry |
 |---|---|
-| Working days | about 10 |
-| Commits by the agent | 240 |
-| Database tables | 19 |
-| Commits that changed the schema | 50 |
-| Commits that changed authorization rules | 48 |
-| Full-codebase refactors | 5, each in a day or less |
-| Times the architecture broke | **0** |
+| Active build time | ~10 working days |
+| Commits authored by the coding agent | **240** |
+| Relational domain tables | **19** |
+| Schema-modifying commits | **50** |
+| Authorization & role-rule commits | **48** |
+| Full-codebase architectural refactors | **5** (each completed in a day or less) |
+| Architectural regressions / rewrites | **0** |
 
-Guild RPG is a multiplayer play-by-post RPG with AI-generated scenes, five guild roles and an AI game master.
+Guild RPG is a multiplayer play-by-post tabletop platform featuring AI-illustrated encounters, five guild permission tiers, subscription billing, and an autonomous AI game master.
 
-## What the codebase never had
+## Failure modes eliminated by the architecture
 
-- Type updates by hand across dozens of files after a database change.
-- A pile of server actions, each with its own access to the database.
-- Permission checks repeated, and drifting, across features.
-- `useState` copies of rows and manual refetching after saves.
+- **Zero manual type cascading:** Schema changes propagated automatically through Zod contracts to forms, hooks, and table providers.
+- **Zero ad-hoc database endpoints:** Every single-table read and write passed through the five-method Interface in `app/actions.ts`.
+- **Zero scattered permission checks:** All 48 authorization updates stayed confined to each domain model's `packages/{model}/middleware.ts`.
+- **Zero client cache drift:** Components subscribed to the reactive table index—with no local `useState` row copies or manual query-key invalidation.
 
-**Read the full case study:**
+**Read the complete engineering breakdown:**
 [asasvirtuais.com/never-broke-architecture](https://asasvirtuais.com/never-broke-architecture)
 
-Comparing asasvirtuais with other stacks? Read
-[asasvirtuais vs everything](https://dev.to/asasvirtuais/asasvirtuais-vs-everything-4h0o).
+Evaluating `asasvirtuais` against other React & full-stack architectures? See the [side-by-side stack comparison](./comparison.md) or read [asasvirtuais vs everything](https://dev.to/asasvirtuais/asasvirtuais-vs-everything-4h0o).
