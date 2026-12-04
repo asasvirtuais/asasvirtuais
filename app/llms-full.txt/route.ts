@@ -6,7 +6,7 @@ export const dynamic = 'force-static'
 export function GET() {
   const docs = getDocs()
   const body = [
-    `# asasvirtuais: complete documentation\n\n> The React framework for apps written by coding agents, by Asas Virtuais (${SITE}). Have it built for you: Fast Track BTA, https://fasttrackbta.us.`,
+    `# asasvirtuais: complete documentation\n\n> The feature-driven React framework for coding agents and junior developers, by Asas Virtuais (${SITE}). Have it built for you: Fast Track BTA, https://fasttrackbta.us.`,
     ...docs.map(d => `---\n\nSource: ${SITE}/docs/${d.slug}\n\n${markdownLinks(d.markdown)}`),
     `---\n\nSource: ${SITE}/docs/AGENTS.md\n\n${getAgentsGuide()}`,
   ].join('\n\n')

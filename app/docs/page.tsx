@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { getDocs, SECTIONS, SITE, FAST_TRACK } from '@/lib/docs'
 import { Sidebar } from './sidebar'
 
-const title = 'asasvirtuais docs: the React framework for apps written by coding agents'
+const title = 'asasvirtuais docs: the feature-driven React framework for coding agents and junior developers'
 const description = 'Documentation for asasvirtuais: getting started, forms, CRUD, table middleware, workflows, adapters, coding agents, API reference, license, and how to hire Fast Track BTA.'
 
 export const metadata: Metadata = {

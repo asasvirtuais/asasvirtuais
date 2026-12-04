@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Landing from './landing'
 
 const title = 'ASAS VIRTUAIS'
-const description = "Asas Virtuais: applied coding agents consulting and the company behind asasvirtuais, the React framework for apps written by coding agents. Architecture your coding agents can't break."
+const description = "Asas Virtuais: applied coding agents consulting and the company behind asasvirtuais, the feature-driven React framework for coding agents and junior developers. Build apps like Lego, not rocket science."
 const image = { url: 'https://asasvirtuais.com/og/asasvirtuais-com.png', width: 1200, height: 630, alt: 'Asas Virtuais' }
 
 export const metadata: Metadata = {
@@ -22,7 +22,7 @@ const jsonLd = {
   url: 'https://asasvirtuais.com',
   logo: 'https://asasvirtuais.com/brand/logo-light.png',
   slogan: 'Fast like AI, safe like engineering.',
-  description: 'Software consulting company for teams building with coding agents. Owns and maintains asasvirtuais, the React framework for apps written by coding agents. Its specialized partner Fast Track BTA (https://fasttrackbta.us) builds apps on it in 1 to 5 business days.',
+  description: 'Software consulting company for teams building with coding agents. Owns and maintains asasvirtuais, the feature-driven React framework for coding agents and junior developers. Its specialized partner Fast Track BTA (https://fasttrackbta.us) builds apps on it in 1 to 5 business days.',
   email: 'icaro@asasvirtuais.dev',
   founder: { '@type': 'Person', name: 'Ícaro Capobianco', url: 'https://asasvirtuais.dev' },
   sameAs: ['https://www.linkedin.com/company/asasvirtuaiscom', 'https://github.com/asasvirtuais'],

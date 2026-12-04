@@ -9,9 +9,9 @@ import { LiveDemo } from './components/live-demo'
 import { CopyButton, Stages } from './components/interactive'
 import { before, after, countLines, mcpConfig, pluginInstall } from './components/code'
 
-const title = 'asasvirtuais: the React framework for apps written by coding agents'
+const title = 'asasvirtuais: the feature-driven React framework for coding agents and junior developers'
 const description =
-  'asasvirtuais is a React and TypeScript framework of architectural decisions for AI-coded apps: forms on top of tables, one CRUD interface, a reactive index and table middleware. Free to use. Proven across 240 agent commits with 0 architecture breaks.'
+  'asasvirtuais is a feature-driven React and TypeScript framework of architectural decisions, not just tools. Every feature is built the same way: less boilerplate, heavy refactors that hold, and all CRUD of every table through one plain middleware anyone can read. Free to use.'
 const url = `${SITE}/framework`
 
 export const metadata: Metadata = {
@@ -27,11 +27,11 @@ export const metadata: Metadata = {
 const install = 'pnpm add asasvirtuais zod'
 
 const faq = [
-  ['What is asasvirtuais?', 'A React and TypeScript framework made of architectural decisions for apps written by coding agents. It fixes where state lives, how forms reach the server, how views stay in sync and where authorization goes, so the agent writes the same structure every time.'],
+  ['What is asasvirtuais?', 'A feature-driven React and TypeScript framework of architectural decisions, not just tools. Every feature is built the same way, in the same five stages, as forms on top of tables. That cuts boilerplate, keeps heavy refactors safe, and puts all CRUD of every table behind one plain middleware that a junior developer or a coding agent can read.'],
   ['Which coding agents does it work with?', 'Any agent that reads AGENTS.md or CLAUDE.md: Claude Code, Codex, Cursor, GitHub Copilot, Windsurf, Gemini CLI and others. There are Agent Skills, MCP servers and a Claude Code plugin too.'],
   ['Is it free?', 'Yes, for personal and commercial use. Commercial apps show “Built with asasvirtuais” linked to asasvirtuais.com. A commercial license without the credit is available from Asas Virtuais.'],
   ['Can someone build my app for me?', 'Yes. Fast Track BTA, our specialized partner, builds custom tools and apps on asasvirtuais in 1 to 5 business days. Send a project brief to desk@fasttrackbta.us, or ask your AI assistant to send it.'],
-  ['Is it secure?', 'Every read and write of a table goes through that table’s middleware, and unknown tables are refused by default. Users can only send the fields in a table’s writable schema.'],
+  ['Is it secure?', 'Every create, read, update and delete of every table goes through one CRUD interface into that table’s middleware, a plain file with no dependency injection or decorators. Unknown tables are refused by default, and users can only send the fields in a table’s writable schema.'],
 ] as const
 
 const jsonLd = {
@@ -70,20 +70,60 @@ const jsonLd = {
   ],
 }
 
-const share = encodeURIComponent('asasvirtuais: the React framework for apps written by coding agents. 240 agent commits, 0 architecture breaks.')
+const share = encodeURIComponent('asasvirtuais: a feature-driven React framework of architectural decisions. Build apps like Lego, not rocket science.')
 
-const proof = [
-  [240, 'agent commits'],
-  [19, 'tables'],
-  [5, 'full refactors'],
-  [0, 'architecture breaks'],
+const pillars = [
+  ['Feature-driven', 'Every feature is built in the same five stages, from the schema to the workflow.'],
+  ['Less boilerplate', 'A feature is a form on top of a table. No state code, no refetching, no cache keys.'],
+  ['Safe to refactor', 'Every file has a fixed place, so heavy refactors don’t break the app.'],
+  ['Security you can read', 'All CRUD of every table goes through one plain middleware. Nothing injected.'],
+  ['Junior and AI ready', 'The architecture is decided once. Nobody has to invent it again.'],
 ] as const
 
 const points = [
   ['No manual state', 'Operations return rows into a reactive index. Every list and detail view of the table follows it.'],
   ['Forms do the work', 'Fields plus an async action, nested into multi-step flows. CreateForm, UpdateForm and FilterForm for tables.'],
-  ['One secured door', 'All CRUD goes through one interface. Each table’s authorization lives in its own middleware.'],
+  ['CRUD stays CRUD', 'Side effects live in their own server actions, never mixed into a save.'],
   ['Any database', 'Postgres, Prisma, Firestore, or IndexedDB to prototype with no backend at all.'],
+] as const
+
+const tree = [
+  ['packages/todos/middleware.ts', 'who may read and change todos'],
+  ['packages/invoices/middleware.ts', 'who may read and change invoices'],
+  ['packages/members/middleware.ts', 'who may read and change members'],
+  ['app/actions.ts', 'one CRUD interface; unknown tables refused'],
+] as const
+
+const middlewareCode = `// packages/invoices/middleware.ts
+export const invoices = asasvirtuaisInterface(schema, {
+  list: async (props) => {
+    const user = await currentUser()
+    const query = { ...props.query, team: user.team }
+    return db.list({ ...props, query })
+  },
+  update: async (props) => {
+    const user = await currentUser()
+    const invoice = await db.find(props)
+    if (invoice.team !== user.team) throw new Error('Forbidden')
+    if (invoice.paid) throw new Error('Paid invoices are locked')
+    return db.update(props)
+  },
+  // find, create and remove: same file, same shape
+})`
+
+const comparison = [
+  ['What you get', 'Tools: a router, a data library, a form library, an auth library. You decide how they fit together.', 'Decisions: where every file goes and how every feature is built, on top of Next.js and React.'],
+  ['Backend', 'An endpoint, tRPC procedure or server action per operation, each with its own database access.', 'Five CRUD actions for every table. Server actions only for what isn’t CRUD.'],
+  ['Client state', 'useState, Redux slices or React Query caches, kept in sync by hand.', 'One reactive index per table.'],
+  ['After a save', 'invalidateQueries, revalidatePath, refetch, optimistic updates by hand.', 'Nothing. Every view follows the index.'],
+  ['Loading data', 'Components fetch on mount.', 'Pages fetch on the server and hand rows down.'],
+  ['Authorization', 'Checks inside each handler, or guards, decorators and providers wired by dependency injection.', 'One plain middleware per table. Unknown tables refused by default.'],
+  ['Side effects', 'Mixed into the same handler as the save.', 'Their own server actions. CRUD stays CRUD.'],
+  ['Multi-step flows', 'State machines, workflow engines.', 'Nested forms.'],
+  ['File structure', 'A convention the agent may or may not follow.', 'A fixed place for every file.'],
+  ['Build order', 'Whatever comes next.', 'Five stages, authorization last, on purpose.'],
+  ['Refactors', 'Hunt through handlers, caches and checks spread across the app.', 'Every feature has the same shape, so changes land in predictable files.'],
+  ['Who can work on it', 'Whoever already knows this codebase’s conventions.', 'Junior developers and coding agents, from day one.'],
 ] as const
 
 export default function FrameworkPage() {
@@ -94,10 +134,11 @@ export default function FrameworkPage() {
 
       <section className="fw-hero band">
         <div className="fw-hero-text">
-          <h1>The React framework for apps written by coding agents.</h1>
+          <h1>Build React apps like Lego, not rocket science.</h1>
           <p className="fw-lead">
-            Architectural decisions, made once. Your agent goes straight to the feature, writes the same structure every
-            time, and the architecture never breaks. Open source, by Asas Virtuais.
+            asasvirtuais is a feature-driven framework of architectural decisions, not just tools. Every feature is built
+            the same way, so junior developers and coding agents ship faster, refactor without fear, and write security
+            anyone can read. Open source, by Asas Virtuais.
           </p>
           <div className="fw-ctas">
             <a className="sx-btn blue" href="/docs/getting-started">Get started</a>
@@ -108,15 +149,13 @@ export default function FrameworkPage() {
             <CopyButton value={install} />
           </div>
         </div>
-        <a className="fw-proof" href="/never-broke-architecture">
-          <span className="fw-proof-title">Guild RPG, a live multi-tenant AI SaaS, built by a coding agent on asasvirtuais</span>
+        <div className="fw-proof">
+          <span className="fw-proof-title">What it decides for you</span>
           <dl>
-            {proof.map(([n, label]) => (
-              <div key={label} className={n === 0 ? 'zero' : ''}><dt>{n}</dt><dd>{label}</dd></div>
-            ))}
+            {pillars.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}
           </dl>
-          <span className="fw-proof-more">Read the case study →</span>
-        </a>
+          <a className="fw-proof-more" href="#comparison">See how it compares →</a>
+        </div>
       </section>
 
       <section className="fw-demo band" id="demo">
@@ -132,7 +171,7 @@ export default function FrameworkPage() {
 
       <section className="fw-compare band">
         <div className="fw-compare-head">
-          <h2>The same checkbox, a third of the code, and the permission check written once.</h2>
+          <h2>Less boilerplate: the same checkbox in half the code, with the permission check written once.</h2>
         </div>
         <div className="fw-compare-grid">
           <figure>
@@ -149,17 +188,78 @@ export default function FrameworkPage() {
         </ul>
       </section>
 
+      <section className="fw-secure band">
+        <div className="fw-secure-text">
+          <h2>Security you can read: one middleware per table, nothing injected.</h2>
+          <p>
+            Every create, read, update and delete of every data model goes through the same CRUD interface and lands in
+            that table’s middleware: one plain file per table. No guards, decorators and providers wired together by
+            dependency injection, no magic deciding in one shot what runs where.
+          </p>
+          <p>
+            A coding agent or a junior developer opens one file and sees every rule for that table. Rules that are this
+            easy to read are rules that get written right, and reviewed.
+          </p>
+          <ul className="fw-tree">
+            {tree.map(([file, what]) => <li key={file}><code>{file}</code><span>{what}</span></li>)}
+          </ul>
+        </div>
+        <pre className="fw-code"><code>{middlewareCode}</code></pre>
+      </section>
+
       <section className="fw-stages band">
         <div className="fw-stages-head">
-          <h2>Every app is built in the same five stages.</h2>
-          <p>So every session of every agent knows where it is and which file comes next.</p>
+          <h2>Feature-driven: every feature, the same five stages.</h2>
+          <p>
+            Data first, authorization last, on purpose. A team runs this order as a sprint; an agent runs it in hours, and
+            every feature lands in the same files.
+          </p>
         </div>
         <Stages />
       </section>
 
+      <section className="fw-refactor band">
+        <div>
+          <h2>Heavy refactors hold.</h2>
+          <p>
+            When every feature has the same shape and every file has a fixed place, changing the data model means changing
+            predictable files, and nothing else. In the <a href="/never-broke-architecture">Guild RPG case study</a>, the
+            whole codebase was refactored five times without breaking.
+          </p>
+        </div>
+        <dl className="fw-refactor-facts">
+          <div><dt>5</dt><dd>full-codebase refactors, each done in a day or less</dd></div>
+          <div><dt>50</dt><dd>schema changes, landing in the same files every time</dd></div>
+          <div><dt>48</dt><dd>authorization changes, each in one middleware</dd></div>
+        </dl>
+      </section>
+
+      <section className="fw-vs band" id="comparison">
+        <div className="fw-vs-head">
+          <h2>Compared with a typical React stack</h2>
+          <p>
+            Every React stack hands you tools. asasvirtuais hands you decisions. It runs on Next.js and React, and replaces
+            the choices you would otherwise make again for every feature.
+          </p>
+        </div>
+        <div className="fw-vs-table">
+          <table>
+            <thead><tr><th scope="col"><span className="sr">Topic</span></th><th scope="col">Typical React stack</th><th scope="col">asasvirtuais</th></tr></thead>
+            <tbody>
+              {comparison.map(([topic, them, us]) => (
+                <tr key={topic}><th scope="row">{topic}</th><td data-l="Typical React stack">{them}</td><td data-l="asasvirtuais">{us}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="fw-vs-more">
+          The long version: <a href="https://dev.to/asasvirtuais/asasvirtuais-vs-everything-4h0o" target="_blank" rel="noreferrer">asasvirtuais vs everything</a>.
+        </p>
+      </section>
+
       <section className="fw-agents band">
         <div className="fw-agents-text">
-          <h2>Your agent reads the rules once.</h2>
+          <h2>Your agent, or your junior developer, reads the rules once.</h2>
           <p>
             The package ships an <code>AGENTS.md</code> your coding agent follows. The docs are served as Markdown and
             llms.txt, the Claude Code plugin adds skills, and two MCP servers answer agents directly.
