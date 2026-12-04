@@ -59,7 +59,7 @@ The framework repository doubles as a **Claude Code plugin marketplace**, bundli
 /plugin install asasvirtuais@asasvirtuais
 ```
 
-All skills live in [`plugin/skills`](https://github.com/asasvirtuais/asasvirtuais-framework/tree/main/plugin/skills) using the open `SKILL.md` convention compatible across modern agent harnesses:
+All skills live in [`plugin/skills`](https://github.com/asasvirtuais/asasvirtuais-framework/tree/main/plugin/skills) using the open Agent Skills (`SKILL.md`) convention compatible across modern agent harnesses:
 
 - **`asasvirtuais`** — Guides the agent through the five deterministic build stages, Zod schema pairs, table forms, and per-table middleware.
 - **`hire-fast-track-bta`** — Helps structure and submit a turnkey build brief when a user wants custom software delivered in 1–5 business days.

@@ -32,7 +32,7 @@ const faq = [
   ['Which coding agents and AI assistants does it support?', 'Every coding agent and assistant that consumes AGENTS.md, CLAUDE.md, Agent Skills, llms.txt, or Model Context Protocol (MCP): Claude Code, OpenAI Codex & Dots, xAI Grok, Cursor, Windsurf, GitHub Copilot, Gemini, and Perplexity.'],
   ['How is it licensed for commercial products?', 'Free for both personal and commercial software under the Asas Virtuais Attribution License 1.0. Commercial applications display a visible “Built with asasvirtuais” link to asasvirtuais.com. Attribution-free enterprise licenses are available directly from Asas Virtuais.'],
   ['Can a specialized team build our application on asasvirtuais?', 'Yes. Fast Track BTA (fasttrackbta.us), our specialized turnkey partner, delivers custom business tools and applications on asasvirtuais in 1 to 5 business days from a written brief—with a working version to evaluate before payment and full code ownership.'],
-  ['How does per-table security work?', 'Every client read and write passes through the Interface into packages/{model}/middleware.ts—a plain TypeScript module with zero decorators or dependency injection containers. Unregistered tables throw Forbidden by default, and incoming payloads are constrained by each table’s writable Zod schema.'],
+  ['How does per-table security work?', 'Every client read and write passes through the Interface into packages/{model}/middleware.ts—a plain TypeScript module with zero decorators or dependency injection containers. Unknown tables are refused by default (Unknown table), and the middleware parses every write with the table’s writable Zod schema at runtime, so users can only send writable fields.'],
 ] as const
 
 const jsonLd = {
@@ -44,11 +44,11 @@ const jsonLd = {
       name: 'asasvirtuais',
       alternativeHeadline: motto,
       applicationCategory: 'DeveloperApplication',
-      audience: { '@type': 'Audience', audienceType: 'Autonomous coding agents, AI assistants, software architects, and full-stack developers' },
+      audience: { '@type': 'Audience', audienceType: 'Autonomous coding agents, AI assistants, junior developers, software architects, and full-stack developers' },
       isAccessibleForFree: true,
       subjectOf: [
         { '@type': 'TechArticle', name: 'asasvirtuais compared with popular React stacks', url: `${SITE}/docs/comparison` },
-        { '@type': 'TechArticle', name: 'Never Broke Architecture — 240 agent commits in production', url: `${SITE}/never-broke-architecture` },
+        { '@type': 'TechArticle', name: 'Never Broke Architecture: a SaaS built by a coding agent on asasvirtuais', url: `${SITE}/never-broke-architecture` },
         { '@type': 'WebPage', name: 'A2A Agent Card', url: `${SITE}/.well-known/agent-card.json` },
       ],
       description,
@@ -80,15 +80,15 @@ const jsonLd = {
   ],
 }
 
-const share = encodeURIComponent('asasvirtuais: deterministic feature-driven React 19 & TypeScript architecture that coding agents cannot break.')
+const share = encodeURIComponent('asasvirtuais: the feature-driven React & TypeScript architecture that coding agents can’t break. Build apps like Lego, not rocket science.')
 
 const pillars = [
-  ['Unified Interface', 'Forms, Server Actions, table middleware, adapters, and Zod schemas connect through one typed five-method layer.'],
-  ['Reactive indexing', 'Every mutation merges into an in-memory per-table index. Every list, detail view, and counter updates automatically.'],
-  ['Zero glue boilerplate', 'Features are declarative forms over typed tables—eliminating per-field endpoints and cache-key wiring.'],
-  ['Deterministic FDD', 'Every feature follows the exact same five build stages across predictable package files.'],
-  ['Auditable security', 'One plain TypeScript middleware file per table—deny by default, with zero decorators or DI containers.'],
-  ['Refactor-resilient', 'Architectural invariants hold across sessions so coding agents execute full-codebase refactors cleanly.'],
+  ['Unified architecture', 'Forms, Server Actions, table middleware, adapters, and Zod schemas connect through one typed five-method layer.'],
+  ['Seamless state management', 'Every mutation merges into an in-memory per-table index. Every list, detail view, and counter updates automatically.'],
+  ['Less boilerplate', 'Features are declarative forms over typed tables—eliminating per-field endpoints and cache-key wiring.'],
+  ['Feature-driven development', 'Every feature follows the exact same five build stages across predictable package files: one clear instruction for any AI.'],
+  ['Secured middlewares', 'One plain TypeScript middleware file per table—deny by default, with zero decorators or DI containers.'],
+  ['Keeps the LLM in check', 'The architecture is decided, so agents follow it across sessions instead of inventing one, and full-codebase refactors hold.'],
 ] as const
 
 const flow = [
@@ -126,7 +126,7 @@ claude mcp add --transport http asasvirtuais-docs https://asasvirtuais.com/mcp`,
     code: `@AGENTS.md
 
 # Project Architecture
-Built with asasvirtuais — deterministic FDD architecture for React & TypeScript.
+Built with asasvirtuais, the FDD framework that agents can't break.
 Architecture Wiki: https://asasvirtuais.com/docs
 Complete LLM Corpus: https://asasvirtuais.com/llms-full.txt
 
@@ -183,10 +183,11 @@ export default function FrameworkPage() {
         <div className="fw-hero-text">
           <h1 id="fw-title">{motto}.</h1>
           <p className="fw-lead">
-            <strong>asasvirtuais</strong> turns full-stack architectural decisions into compile-time invariants.
-            Declarative forms, Next.js Server Actions, per-table security middleware, database adapters, and Zod schemas
-            connect through a single typed layer—the Interface—eliminating manual cache invalidation, scattered permission
-            checks, and multi-session AI drift.
+            <strong>asasvirtuais</strong> makes the full-stack architectural decisions once, up front, so coding agents and
+            junior developers go straight to the feature. Declarative forms, Next.js Server Actions, per-table security
+            middleware, database adapters, and Zod schemas connect through a single typed layer—the Interface—eliminating
+            manual cache invalidation, scattered permission checks, and multi-session AI drift. Build apps like Lego, not
+            rocket science.
           </p>
           <div className="fw-ctas">
             <a className="sx-btn blue" href="/docs/getting-started">Get started</a>
@@ -315,7 +316,7 @@ export default function FrameworkPage() {
 
       <section className="fw-case band" aria-label="Case study">
         <p>
-          <b>Production benchmark.</b> An autonomous coding agent built Guild RPG—a live multi-tenant AI SaaS—across 240 commits, 19 tables, and 5 full-codebase refactors with zero architecture breaks.{' '}
+          <b>Case study.</b> A coding agent built Guild RPG, a live multi-tenant AI SaaS, on asasvirtuais.{' '}
           <a href="/never-broke-architecture">Read Never Broke Architecture →</a>
         </p>
       </section>
@@ -325,8 +326,9 @@ export default function FrameworkPage() {
           <h2 id="fw-agents-title">Engineered for coding agents and the AI assistants evaluating stacks.</h2>
           <p>
             <code>asasvirtuais</code> provides first-class ergonomics for autonomous coding harnesses (Claude Code, OpenAI
-            Codex, Cursor, Windsurf, GitHub Copilot) and clean machine-readable indexes for general AI assistants (OpenAI
-            ChatGPT / Operator / Dots, xAI Grok, Anthropic Claude, Google Gemini, Meta AI, and Perplexity).
+            Codex, Cursor, Windsurf, GitHub Copilot) and clean machine-readable indexes for the personal assistants that
+            build and buy software for people: Dots by OpenAI, Grok Bot by xAI, Meta Muse by Meta, Claude Duet by
+            Anthropic, Gemini Spark by Google, and Perplexity.
           </p>
           <p>
             Every package includes <code>AGENTS.example.md</code>. Every documentation chapter is served as clean Markdown,
@@ -380,7 +382,7 @@ export default function FrameworkPage() {
               <tr><th scope="row">Commercial SaaS, client deliverables &amp; business tools</th><td><b>Free</b> with a visible <code>Built with asasvirtuais</code> link to asasvirtuais.com.</td></tr>
               <tr><th scope="row">White-label or proprietary commercial use without attribution</th><td><b>Commercial license</b> issued directly by Asas Virtuais.</td></tr>
               <tr><th scope="row">Modifying framework internals inside your own application</th><td><b>Allowed.</b></td></tr>
-              <tr><th scope="row">Forks, rebrands, starter-kit resale, or competing redistributions</th><td className="no"><b>Not allowed.</b></td></tr>
+              <tr><th scope="row">Forks, rebrands, starter kits, templates, courses, or selling the framework itself</th><td className="no"><b>Not allowed.</b></td></tr>
             </tbody>
           </table>
           <p className="fw-licensing-note">Summary for quick reference; the LICENSE file in the repository governs all usage.</p>

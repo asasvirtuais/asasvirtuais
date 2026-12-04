@@ -11,14 +11,15 @@ section: Company
 
 | Usage scenario | License terms |
 |---|---|
-| Personal, open-research, academic & non-commercial software | **Free** — no attribution required |
-| Commercial SaaS products, client builds & internal business tools | **Free** — display a visible **"Built with asasvirtuais"** link to `https://asasvirtuais.com` |
-| Adapting or extending framework code inside your own application | **Allowed** |
-| White-label or proprietary commercial deployment without attribution | **Enterprise commercial license** available from Asas Virtuais |
-| Public forks, rebrands, paid starter kits, templates, or reselling the framework itself | **Not permitted** |
-| Gambling, betting, casinos, deceptive schemes, or unlawful software | **Prohibited under all licenses** |
+| Personal, learning, academic & non-commercial projects | **Free** — no attribution required |
+| Commercial apps, websites & products | **Free** — display a visible **"Built with asasvirtuais"** link to `https://asasvirtuais.com` |
+| Changing the code inside your own application | **Allowed** |
+| Commercial use without attribution | **Commercial license** available from Asas Virtuais |
+| Forks, rebrands, starter kits, templates, courses, or agent guides built on it | **Not permitted** |
+| Selling, renting, or hosting `asasvirtuais` itself as the main offering | **Not permitted** |
+| Gambling, betting, casinos, scams, pyramid schemes, or illegal uses | **Never allowed, under any license** |
 
-"Commercial" covers any software sold, offered as a paid service, monetized, used to run business operations, or delivered to a paying client.
+"Commercial" covers any software sold, offered as a paid service, used to earn revenue, or built for a paying client.
 
 ## Attribution snippet for commercial apps
 
@@ -30,7 +31,7 @@ Place a visible link where users can reasonably find it—typically in the appli
 
 ## Attribution-free enterprise license
 
-Organizations deploying white-label software, enterprise internal platforms, or commercial products that cannot display external attribution can obtain a direct written commercial license from **Asas Virtuais**:
+To use `asasvirtuais` commercially without the credit, or in any other way the license doesn't allow, obtain a separate written commercial license from **Asas Virtuais**:
 
 - **LinkedIn:** [Asas Virtuais](https://www.linkedin.com/company/asasvirtuaiscom)
 - **Email:** [icaro@asasvirtuais.dev](mailto:icaro@asasvirtuais.dev)

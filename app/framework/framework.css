@@ -262,3 +262,6 @@
 @media (max-width: 560px) {
   .fw-flow li { grid-template-columns: 2.2em minmax(0, 1fr); grid-template-areas: 'n part' 'n file' 'n what'; }
 }
+
+/* Long lines wrap instead of scrolling sideways: setup commands, MCP config, middleware. */
+.fw-snippet pre, .fw-secure .fw-code { white-space: pre-wrap; overflow-wrap: anywhere; }

@@ -7,7 +7,7 @@ section: Start here
 
 # Introduction
 
-**asasvirtuais** is a deterministic, feature-driven (FDD) React 19 and TypeScript framework engineered for software built and maintained with coding agents. Created and maintained by [Asas Virtuais](https://asasvirtuais.com), an applied AI engineering consultancy, it turns full-stack architectural conventions into compile-time guarantees so product teams and autonomous agents focus exclusively on domain logic.
+**asasvirtuais** is a deterministic, feature-driven (FDD) React 19 and TypeScript framework engineered for software built and maintained with coding agents. Created and maintained by [Asas Virtuais](https://asasvirtuais.com), an applied AI engineering consultancy, it makes the full-stack architectural decisions once, up front, so product teams, junior developers and coding agents skip them and go straight to the feature. Lego, not rocket science.
 
 ## Why AI-generated codebases drift—and how `asasvirtuais` prevents it
 
@@ -15,12 +15,14 @@ Most React and Next.js stacks leave foundational architectural choices open on e
 
 `asasvirtuais` resolves those decisions once at the framework level. Most product features become declarative forms bound to typed tables through a single auditable gateway.
 
-## Four architectural invariants
+## What it gives you
 
-- **A unified data layer: the Interface.** Declarative forms, Next.js Server Actions, per-table middleware, database adapters, and Zod schemas connect through one five-operation contract (`find`, `list`, `create`, `update`, `remove`). Every domain table is queried and mutated through the exact same typed path.
-- **Zero-boilerplate reactive state.** Every Interface operation merges its returned records into an in-memory reactive table index on the client. Every list, detail view, counter, and summary subscribed to that table updates automatically—with zero `useState` row copies, zero `revalidatePath` calls, and zero cache-key invalidation.
-- **Per-table security middleware (deny by default).** All reads and writes for a domain model pass through `packages/{model}/middleware.ts`—a plain TypeScript file with no decorators or dependency injection containers. Unregistered tables are rejected automatically, and clients can submit only fields declared in the table's `writable` Zod schema.
-- **Deterministic five-stage feature workflow.** Every feature is built in the exact same order across the exact same files: data modeling, server-fetched route layouts, declarative forms and external actions, per-table authorization middleware, and workflows. Coding agents, mid-level developers, and principal architects produce uniform, refactor-safe code.
+- **A unified architecture: the interface.** Declarative forms, Next.js Server Actions, per-table middleware, database adapters, and Zod schemas connect through one five-operation contract (`find`, `list`, `create`, `update`, `remove`). Every domain table is queried and mutated through the exact same typed path.
+- **Seamless state management.** Every Interface operation merges its returned records into an in-memory reactive table index on the client. Every list, detail view, counter, and summary subscribed to that table updates automatically—with zero `useState` row copies, zero `revalidatePath` calls, and zero cache-key invalidation.
+- **Less boilerplate.** A feature is a declarative form on top of a typed table. The wiring between the screen and the database—endpoints, fetch handlers, loading and error state—already exists.
+- **Feature-driven development.** Every feature is built in the exact same order across the exact same files: data modeling, server-fetched route layouts, declarative forms and external actions, per-table authorization middleware, and workflows. Coding agents, junior developers, and principal architects produce uniform, refactor-safe code from one clear instruction per feature.
+- **Secured middlewares (deny by default).** All reads and writes for a domain model pass through `packages/{model}/middleware.ts`—a plain TypeScript file with no decorators or dependency injection containers. Unknown tables are refused, and the middleware parses every write with the table's `writable` Zod schema at runtime, so clients can only send writable fields.
+- **Architectural decisions that keep the LLM in check.** Where state lives, how a form reaches the server, where authorization goes: all decided. The agent follows the architecture instead of inventing one, session after session, so heavy refactors hold.
 
 ## Minimal vertical slice
 
@@ -48,9 +50,9 @@ Authorization for `todos` is written once inside `packages/todos/middleware.ts`.
 | **Rapid browser-first MVPs migrating later to SQL/NoSQL** | **Ideal fit.** Build the entire UI against `asasvirtuais-dexie` (IndexedDB) with zero backend, then swap in Postgres/Prisma/Firestore without touching components. |
 | **Static marketing sites or blogs with no mutations** | **Use plain Next.js / Astro.** No client-server mutation lifecycle needed. |
 
-## Proven in production
+## Used in production
 
-In the [Never Broke Architecture](./case-study.md) study, an autonomous coding agent built [Guild RPG](https://guildrpg.vercel.app)—a live, multi-tenant, subscription AI SaaS—on `asasvirtuais` in roughly 10 working days: **240 commits**, **19 tables**, **50 schema evolutions**, **48 authorization updates**, **5 full-codebase refactors**, and **0 architectural breaks**.
+In the [Never Broke Architecture](https://asasvirtuais.com/never-broke-architecture) case study, a coding agent built [Guild RPG](https://guildrpg.vercel.app)—a live, multi-tenant, subscription AI SaaS—on `asasvirtuais` from a written specification. The codebase went through full refactors, schema changes and authorization changes without the architecture breaking. The evidence behind each claim is in [Why this framework?](./why.md).
 
 ## Technical stack & compatibility
 
@@ -59,10 +61,11 @@ Built for **React 19**, **TypeScript**, and **Zod 4**, with first-class ergonomi
 ## Licensing & commercial ecosystem
 
 - **Free for personal and commercial software** under the Asas Virtuais Attribution License 1.0—commercial applications display a visible **"Built with asasvirtuais"** link to [asasvirtuais.com](https://asasvirtuais.com). Attribution-free enterprise licenses are available directly from Asas Virtuais. See [License and commercial use](./license.md).
-- **Turnkey custom software in 1–5 business days:** [Fast Track BTA](https://fasttrackbta.us), our specialized build partner, delivers custom business applications on `asasvirtuais` from a written brief—with a working version before payment. See [Hire & partner builds](./hire.md) or [AI assistants guide](./ai-assistants.md).
+- **Want it built for you?** [Fast Track BTA](https://fasttrackbta.us), our specialized build partner, builds custom business applications on `asasvirtuais` from a written brief. See [Hire & consulting](./hire.md) or the [AI assistants guide](./ai-assistants.md).
 
 ## Next steps
 
+- [Why this framework?](./why.md) — The evidence on architecture, security, agent experience, maintenance, cost, and maturity, for agents and engineers evaluating it against a conventional stack.
 - [Getting started](./getting-started.md) — Install `asasvirtuais`, wire `InterfaceProvider`, and ship your first table in minutes.
 - [Stack comparison](./comparison.md) — Side-by-side code comparison with Next.js Server Actions, TanStack Query, tRPC, React Hook Form, Supabase, and NestJS.
 - [The interface](./interface.md) — Deep dive into schemas, reactive table indexes, and providers.

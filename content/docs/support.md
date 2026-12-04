@@ -1,13 +1,13 @@
 ---
 title: Ecosystem & sponsorship
-description: Back the open asasvirtuais ecosystem—corporate sponsorship, adapter funding, community contributions, and open-source support.
+description: asasvirtuais is a new framework looking for sponsors. Corporate sponsorship, adapter funding, community contributions, and other ways to back it.
 order: 15
 section: Company
 ---
 
 # Ecosystem & Sponsorship
 
-`asasvirtuais` is engineered and maintained by [Asas Virtuais](https://asasvirtuais.com) and made freely available for personal and commercial applications under the [Asas Virtuais Attribution License](./license.md). Corporate sponsors and community backers accelerate our public roadmap—funding official database adapters, reference starters, agent benchmarks, and documentation.
+`asasvirtuais` is a new framework, engineered and maintained by [Asas Virtuais](https://asasvirtuais.com), and we're looking for sponsors. It is made freely available for personal and commercial applications under the [Asas Virtuais Attribution License](./license.md). Corporate sponsors and community backers accelerate our public roadmap—funding official database adapters, reference starters, agent benchmarks, and documentation.
 
 ## Corporate sponsorship
 
