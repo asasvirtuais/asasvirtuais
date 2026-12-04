@@ -52,8 +52,12 @@ export function getDocs(): Doc[] {
   return cache
 }
 
+// Old slugs that were renamed, so links and agents that know them still land.
+const renamed: Record<string, string> = { crud: 'interface' }
+
 export function getDoc(slug: string) {
-  return getDocs().find(d => d.slug === slug)
+  const name = renamed[slug] ?? slug
+  return getDocs().find(d => d.slug === name)
 }
 
 export function getAgentsGuide() {

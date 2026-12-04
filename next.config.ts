@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/guild-rpg', destination: '/never-broke-architecture', permanent: true },
+      { source: '/docs/crud', destination: '/docs/interface', permanent: true },
+      { source: '/docs/crud.md', destination: '/docs/interface.md', permanent: true },
       // The framework, its docs and the case study live on asasvirtuais.com, the company site.
       ...['/never-broke-architecture', '/framework', '/docs', '/docs/:path*', '/llms.txt', '/llms-full.txt'].map(source => ({
         source, has: dev, destination: `https://asasvirtuais.com${source}`, permanent: true,

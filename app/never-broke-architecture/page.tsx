@@ -31,7 +31,7 @@ const stats = [
   ['5', 'full-app refactors', 'each done in a day or less, while features kept shipping'],
   ['50', 'schema changes', 'types, forms and hooks followed the schema on their own'],
   ['48', 'authorization changes', 'each one inside the middleware of the table it governs'],
-  ['19', 'tables', 'all behind the same five CRUD actions'],
+  ['19', 'tables', 'all read and written through the same interface'],
   ['240', 'commits', 'every feature wired the same way as the first'],
   ['0', 'times it broke', 'no competing patterns, no rewrite'],
 ] as const
@@ -105,7 +105,7 @@ export default async function NeverBrokeArchitecturePage() {
           <div>
             <p>
               asasvirtuais decides once how forms, server actions, client state and database operations connect. Every
-              table gets the same five CRUD actions and one middleware for its rules, so a junior developer or a coding
+              table is read and written through the same interface and one middleware for its rules, so a junior developer or a coding
               agent builds each feature the same way, and a heavy refactor stays a one-day job.
             </p>
             <div className="nb-links">

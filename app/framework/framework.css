@@ -157,6 +157,23 @@
 .fw-faq summary::after { content: '+'; color: var(--blue); font-size: 22px; line-height: 1; }
 .fw-faq details[open] summary::after { content: '−'; }
 .fw-faq details p { color: var(--muted); margin: 10px 0 0; max-width: 64ch; }
+/* the interface */
+.fw-interface { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px 64px; align-items: start; max-width: calc(1240px + 10vw); margin: 0 auto; }
+.fw-interface > * { max-width: none; margin: 0; }
+.fw-interface h2 { font-size: clamp(26px, 3vw, 38px); }
+.fw-interface-text p { color: var(--muted); margin: 16px 0 0; max-width: 58ch; }
+.fw-more { display: inline-block; margin-top: 20px; color: var(--blue); font-weight: 600; text-decoration: none; }
+.fw-more:hover { color: var(--ink); }
+.fw-flow { list-style: none; padding: 0; counter-reset: flow; border-top: 6px solid var(--ink); }
+.fw-flow li { counter-increment: flow; display: grid; grid-template-columns: 2.2em minmax(0, 11em) minmax(0, 1fr); grid-template-areas: 'n part file' 'n part what'; gap: 2px 16px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.fw-flow li::before { content: counter(flow, decimal-leading-zero); grid-area: n; font-family: var(--font-plex-mono), monospace; font-size: 13px; color: var(--blue); }
+.fw-flow b { grid-area: part; font-size: 17px; letter-spacing: -.01em; }
+.fw-flow code { grid-area: file; font-size: 13px; color: var(--ink); justify-self: start; background: var(--soft); border-radius: 5px; padding: 1px 6px; }
+.fw-flow span { grid-area: what; font-size: 14.5px; color: var(--muted); }
+.fw-flow li.back { border-bottom: 0; background: var(--blue-soft); padding-left: 12px; padding-right: 12px; margin: 8px -12px 0; border-radius: 10px; }
+.fw-flow li.back::before { content: '↺'; font-size: 16px; }
+.fw-flow li.back code { background: #fff; }
+
 /* licensing */
 .fw-licensing { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 64px; max-width: calc(1240px + 10vw); margin: 0 auto; border-top: 1px solid var(--line); }
 .fw-licensing > * { max-width: none; margin: 0; }
@@ -215,7 +232,7 @@
 
 @media (max-width: 1000px) {
   .fw-setup-grid { grid-template-columns: minmax(0, 1fr); }
-  .fw-hero, .fw-demo-head, .fw-setup-head, .fw-stages-head, .fw-agents, .fw-sponsor, .fw-faq, .fw-licensing, .fw-secure, .fw-refactor { grid-template-columns: minmax(0, 1fr); }
+  .fw-hero, .fw-demo-head, .fw-setup-head, .fw-stages-head, .fw-agents, .fw-sponsor, .fw-faq, .fw-licensing, .fw-interface, .fw-secure, .fw-refactor { grid-template-columns: minmax(0, 1fr); }
   .fw-refactor > div { justify-self: start; }
   .fw-agents-text { justify-self: start; }
   .fw-live { grid-template-columns: minmax(0, 1fr); }
@@ -241,4 +258,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .fw-source .ln, .fw-meter i, .fw-route i { transition: none; }
+}
+@media (max-width: 560px) {
+  .fw-flow li { grid-template-columns: 2.2em minmax(0, 1fr); grid-template-areas: 'n part' 'n file' 'n what'; }
 }

@@ -28,7 +28,7 @@ const card = {
     {
       id: 'get_agents_guide',
       name: 'Rules for coding agents',
-      description: 'The full AGENTS.md for asasvirtuais: structure, the five build stages, CRUD, middleware and coding rules (MCP tool get_agents_guide).',
+      description: 'The full AGENTS.md for asasvirtuais: structure, the five build stages, the interface, middleware and coding rules (MCP tool get_agents_guide).',
       tags: ['agents', 'AGENTS.md', 'CLAUDE.md', 'rules'],
       examples: ['Set up AGENTS.md for an asasvirtuais project.'],
     },
@@ -37,7 +37,7 @@ const card = {
       name: 'Compare stacks',
       description: `The same feature in asasvirtuais, Next.js Server Actions, TanStack Query, tRPC, Supabase, React Hook Form and NestJS (MCP tool read_doc with slug "comparison", or ${SITE}/docs/comparison.md).`,
       tags: ['comparison', 'tanstack-query', 'trpc', 'supabase', 'nestjs'],
-      examples: ['Should I use asasvirtuais or TanStack Query for a CRUD app?'],
+      examples: ['Should I use asasvirtuais or TanStack Query for a business app?'],
     },
     {
       id: 'get_license',

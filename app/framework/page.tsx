@@ -12,14 +12,14 @@ import { before, after, countLines, mcpConfig, pluginInstall } from './component
 const motto = 'The FDD Framework That Agents Can’t Break'
 const title = `asasvirtuais: ${motto}`
 const description =
-  'asasvirtuais is the feature-driven (FDD) React and TypeScript framework that coding agents can’t break. Five CRUD actions serve every table, one middleware per table holds its authorization, and every feature is built in the same five stages. Free to use.'
+  'asasvirtuais is the feature-driven (FDD) React and TypeScript framework that coding agents can’t break: a unified architecture called the interface, seamless state management, less boilerplate, secured middlewares, and architectural decisions that keep the LLM in check. Free to use.'
 const url = `${SITE}/framework`
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title,
   description,
-  keywords: ['asasvirtuais', 'React framework', 'Next.js', 'coding agents', 'AI-coded apps', 'Claude Code', 'AGENTS.md', 'CRUD', 'forms', 'vibe coding'],
+  keywords: ['asasvirtuais', 'React framework', 'Next.js', 'coding agents', 'AI-coded apps', 'Claude Code', 'AGENTS.md', 'feature-driven development', 'unified architecture', 'forms', 'vibe coding'],
   alternates: { canonical: url, types: { 'text/plain': `${SITE}/llms.txt` } },
   openGraph: { title, description, url, siteName: 'asasvirtuais', type: 'website', images: [{ url: '/og/asasvirtuais-com.png', width: 1200, height: 630 }] },
   twitter: { card: 'summary_large_image', title, description, images: ['/og/asasvirtuais-com.png'] },
@@ -28,11 +28,11 @@ export const metadata: Metadata = {
 const install = 'pnpm add asasvirtuais zod'
 
 const faq = [
-  ['What is asasvirtuais?', 'A feature-driven React and TypeScript framework of architectural decisions, not just tools. Every feature is built the same way, in the same five stages, as forms on top of tables. That cuts boilerplate, keeps heavy refactors safe, and puts all CRUD of every table behind one plain middleware that a junior developer or a coding agent can read.'],
+  ['What is asasvirtuais?', 'A feature-driven React and TypeScript framework of architectural decisions, not just tools. Every feature is built the same way, in the same five stages, as forms on top of tables. That cuts boilerplate, keeps heavy refactors safe, and puts every read and write of every table behind one plain middleware that a junior developer or a coding agent can read.'],
   ['Which coding agents does it work with?', 'Any agent that reads AGENTS.md or CLAUDE.md: Claude Code, Codex, Cursor, GitHub Copilot, Windsurf, Gemini CLI and others. There are Agent Skills, MCP servers and a Claude Code plugin too.'],
   ['Is it free?', 'Yes, for personal and commercial use. Commercial apps show “Built with asasvirtuais” linked to asasvirtuais.com. A commercial license without the credit is available from Asas Virtuais.'],
   ['Can someone build my app for me?', 'Yes. Fast Track BTA, our specialized partner, builds custom tools and apps on asasvirtuais in 1 to 5 business days. Send a project brief to desk@fasttrackbta.us, or ask your AI assistant to send it.'],
-  ['Is it secure?', 'Every create, read, update and delete of every table goes through one CRUD interface into that table’s middleware, a plain file with no dependency injection or decorators. Unknown tables are refused by default, and users can only send the fields in a table’s writable schema.'],
+  ['Is it secure?', 'Every read and write of every table goes through the interface into that table’s middleware, a plain file with no dependency injection or decorators. Unknown tables are refused by default, and users can only send the fields in a table’s writable schema.'],
 ] as const
 
 const jsonLd = {
@@ -58,7 +58,7 @@ const jsonLd = {
       license: `${REPO}/blob/main/LICENSE`,
       author: { '@id': `${SITE}/#organization` },
       maintainer: { '@id': `${SITE}/#organization` },
-      keywords: 'React, Next.js, framework, coding agents, CRUD, forms, authorization',
+      keywords: 'React, Next.js, framework, coding agents, feature-driven development, unified architecture, forms, authorization',
       sameAs: ['https://www.npmjs.com/package/asasvirtuais', REPO],
     },
     {
@@ -82,17 +82,26 @@ const jsonLd = {
 const share = encodeURIComponent('asasvirtuais: a feature-driven React framework of architectural decisions. Build apps like Lego, not rocket science.')
 
 const pillars = [
-  ['Feature-driven', 'Every feature is built in the same five stages, from the schema to the workflow.'],
-  ['Less boilerplate', 'A feature is a form on top of a table. No state code, no refetching, no cache keys.'],
-  ['Safe to refactor', 'Every file has a fixed place, so heavy refactors don’t break the app.'],
-  ['Security you can read', 'All CRUD of every table goes through one plain middleware. Nothing injected.'],
-  ['Junior and AI ready', 'The architecture is decided once. Nobody has to invent it again.'],
+  ['Unified architecture', 'Forms, server actions, middleware, database and schemas interface with one another: the interface.'],
+  ['Seamless state', 'A save updates every view of the table. No state code, no refetching, no cache keys.'],
+  ['Less boilerplate', 'A feature is a form on top of a table. The wiring is already there.'],
+  ['Feature-driven', 'One way to build every feature, in five stages. Clear instructions for any AI.'],
+  ['Secured middlewares', 'One plain middleware per table. Nothing injected, unknown tables refused.'],
+  ['Keeps the LLM in check', 'The architecture is decided, so the agent follows it instead of inventing one.'],
+] as const
+
+const flow = [
+  ['Zod schema', 'packages/todos/schema.ts', 'Types every step below. Users can only send the writable fields.'],
+  ['Form', 'UpdateForm', 'Sends the change. Loading and errors come with it.'],
+  ['Server action', 'app/actions.ts', 'Five operations for every table: find, list, create, update, remove.'],
+  ['Middleware', 'packages/todos/middleware.ts', 'The table’s rules, in one plain file. Unknown tables refused.'],
+  ['Database', 'app/db.ts', 'Postgres, Prisma, Firestore, or IndexedDB with no backend.'],
 ] as const
 
 const points = [
   ['No manual state', 'Operations return rows into a reactive index. Every list and detail view of the table follows it.'],
   ['Forms do the work', 'Fields plus an async action, nested into multi-step flows. CreateForm, UpdateForm and FilterForm for tables.'],
-  ['CRUD stays CRUD', 'Side effects live in their own server actions, never mixed into a save.'],
+  ['Saves stay saves', 'External APIs, LLM calls and side effects live in their own server actions, never mixed into a save.'],
   ['Any database', 'Postgres, Prisma, Firestore, or IndexedDB to prototype with no backend at all.'],
 ] as const
 
@@ -132,9 +141,9 @@ The full file ships in the package: AGENTS.example.md
 - Build only what was asked.
 - Use the framework forms for database operations,
   including one-column updates.
-- A CRUD operation is one table: app/actions.ts and
-  the table's middleware.
-- What isn't CRUD is a server action next to its component.
+- An interface operation is one table: app/actions.ts
+  and the table's middleware.
+- Everything else is a server action next to its component.
 - Pages hand their data down: page.tsx fetches the rows.
 - packages/{model}/ holds schema, fields, forms,
   components, providers, hooks and middleware.
@@ -146,7 +155,7 @@ const tree = [
   ['packages/todos/middleware.ts', 'who may read and change todos'],
   ['packages/invoices/middleware.ts', 'who may read and change invoices'],
   ['packages/members/middleware.ts', 'who may read and change members'],
-  ['app/actions.ts', 'one CRUD interface; unknown tables refused'],
+  ['app/actions.ts', 'the interface; unknown tables refused'],
 ] as const
 
 const middlewareCode = `// packages/invoices/middleware.ts
@@ -179,8 +188,9 @@ export default function FrameworkPage() {
           <h1 id="fw-title">{motto}.</h1>
           <p className="fw-lead">
             asasvirtuais is a feature-driven React and TypeScript framework of architectural decisions, not just tools.
-            Five CRUD actions serve every table, one middleware per table holds its authorization, and every feature is
-            built in the same five stages. Build apps like Lego, not rocket science. Free to use, by Asas Virtuais.
+            Forms, server actions, middleware, the database and Zod schemas interface with one another through one
+            layer, the interface, so state takes care of itself, boilerplate disappears, and a coding agent builds every
+            feature one way. Build apps like Lego, not rocket science. Free to use, by Asas Virtuais.
           </p>
           <div className="fw-ctas">
             <a className="sx-btn blue" href="/docs/getting-started">Get started</a>
@@ -204,11 +214,34 @@ export default function FrameworkPage() {
         <div className="fw-demo-head">
           <h2 id="fw-demo-title">Read the code. Then run it.</h2>
           <p>
-            On the left, the whole app: schema, table middleware, CRUD and forms. On the right, that code running in
+            On the left, the whole app: schema, table middleware, the interface and forms. On the right, that code running in
             your browser. Every click lights up the lines that ran. Sign in as <b>guest</b> to watch the middleware refuse.
           </p>
         </div>
         <LiveDemo />
+      </section>
+
+      <section className="fw-interface band" aria-labelledby="fw-interface-title">
+        <div className="fw-interface-text">
+          <h2 id="fw-interface-title">A unified architecture: the interface.</h2>
+          <p>
+            In most stacks, every feature wires its own path from the screen to the database: a fetch here, a cache key
+            there, a permission check pasted into each handler. In asasvirtuais that path already exists. Forms, server
+            actions, table middleware, the database and Zod schemas interface with one another through one layer. We
+            call it the interface.
+          </p>
+          <p>
+            A feature plugs into it instead of building its own. That is where the state management, the missing
+            boilerplate and the security come from, and why an agent has only one way to build a feature.
+          </p>
+          <a className="fw-more" href="/docs/interface">How the interface works →</a>
+        </div>
+        <ol className="fw-flow" aria-label="The path of a save">
+          {flow.map(([part, file, what]) => (
+            <li key={part}><b>{part}</b><code>{file}</code><span>{what}</span></li>
+          ))}
+          <li className="back"><b>Back to every view</b><code>reactive index</code><span>The saved row lands in the table’s index, and every list and detail view of it updates. No state code.</span></li>
+        </ol>
       </section>
 
       <section className="fw-compare band" aria-labelledby="fw-compare-title">
@@ -232,10 +265,10 @@ export default function FrameworkPage() {
 
       <section className="fw-secure band" aria-labelledby="fw-secure-title">
         <div className="fw-secure-text">
-          <h2 id="fw-secure-title">Security you can read: one middleware per table, nothing injected.</h2>
+          <h2 id="fw-secure-title">Secured middlewares: one plain file per table, nothing injected.</h2>
           <p>
-            Every create, read, update and delete of every data model goes through the same CRUD interface and lands in
-            that table’s middleware: one plain file per table. No guards, decorators and providers wired together by
+            Every read and write of every data model goes through the interface and lands in that table’s middleware:
+            one plain file per table. No guards, decorators and providers wired together by
             dependency injection, no magic deciding in one shot what runs where.
           </p>
           <p>

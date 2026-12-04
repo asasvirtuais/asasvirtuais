@@ -10,7 +10,7 @@ function textOf(node: ReactNode): string {
   return ''
 }
 
-// GitHub-style heading ids, so links like ./crud.md#queries work on GitHub and here.
+// GitHub-style heading ids, so links like ./interface.md#queries work on GitHub and here.
 export const slugify = (text: string) => text.toLowerCase().trim().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-')
 
 /** The ## headings of a Markdown document, outside code fences, for "On this page". */

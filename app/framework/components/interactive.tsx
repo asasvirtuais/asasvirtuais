@@ -25,7 +25,7 @@ const STAGES = [
   {
     name: 'Pages and forms',
     file: 'packages/{model}/forms.tsx',
-    text: 'CreateForm, UpdateForm, FilterForm and nested Forms. Server actions only for what isn’t CRUD.',
+    text: 'CreateForm, UpdateForm, FilterForm and nested Forms. Server actions only for what doesn’t go through the interface.',
   },
   {
     name: 'Authorization',

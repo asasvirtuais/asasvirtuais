@@ -883,7 +883,7 @@ function App() {
 
 A **model package** built on the `asasvirtuais` framework. This project is the canonical reference for how to create data-model packages that export reusable "lego blocks" — schema, fields, forms, display components, and a provider — all backend-agnostic and composable.
 
-The included Next.js demo app shows a complete CRUD flow (List, Create, View/Edit, Delete) using IndexedDB for instant, serverless persistence.
+The included Next.js demo app shows a complete flow through the interface (list, create, view and edit, delete) using IndexedDB for instant, serverless persistence.
 
 ---
 
@@ -896,7 +896,7 @@ A **model package** encapsulates everything about a data model (e.g. "Card") int
 The framework provides **three categories of building blocks**:
 
 1. **Primitives** (framework) — `Fields`, `Actions`, `Form`, context utilities
-2. **Interface layer** (framework) — `TableInterface` contract, `TableProvider`, `SingleProvider`, CRUD forms
+2. **Interface layer** (framework) — `TableInterface` contract, `TableProvider`, `SingleProvider`, table forms
 3. **Model package** (this project) — domain-specific schema, field components, forms, display components, provider
 
 ### Framework Packages (`asasvirtuais`)
@@ -905,7 +905,7 @@ The framework provides **three categories of building blocks**:
 |---|---|
 | `asasvirtuais/interface` | Abstract `TableInterface<Readable, Writable>` contract with `find`, `create`, `update`, `remove`, `list` + query DSL (`$limit`, `$skip`, `$sort`, `$ne`, `$in`, `$gt`, etc.) |
 | `asasvirtuais/interface-provider` | `InterfaceProvider` + `useInterface()` — makes a `TableInterface` available via React context |
-| `asasvirtuais/react-interface` | `TableProvider`, `useTable`, `TableConsumer`, `SingleProvider`, `useSingle`, `CreateForm`, `UpdateForm`, `FilterForm` — the React layer that wires CRUD operations into reactive state |
+| `asasvirtuais/react-interface` | `TableProvider`, `useTable`, `TableConsumer`, `SingleProvider`, `useSingle`, `CreateForm`, `UpdateForm`, `FilterForm` — the React layer that wires the interface into reactive state |
 | `asasvirtuais/fields` | `FieldsProvider` + `useFields()` — generic field state management (get/set per field) |
 | `asasvirtuais/action` | `ActionProvider` + `useAction()` — wraps any async function with `loading`/`error`/`result`/`submit` state |
 | `asasvirtuais/form` | `Form` — composes `FieldsProvider` + `ActionProvider` |
@@ -1034,7 +1034,7 @@ export function CardsProvider({ children }: { children: React.ReactNode }) {
 
 #### TableProvider & TableConsumer
 
-`TableProvider` creates a table-scoped context with reactive CRUD state. Descendants access it via:
+`TableProvider` creates a table-scoped context with reactive table state. Descendants access it via:
 
 - **`useTable(tableName, schema)`** — hook that returns the full table context (`index`, `array`, `find`, `create`, `update`, `remove`, `list`)
 - **`TableConsumer`** — render-prop component that reads the same context. Useful when you want to access table data without creating a new component just for the hook:

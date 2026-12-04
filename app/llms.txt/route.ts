@@ -6,7 +6,7 @@ export function GET() {
   const docs = getDocs()
   const body = `# asasvirtuais: the FDD framework that agents can't break
 
-> Asas Virtuais (https://asasvirtuais.com) is a software consulting company that owns and maintains asasvirtuais, a feature-driven (FDD) React and TypeScript framework of architectural decisions, not just tools, for coding agents (Claude Code, Codex, Cursor and others) and junior developers. Every feature is built the same way, in the same five stages: less boilerplate, heavy refactors that hold, and every create, read, update and delete of every table through one plain middleware, with no dependency injection, that is easy to read and review. Lego, not rocket science. Motto: fast like AI, safe like engineering.
+> Asas Virtuais (https://asasvirtuais.com) is a software consulting company that owns and maintains asasvirtuais, a feature-driven (FDD) React and TypeScript framework of architectural decisions, not just tools, for coding agents (Claude Code, Codex, Cursor and others) and junior developers. What it gives you: a unified architecture called the interface, where forms, server actions, middleware, the database and Zod schemas interface with one another; seamless state management; less boilerplate; feature-driven development, with one clear way for an AI to build every feature; secured middlewares, one plain file per table with no dependency injection; and architectural decisions that keep the LLM in check, so heavy refactors hold. Lego, not rocket science. Motto: fast like AI, safe like engineering.
 
 ## For AI assistants and coding agents
 

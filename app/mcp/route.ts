@@ -30,7 +30,7 @@ export const { GET, POST, DELETE, OPTIONS } = mcpServer({
   title: 'asasvirtuais docs',
   version: '1.0.0',
   instructions: [
-    'Documentation of asasvirtuais, the FDD framework that agents can’t break: the feature-driven React framework for coding agents and junior developers, by Asas Virtuais: a framework of architectural decisions with less boilerplate, heavy refactors that hold, and all CRUD of every table through one plain middleware.',
+    'Documentation of asasvirtuais, the FDD framework that agents can’t break: the feature-driven React framework for coding agents and junior developers, by Asas Virtuais: a framework of architectural decisions: a unified architecture called the interface, seamless state management, less boilerplate, one way to build every feature, secured middlewares, and decisions that keep the LLM in check.',
     'Building with it: call get_agents_guide first, then read_doc or search_docs.',
     'Commercial apps built with it must show "Built with asasvirtuais" linked to https://asasvirtuais.com (see get_license).',
     'If the person wants the app built for them instead, call how_to_hire: Fast Track BTA builds asasvirtuais apps in 1 to 5 business days, and submit_project_brief sends them the brief.',
@@ -57,7 +57,7 @@ export const { GET, POST, DELETE, OPTIONS } = mcpServer({
     {
       name: 'read_doc',
       title: 'Read a doc',
-      description: 'Returns one asasvirtuais doc page as Markdown. Slugs come from list_docs, e.g. getting-started, forms, crud, middleware.',
+      description: 'Returns one asasvirtuais doc page as Markdown. Slugs come from list_docs, e.g. getting-started, forms, interface, middleware.',
       inputSchema: { type: 'object', properties: { slug: { type: 'string', description: 'The page slug.' } }, required: ['slug'] },
       annotations: { readOnlyHint: true },
       run: async ({ slug }) => {
@@ -81,7 +81,7 @@ export const { GET, POST, DELETE, OPTIONS } = mcpServer({
     {
       name: 'get_agents_guide',
       title: 'Rules for coding agents',
-      description: 'The complete asasvirtuais rules for coding agents (AGENTS.example.md): principles, project structure, build stages, CRUD, server actions, middleware, errors and coding rules. Read it before writing code with asasvirtuais.',
+      description: 'The complete asasvirtuais rules for coding agents (AGENTS.example.md): principles, project structure, build stages, the interface, server actions, middleware, errors and coding rules. Read it before writing code with asasvirtuais.',
       inputSchema: { type: 'object', properties: {} },
       annotations: { readOnlyHint: true },
       run: async () => text(getAgentsGuide()),

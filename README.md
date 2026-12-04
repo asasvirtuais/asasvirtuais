@@ -32,7 +32,7 @@ A coding agent built a multi-tenant, subscription-based AI SaaS on asasvirtuais 
 3. No state management written again on every screen
 4. No permission checks scattered across unrelated files
 5. No stale data, and no components fetching their own data
-6. No business logic mixed with CRUD operations
+6. No business logic mixed into database operations
 7. No long server-side operations where simple steps would do
 8. No new decision about where code goes, session after session
 9. No different error-handling style in every file

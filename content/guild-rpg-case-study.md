@@ -49,7 +49,7 @@ export function RemoveMembership({ children }) {
 
 ### 2. No pile of loose endpoints accessing the database
 
-**Instead:** There is only one CRUD interface into the database: `find`, `list`, `create`, `update`, `remove`. Every database call passes through a single switch that routes the operation to the target table's middleware. Unregistered tables are rejected. Auditing database access across the entire application means reading this single file and one middleware file per table.
+**Instead:** There is only one way into the database, the interface: `find`, `list`, `create`, `update`, `remove`. Every database call passes through a single switch that routes the operation to the target table's middleware. Unregistered tables are rejected. Auditing database access across the entire application means reading this single file and one middleware file per table.
 
 Adding a new table to the backend means adding one line to this switch.
 
@@ -71,7 +71,7 @@ function middleware(table?: string) {
   }
 }
 
-const crud = makeSchemaTableInterface(schema, null, {
+const appInterface = makeSchemaTableInterface(schema, null, {
   find:   async (props) => middleware(props.table).find(props),
   list:   async (props) => middleware(props.table).list(props),
   create: async (props) => middleware(props.table).create(props),
@@ -79,11 +79,11 @@ const crud = makeSchemaTableInterface(schema, null, {
   remove: async (props) => middleware(props.table).remove(props),
 })!
 
-export const find   = action(crud.find)
-export const list   = action(crud.list)
-export const create = action(crud.create)
-export const update = action(crud.update)
-export const remove = action(crud.remove)
+export const find   = action(appInterface.find)
+export const list   = action(appInterface.list)
+export const create = action(appInterface.create)
+export const update = action(appInterface.update)
+export const remove = action(appInterface.remove)
 ```
 
 ### 3. No permission checks scattered across unrelated files
@@ -195,16 +195,16 @@ export const schema = { readable, writable }
 export type Readable = z.infer<typeof readable>
 ```
 
-### 6. No business logic mixed into CRUD operations
+### 6. No business logic mixed into database operations
 
-**Instead:** Table middleware is strictly for authorization, persistence, and transactional side effects. Everything else—AI generation, previews, calls to external services—lives in a dedicated server action placed next to the component that triggers it. Those actions compute and return a result without touching the database, and a standard form saves the result through the unified CRUD.
+**Instead:** Table middleware is strictly for authorization, persistence, and transactional side effects. Everything else—AI generation, previews, calls to external services—lives in a dedicated server action placed next to the component that triggers it. Those actions compute and return a result without touching the database, and a standard form saves the result through the interface.
 
-The CRUD layer stayed small and stable while AI features evolved rapidly. The default text model changed six times in ten days, requiring only a few lines each time.
+The interface stayed small and stable while AI features evolved rapidly. The default text model changed six times in ten days, requiring only a few lines each time.
 
 *components/describe*
 
 ```typescript
-// components/describe/actions.tsx: stateless business logic outside the CRUD
+// components/describe/actions.tsx: stateless business logic outside the interface
 'use server'
 
 export const draftCharacter = action(async (params) => {
@@ -256,7 +256,7 @@ Creating a mission drafts the text with AI first, then generates the cover art i
           {/* 2. The AI draws the cover into the form */}
           <button onClick={cover.submit} disabled={cover.loading}>Draw Cover</button>
 
-          {/* 3. One ordinary write through the CRUD */}
+          {/* 3. One ordinary write through the interface */}
           <button onClick={mission.submit} disabled={mission.loading}>Create Mission</button>
         </>
       )}
@@ -313,8 +313,8 @@ export function action(work) {
 }
 
 // app/providers.tsx: the client unwraps and rethrows so forms catch it uniformly
-const crud = unwrap(actions)
-<InterfaceProvider {...crud}>{children}</InterfaceProvider>
+const appInterface = unwrap(actions)
+<InterfaceProvider {...appInterface}>{children}</InterfaceProvider>
 
 // inside any form
 {order.error && <p>{order.error.message}</p>}
