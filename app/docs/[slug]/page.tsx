@@ -63,9 +63,9 @@ export default async function DocPage({ params }: { params: Promise<{ slug: stri
 
   return (
     <div className="dx">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <Sidebar current={slug} />
-      <main className="dx-main">
+      <main id="main" className="dx-main">
         <div className="dx-crumbs"><a href="/docs">Docs</a><span>/</span><span>{doc.section}</span></div>
         <Markdown>{siteLinks(doc.markdown)}</Markdown>
 

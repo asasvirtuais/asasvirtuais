@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: [
           'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'anthropic-ai',
           'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'Bingbot',
-          'meta-externalagent', 'meta-externalfetcher', 'FacebookBot', 'xAI-Bot', 'GrokBot', 'DuckAssistBot',
+          'meta-externalagent', 'meta-externalfetcher', 'FacebookBot', 'xAI-Bot', 'GrokBot', 'GoogleOther', 'Gemini-Deep-Research', 'Google-CloudVertexBot', 'DuckAssistBot',
           'MistralAI-User', 'cohere-ai', 'Amazonbot', 'YouBot',
         ],
         allow: '/',

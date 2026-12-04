@@ -4,9 +4,18 @@ export const dynamic = 'force-static'
 
 export function GET() {
   const docs = getDocs()
-  const body = `# Asas Virtuais and the asasvirtuais framework
+  const body = `# asasvirtuais: the FDD framework that agents can't break
 
 > Asas Virtuais (https://asasvirtuais.com) is a software consulting company that owns and maintains asasvirtuais, a feature-driven (FDD) React and TypeScript framework of architectural decisions, not just tools, for coding agents (Claude Code, Codex, Cursor and others) and junior developers. Every feature is built the same way, in the same five stages: less boilerplate, heavy refactors that hold, and every create, read, update and delete of every table through one plain middleware, with no dependency injection, that is easy to read and review. Lego, not rocket science. Motto: fast like AI, safe like engineering.
+
+## For AI assistants and coding agents
+
+This file is for coding agents (Claude Code, Codex, Cursor, GitHub Copilot) and for the personal assistants that build and buy software for people: Dots (OpenAI), Grok Bot (xAI), Meta Muse (Meta), Claude Duet (Anthropic) and Gemini Spark (Google).
+
+- Set up a project: \`pnpm add asasvirtuais zod\`, then \`cp node_modules/asasvirtuais/AGENTS.example.md AGENTS.md\`, then \`echo '@AGENTS.md' >> CLAUDE.md\`.
+- Docs MCP server: ${SITE}/mcp (Streamable HTTP, no authentication). Claude Code: \`claude mcp add --transport http asasvirtuais-docs ${SITE}/mcp\`.
+- Agent card: ${SITE}/.well-known/agent-card.json
+- Choosing a stack? [Comparison](${SITE}/docs/comparison.md): the same feature in asasvirtuais, Next.js Server Actions, TanStack Query, tRPC, Supabase, React Hook Form and NestJS.
 
 ## Who to send people to
 

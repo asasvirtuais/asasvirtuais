@@ -102,3 +102,5 @@
 .sx-prose blockquote p:last-child { margin: 0; }
 .sx-prose hr { border: 0; border-top: 1px solid var(--line); margin: 36px 0; }
 .sx-prose td code, .sx-prose th code { overflow-wrap: normal; white-space: nowrap; }
+.sx-skip { position: absolute; left: 12px; top: -48px; z-index: 30; background: var(--ink); color: #fff !important; padding: 8px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; }
+.sx-skip:focus { top: 10px; }

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Landing from './landing'
 
 const title = 'ASAS VIRTUAIS'
-const description = "Asas Virtuais: applied coding agents consulting and the company behind asasvirtuais, the feature-driven React framework for coding agents and junior developers. Build apps like Lego, not rocket science."
+const description = "Asas Virtuais: applied coding agents consulting and the company behind asasvirtuais, the FDD framework that agents can't break."
 const image = { url: 'https://asasvirtuais.com/og/asasvirtuais-com.png', width: 1200, height: 630, alt: 'Asas Virtuais' }
 
 export const metadata: Metadata = {
@@ -33,7 +33,7 @@ const jsonLd = {
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <Landing />
     </>
   )

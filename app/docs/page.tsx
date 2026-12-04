@@ -24,7 +24,7 @@ export default function DocsIndex() {
   return (
     <div className="dx dx-home">
       <Sidebar />
-      <main className="dx-main">
+      <main id="main" className="dx-main">
         <header className="dx-intro">
           <h1>asasvirtuais docs</h1>
           <p>

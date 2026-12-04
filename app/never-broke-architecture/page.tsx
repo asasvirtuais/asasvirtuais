@@ -36,7 +36,7 @@ export default async function GuildRPGCaseStudyPage() {
   }
   return (
     <div lang="en">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <CaseStudy markdown={markdown} />
     </div>
   )

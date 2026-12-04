@@ -4,6 +4,7 @@ import { SiteNav } from './nav'
 export function SiteHeader(_: { current?: string }) {
   return (
     <header className="sx-header">
+      <a href="#main" className="sx-skip">Skip to content</a>
       <a href="/" className="sx-mark"><span>&lt;/&gt;</span> asasvirtuais</a>
       <SiteNav />
       <div className="sx-actions">

@@ -9,9 +9,10 @@ import { LiveDemo } from './components/live-demo'
 import { CopyButton, Stages } from './components/interactive'
 import { before, after, countLines, mcpConfig, pluginInstall } from './components/code'
 
-const title = 'asasvirtuais: the feature-driven React framework for coding agents and junior developers'
+const motto = 'The FDD Framework That Agents Can’t Break'
+const title = `asasvirtuais: ${motto}`
 const description =
-  'asasvirtuais is a feature-driven React and TypeScript framework of architectural decisions, not just tools. Every feature is built the same way: less boilerplate, heavy refactors that hold, and all CRUD of every table through one plain middleware anyone can read. Free to use.'
+  'asasvirtuais is the feature-driven (FDD) React and TypeScript framework that coding agents can’t break. Five CRUD actions serve every table, one middleware per table holds its authorization, and every feature is built in the same five stages. Free to use.'
 const url = `${SITE}/framework`
 
 export const metadata: Metadata = {
@@ -41,6 +42,14 @@ const jsonLd = {
       '@type': 'SoftwareSourceCode',
       '@id': `${url}#software`,
       name: 'asasvirtuais',
+      alternativeHeadline: motto,
+      applicationCategory: 'DeveloperApplication',
+      audience: { '@type': 'Audience', audienceType: 'Coding agents, AI assistants and junior developers' },
+      isAccessibleForFree: true,
+      subjectOf: [
+        { '@type': 'TechArticle', name: 'asasvirtuais compared with popular React stacks', url: `${SITE}/docs/comparison` },
+        { '@type': 'WebPage', name: 'Agent card', url: `${SITE}/.well-known/agent-card.json` },
+      ],
       description,
       url,
       codeRepository: REPO,
@@ -87,6 +96,52 @@ const points = [
   ['Any database', 'Postgres, Prisma, Firestore, or IndexedDB to prototype with no backend at all.'],
 ] as const
 
+const setup = [
+  {
+    name: 'Terminal',
+    code: `# 1. Install
+pnpm add asasvirtuais zod
+
+# 2. Give your coding agent the framework's rules
+cp node_modules/asasvirtuais/AGENTS.example.md AGENTS.md
+
+# 3. Claude Code reads CLAUDE.md: point it at AGENTS.md
+echo '@AGENTS.md' >> CLAUDE.md
+
+# 4. Connect the docs MCP server
+claude mcp add --transport http asasvirtuais-docs https://asasvirtuais.com/mcp`,
+  },
+  {
+    name: 'CLAUDE.md',
+    code: `@AGENTS.md
+
+# Project
+Built with asasvirtuais, the FDD framework that agents can't break.
+Docs: https://asasvirtuais.com/docs
+All docs in one file: https://asasvirtuais.com/llms-full.txt
+
+Build every feature in the five stages of AGENTS.md:
+data modeling, layout, pages and forms,
+middleware and authorization, workflows.`,
+  },
+  {
+    name: 'AGENTS.md (rules excerpt)',
+    code: `# asasvirtuais rules (excerpt)
+The full file ships in the package: AGENTS.example.md
+
+- Build only what was asked.
+- Use the framework forms for database operations,
+  including one-column updates.
+- A CRUD operation is one table: app/actions.ts and
+  the table's middleware.
+- What isn't CRUD is a server action next to its component.
+- Pages hand their data down: page.tsx fetches the rows.
+- packages/{model}/ holds schema, fields, forms,
+  components, providers, hooks and middleware.
+- Fail fast: throw new Error('Forbidden').`,
+  },
+] as const
+
 const tree = [
   ['packages/todos/middleware.ts', 'who may read and change todos'],
   ['packages/invoices/middleware.ts', 'who may read and change invoices'],
@@ -115,16 +170,17 @@ export const invoices = asasvirtuaisInterface(schema, {
 export default function FrameworkPage() {
   return (
     <div className={`sx ${fontClasses}`} lang="en">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <SiteHeader current="/framework" />
 
-      <section className="fw-hero band">
+      <main id="main">
+      <section className="fw-hero band" aria-labelledby="fw-title">
         <div className="fw-hero-text">
-          <h1>Build React apps like Lego, not rocket science.</h1>
+          <h1 id="fw-title">{motto}.</h1>
           <p className="fw-lead">
-            asasvirtuais is a feature-driven framework of architectural decisions, not just tools. Every feature is built
-            the same way, so junior developers and coding agents ship faster, refactor without fear, and write security
-            anyone can read. Open source, by Asas Virtuais.
+            asasvirtuais is a feature-driven React and TypeScript framework of architectural decisions, not just tools.
+            Five CRUD actions serve every table, one middleware per table holds its authorization, and every feature is
+            built in the same five stages. Build apps like Lego, not rocket science. Free to use, by Asas Virtuais.
           </p>
           <div className="fw-ctas">
             <a className="sx-btn blue" href="/docs/getting-started">Get started</a>
@@ -144,9 +200,9 @@ export default function FrameworkPage() {
         </div>
       </section>
 
-      <section className="fw-demo band" id="demo">
+      <section className="fw-demo band" id="demo" aria-labelledby="fw-demo-title">
         <div className="fw-demo-head">
-          <h2>Try it. This is the real framework, running in your browser.</h2>
+          <h2 id="fw-demo-title">Try it. This is the real framework, running in your browser.</h2>
           <p>
             Every click goes through the same CRUD interface and table middleware a production app uses, and its source lights up the
             lines that ran. Sign in as <b>guest</b> to watch the middleware refuse.
@@ -155,9 +211,9 @@ export default function FrameworkPage() {
         <LiveDemo />
       </section>
 
-      <section className="fw-compare band">
+      <section className="fw-compare band" aria-labelledby="fw-compare-title">
         <div className="fw-compare-head">
-          <h2>Less boilerplate: the same checkbox in half the code, with the permission check written once.</h2>
+          <h2 id="fw-compare-title">Less boilerplate: the same checkbox in half the code, with the permission check written once.</h2>
         </div>
         <div className="fw-compare-grid">
           <figure>
@@ -174,9 +230,9 @@ export default function FrameworkPage() {
         </ul>
       </section>
 
-      <section className="fw-secure band">
+      <section className="fw-secure band" aria-labelledby="fw-secure-title">
         <div className="fw-secure-text">
-          <h2>Security you can read: one middleware per table, nothing injected.</h2>
+          <h2 id="fw-secure-title">Security you can read: one middleware per table, nothing injected.</h2>
           <p>
             Every create, read, update and delete of every data model goes through the same CRUD interface and lands in
             that table’s middleware: one plain file per table. No guards, decorators and providers wired together by
@@ -193,9 +249,9 @@ export default function FrameworkPage() {
         <pre className="fw-code"><code>{middlewareCode}</code></pre>
       </section>
 
-      <section className="fw-stages band">
+      <section className="fw-stages band" aria-labelledby="fw-stages-title">
         <div className="fw-stages-head">
-          <h2>Feature-driven: every feature, the same five stages.</h2>
+          <h2 id="fw-stages-title">Feature-driven: every feature, the same five stages.</h2>
           <p>
             Data first, authorization last, on purpose. A team runs this order as a sprint; an agent runs it in hours, and
             every feature lands in the same files.
@@ -204,9 +260,9 @@ export default function FrameworkPage() {
         <Stages />
       </section>
 
-      <section className="fw-refactor band">
+      <section className="fw-refactor band" aria-labelledby="fw-refactor-title">
         <div>
-          <h2>Heavy refactors hold.</h2>
+          <h2 id="fw-refactor-title">Heavy refactors hold.</h2>
           <p>
             Every feature has the same shape and every file has a fixed place. A change to the data model lands in
             predictable files, and TypeScript points at each one, so an agent can refactor the whole codebase in one pass
@@ -224,19 +280,25 @@ export default function FrameworkPage() {
         </div>
       </section>
 
-      <section className="fw-case band">
+      <section className="fw-case band" aria-label="Case study">
         <p>
           <b>Case study.</b> A coding agent built Guild RPG, a multi-tenant AI SaaS, on asasvirtuais.{' '}
           <a href="/never-broke-architecture">Read it</a>
         </p>
       </section>
 
-      <section className="fw-agents band">
+      <section className="fw-agents band" aria-labelledby="fw-agents-title">
         <div className="fw-agents-text">
-          <h2>Your agent, or your junior developer, reads the rules once.</h2>
+          <h2 id="fw-agents-title">Made for the agents that write software, and the ones that get it built.</h2>
           <p>
-            The package ships an <code>AGENTS.md</code> your coding agent follows. The docs are served as Markdown and
-            llms.txt, the Claude Code plugin adds skills, and two MCP servers answer agents directly.
+            asasvirtuais is written for coding agents (Claude Code, Codex, Cursor, GitHub Copilot) and for the personal
+            assistants that build and buy software for people: Dots by OpenAI, Grok Bot by xAI, Meta Muse by Meta, Claude
+            Duet by Anthropic and Gemini Spark by Google.
+          </p>
+          <p>
+            The package ships an <code>AGENTS.md</code> your agent follows. The docs are served as Markdown and llms.txt,
+            the Claude Code plugin adds skills, two MCP servers answer agents directly, and an agent card describes them
+            at <code>/.well-known/agent-card.json</code>.
           </p>
           <div className="fw-links">
             <a href="/docs/coding-agents">Coding agents guide</a>
@@ -257,7 +319,22 @@ export default function FrameworkPage() {
         </div>
       </section>
 
-      <section className="fw-consult band">
+      <section className="fw-setup band" aria-labelledby="fw-setup-title">
+        <div className="fw-setup-head">
+          <h2 id="fw-setup-title">Set up your coding agent in four commands.</h2>
+          <p>Run these in a Next.js project, then ask your agent for the first feature.</p>
+        </div>
+        <div className="fw-setup-grid">
+          {setup.map(block => (
+            <div className="fw-snippet light" key={block.name}>
+              <div className="fw-snippet-head"><span>{block.name}</span><CopyButton value={block.code} /></div>
+              <pre><code>{block.code}</code></pre>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="fw-consult band" aria-label="Consulting">
         <p>
           <b>Adopting asasvirtuais in a team, rescuing a vibe-coded app, or need a commercial license?</b> Talk to Asas
           Virtuais, the company behind the framework.
@@ -268,9 +345,9 @@ export default function FrameworkPage() {
         </div>
       </section>
 
-      <section className="fw-sponsor band">
+      <section className="fw-sponsor band" aria-labelledby="fw-sponsor-title">
         <div>
-          <h2>A new framework, looking for sponsors.</h2>
+          <h2 id="fw-sponsor-title">A new framework, looking for sponsors.</h2>
           <p>
             asasvirtuais is free and young. Sponsors fund new adapters, docs and examples, and get in front of the
             developers and agents who read them. A star or a share helps just as much.
@@ -285,8 +362,8 @@ export default function FrameworkPage() {
         </div>
       </section>
 
-      <section className="fw-faq band">
-        <h2>Questions</h2>
+      <section className="fw-faq band" aria-labelledby="fw-faq-title">
+        <h2 id="fw-faq-title">Questions</h2>
         <div>
           {faq.map(([q, a]) => (
             <details key={q}>
@@ -300,6 +377,8 @@ export default function FrameworkPage() {
           </p>
         </div>
       </section>
+
+      </main>
 
       <SiteFooter />
     </div>
