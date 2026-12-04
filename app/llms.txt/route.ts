@@ -21,7 +21,7 @@ Built for coding agents and junior developers alike: Lego, not rocket science.
 
 ## Architectural Overview
 
-Modern AI-assisted codebases rarely fail on the first feature; they degrade across sessions as agents mix ad-hoc Server Actions, mismatched query cache keys, local \`useState\` copies, and scattered permission checks. \`asasvirtuais\` eliminates architectural drift by fixing four invariants up front:
+Modern AI-assisted codebases rarely fail on the first feature; they degrade across sessions as agents mix ad-hoc Server Actions, mismatched query cache keys, local \`useState\` copies, and scattered permission checks. \`asasvirtuais\` eliminates architectural drift by making four decisions up front:
 
 1. **The Unified Interface (\`find\`, \`list\`, \`create\`, \`update\`, \`remove\`):** Zod \`readable\` and \`writable\` schemas type the entire vertical slice from React forms to Next.js Server Actions, domain middleware, and any database adapter (PostgreSQL, Prisma, Supabase, Firestore, or browser IndexedDB via Dexie).
 2. **Per-Table Security Middleware (Deny by Default):** Every read and write for a domain model routes through \`packages/{model}/middleware.ts\`—a plain TypeScript module with zero decorators or dependency injection containers. Unknown tables throw \`Unknown table\`, and the middleware parses every write with the table's \`writable\` schema at runtime, so clients can only send writable fields.

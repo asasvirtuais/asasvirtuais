@@ -136,7 +136,7 @@ Execute every feature in the five stages defined in AGENTS.md:
   },
   {
     name: 'AGENTS.md (excerpt)',
-    code: `# asasvirtuais invariants (full file ships in AGENTS.example.md)
+    code: `# asasvirtuais rules (full file ships in AGENTS.example.md)
 
 - Build strictly what was requested—no speculative features.
 - Route all single-table reads and writes through framework forms
@@ -200,7 +200,7 @@ export default function FrameworkPage() {
           </div>
         </div>
         <div className="fw-proof">
-          <span className="fw-proof-title">Architectural invariants decided up front</span>
+          <span className="fw-proof-title">Architectural decisions made up front</span>
           <dl>
             {pillars.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}
           </dl>
@@ -226,7 +226,7 @@ export default function FrameworkPage() {
           <p>
             In conventional React stacks, every feature wires a bespoke path from the UI to the database—an endpoint here,
             a query key there, a duplicated permission check inside every handler. In <code>asasvirtuais</code>, that path
-            is a first-class invariant: forms, Server Actions, table middleware, adapters, and Zod schemas communicate
+            is decided once: forms, Server Actions, table middleware, adapters, and Zod schemas communicate
             through one typed contract.
           </p>
           <p>
