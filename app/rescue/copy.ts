@@ -34,9 +34,9 @@ export const COPY: Record<Lang, Copy> = {
       titleA: 'Your software is in trouble. ',
       titleB: 'We take it from here.',
       text:
-        'For businesses whose software is stuck, abandoned or falling apart. We take over the technology, rebuild it on a foundation made to last 5 years, and run it for you, with an AI assistant that speaks to us on your behalf.',
+        'For businesses whose software is stuck, abandoned or falling apart. We take over the technology, rebuild it on a solid foundation, and guide it for you, with an AI assistant that speaks to us on your behalf.',
       secondary: 'See how the rescue works',
-      checks: ['One team answering for the technology', 'You talk to your own AI assistant', 'Maintained for 5 years'],
+      checks: ['One team answering for the technology', 'You talk to your own AI assistant', 'Support for as long as you are with us'],
     },
     problem: {
       eyebrow: 'Sound familiar?',
@@ -70,15 +70,16 @@ export const COPY: Record<Lang, Copy> = {
         { title: 'Someone answers for it', text: 'One accountable team for the technology, instead of a chain of contractors.' },
         { title: 'It keeps growing', text: 'New features keep arriving without breaking what already works, and without piling up technical debt.' },
         { title: 'Nothing left half-built', text: 'Every business rule is built and tested, none left for later.' },
-        { title: 'Secure and live', text: 'We take full responsibility for keeping it secure, live and working for the next 5 years.' },
+        { title: 'Guided and secure', text: 'For as long as you are with us, we advise on the technology and keep security and quality in check.' },
       ],
     },
     commitment: {
       eyebrow: 'Commitment',
       title: 'Total commitment, on both sides.',
-      text: 'A rescue works like rescuing a patient in critical condition: it cannot be done in pieces or by committee. We take full responsibility for your technology, and we ask the same seriousness from you.',
+      text: 'A rescue works like rescuing a patient in critical condition: it cannot be done in pieces or by committee. We commit fully to advising and guiding your technology, and we ask the same seriousness from you.',
       points: [
-        { title: '5 years of upkeep', text: 'The platform is built to be maintained for 5 years, and we maintain it.' },
+        { title: 'Support while you are with us', text: 'We commit to advisory and support for as long as you keep your plan active.' },
+        { title: 'Costs are yours', text: 'Hosting and every other running cost, such as domains, third-party services and payment fees, stay with you.' },
         { title: 'A 1-year contract', text: 'The rescue is signed for one year, so we can do the deep work without the risk of leaving halfway.' },
       ],
     },
@@ -116,9 +117,9 @@ export const COPY: Record<Lang, Copy> = {
       titleA: 'O seu software está em apuros. ',
       titleB: 'A partir de agora é com a gente.',
       text:
-        'Para negócios cujo software está travado, abandonado ou desmoronando. Assumimos a tecnologia, reconstruímos sobre uma base feita para durar 5 anos e cuidamos dela por você, com um assistente de IA que fala conosco em seu nome.',
+        'Para negócios cujo software está travado, abandonado ou desmoronando. Assumimos a tecnologia, reconstruímos sobre uma base sólida e orientamos você, com um assistente de IA que fala conosco em seu nome.',
       secondary: 'Veja como funciona o resgate',
-      checks: ['Um time responsável pela tecnologia', 'Você conversa com o seu próprio assistente de IA', 'Mantido por 5 anos'],
+      checks: ['Um time responsável pela tecnologia', 'Você conversa com o seu próprio assistente de IA', 'Assessoria enquanto você estiver conosco'],
     },
     problem: {
       eyebrow: 'Isso soa familiar?',
@@ -152,15 +153,16 @@ export const COPY: Record<Lang, Copy> = {
         { title: 'Alguém responde por isso', text: 'Um time responsável pela tecnologia, em vez de uma cadeia de prestadores.' },
         { title: 'Continua crescendo', text: 'As novas funcionalidades continuam chegando sem quebrar o que já funciona e sem acumular dívida técnica.' },
         { title: 'Nada pela metade', text: 'Cada regra de negócio é construída e testada, nenhuma fica para depois.' },
-        { title: 'Seguro e no ar', text: 'Assumimos a responsabilidade de manter tudo seguro, no ar e funcionando pelos próximos 5 anos.' },
+        { title: 'Orientado e seguro', text: 'Enquanto você estiver conosco, orientamos a tecnologia e cuidamos da segurança e da qualidade.' },
       ],
     },
     commitment: {
       eyebrow: 'Compromisso',
       title: 'Comprometimento total, dos dois lados.',
-      text: 'Um resgate funciona como salvar um paciente em estado crítico: não se faz aos pedaços nem por comitê. Assumimos toda a responsabilidade pela sua tecnologia e pedimos a mesma seriedade de você.',
+      text: 'Um resgate funciona como salvar um paciente em estado crítico: não se faz aos pedaços nem por comitê. Nos comprometemos por inteiro a orientar e acompanhar a sua tecnologia, e pedimos a mesma seriedade de você.',
       points: [
-        { title: '5 anos de sustentação', text: 'A plataforma é construída para ser mantida por 5 anos, e nós a mantemos.' },
+        { title: 'Assessoria enquanto você estiver conosco', text: 'Nos comprometemos com assessoria e suporte enquanto o seu plano estiver ativo.' },
+        { title: 'Os custos são seus', text: 'Hospedagem e todos os demais custos de funcionamento, como domínios, serviços de terceiros e taxas de pagamento, ficam por sua conta.' },
         { title: 'Contrato de 1 ano', text: 'O resgate é contratado por um ano, para fazermos o trabalho profundo sem o risco de largar no meio.' },
       ],
     },
@@ -170,7 +172,7 @@ export const COPY: Record<Lang, Copy> = {
       amount: 'R$ 1.200',
       amountNote: 'em 12 parcelas de R$ 100',
       text: 'Fale com a gente por e-mail e comece o resgate do seu negócio.',
-      items: ['Resgate tecnológico do seu negócio', 'Plataforma mantida por 5 anos', 'Contrato de 1 ano'],
+      items: ['Resgate tecnológico do seu negócio', 'Assessoria enquanto o plano estiver ativo', 'Contrato de 1 ano'],
       button: 'Começar o resgate',
       href: mail(
         'Resgate',
