@@ -3,10 +3,11 @@ import '../framework/framework.css'
 import './rescue.css'
 import { fontClasses } from '@/lib/fonts'
 import { COPY, EMAIL, type Lang } from './copy'
+import { CopyPrompt } from './copy-prompt'
 
 export function RescuePage({ lang }: { lang: Lang }) {
   const t = COPY[lang]
-  const contact = t.price.href
+  const start = '#comecar'
 
   return (
     <div className={`sx ${fontClasses}`} lang={t.htmlLang}>
@@ -21,7 +22,7 @@ export function RescuePage({ lang }: { lang: Lang }) {
         </nav>
         <div className="sx-actions">
           <a href={t.other.href} className="sx-ghost" hrefLang={lang === 'pt' ? 'en' : 'pt-BR'}>{t.other.label}</a>
-          <a href={contact} className="sx-solid">{t.cta}</a>
+          <a href={start} className="sx-solid">{t.cta}</a>
         </div>
       </header>
 
@@ -32,7 +33,7 @@ export function RescuePage({ lang }: { lang: Lang }) {
             <h1 id="rs-title">{t.hero.titleA}<em>{t.hero.titleB}</em></h1>
             <p className="rs-lead">{t.hero.text}</p>
             <div className="rs-ctas">
-              <a className="sx-btn blue" href={contact}>{t.cta}</a>
+              <a className="sx-btn blue" href={start}>{t.cta}</a>
               <a className="sx-btn alt" href="#como-funciona">{t.hero.secondary}</a>
             </div>
           </div>
@@ -110,7 +111,7 @@ export function RescuePage({ lang }: { lang: Lang }) {
             <ul className="rs-checks">
               {t.price.items.map(i => <li key={i}>{i}</li>)}
             </ul>
-            <a className="sx-btn blue" href={t.price.href}>{t.price.button}</a>
+            <a className="sx-btn blue" href={start}>{t.price.button}</a>
           </div>
         </section>
 
@@ -126,13 +127,11 @@ export function RescuePage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <section className="rs-cta band" aria-labelledby="rs-cta">
-          <h2 id="rs-cta">{t.contact.titleA}{t.contact.titleB}</h2>
-          <p>{t.contact.text}</p>
-          <div className="rs-ctas">
-            <a className="sx-btn white" href={contact}>{t.cta}</a>
-            <a className="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          </div>
+        <section className="rs-cta band" id="comecar" aria-labelledby="rs-cta">
+          <h2 id="rs-cta">{t.start.titleA}{t.start.titleB}</h2>
+          <p>{t.start.text}</p>
+          <CopyPrompt prompt={t.start.prompt} label={t.start.label} copy={t.start.copy} copied={t.start.copied} />
+          <p className="rs-fallback"><a href={t.price.href}>{t.start.fallback}</a></p>
         </section>
       </main>
 

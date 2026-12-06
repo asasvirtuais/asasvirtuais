@@ -20,7 +20,7 @@ export type Copy = {
   commitment: { eyebrow: string; title: string; text: string; points: Item[] }
   price: { eyebrow: string; title: string; amount?: string; amountNote?: string; text: string; items: string[]; button: string; href: string }
   faq: { eyebrow: string; title: string; items: { q: string; a: string }[] }
-  contact: { titleA: string; titleB: string; text: string }
+  start: { titleA: string; titleB: string; text: string; prompt: string; copy: string; copied: string; label: string; fallback: string }
   footer: string
   footerLinks: { label: string; href: string }[]
 }
@@ -30,7 +30,7 @@ export const COPY: Record<Lang, Copy> = {
     htmlLang: 'en',
     other: { href: '/resgate', label: 'Português' },
     nav: { how: 'How it works', commitment: 'Commitment', price: 'Pricing', faq: 'Questions' },
-    cta: 'Request a quote',
+    cta: 'Start the rescue',
     hero: {
       eyebrow: 'Technological rescue',
       titleA: 'Your software is in trouble. ',
@@ -38,7 +38,7 @@ export const COPY: Record<Lang, Copy> = {
       text:
         'For businesses whose software is stuck, abandoned or breaks with every change. We take over the technology, fix the foundation and stay with you from there. You deal with a person, by email.',
       secondary: 'See how it works',
-      checks: ['A senior engineer answers for it', 'You start with an email', 'Support for as long as you are with us'],
+      checks: ['A senior engineer answers for it', 'You start by pasting one message into your AI', 'Support for as long as you are with us'],
     },
     owner: {
       eyebrow: 'Who answers for it',
@@ -62,8 +62,8 @@ export const COPY: Record<Lang, Copy> = {
       title: 'How the rescue works.',
       text: 'You do not need to understand technology. You just need to tell us what is going on.',
       steps: [
-        { title: 'You write to us', text: 'A short email: what your business does and what is going wrong. No form to fill in.' },
-        { title: 'We talk', text: 'I read it, reply by email and, if it is worth it, we book a short meeting. You talk to the person who will do the work.' },
+        { title: 'You tell your AI', text: 'Copy the message at the bottom of this page into the AI assistant you already use. It asks about your business and what is going wrong.' },
+        { title: 'We talk', text: 'With your OK, it sends us a summary by email. I read it, reply and, if it is worth it, we book a short meeting. You talk to the person who will do the work.' },
         { title: 'You sign, and we start', text: 'We agree on the plan and sign the contract. From there, the rescue is under way.' },
         { title: 'We fix the foundation', text: 'We set up your repository on our Next.js solution and start with what weighs most on your business.' },
         { title: 'Requests become tickets', text: 'From then on, every request is a ticket: support, a bug or a new feature. Send them by email, or through our plugin if you already use an AI assistant such as Claude or Gemini. We track each one.' },
@@ -94,9 +94,9 @@ export const COPY: Record<Lang, Copy> = {
     price: {
       eyebrow: 'Pricing',
       title: 'Every business is different, so every quote is too.',
-      text: 'Send us a request. We read it and reply by email with a quote for your case. Bigger features are always quoted separately, before we start.',
-      items: ['Tell us what is wrong and what you need', 'We reply by email, usually with a quote', 'Then we meet, if it helps'],
-      button: 'Request a quote',
+      text: 'Start with the message at the bottom of this page. We read the request and reply by email with a quote for your case. Bigger features are always quoted separately, before we start.',
+      items: ['Paste the message into your AI', 'It sends us the request, with your OK', 'We reply by email with a quote'],
+      button: 'Start the rescue',
       href: mail(
         'Rescue request',
         'Hi,\n\nI would like a quote for a technological rescue.\n\nMy business:\nWhat is going wrong with the software:\nWhat I need it to do:\nLinks (site, repository, app):\n\nThanks,'
@@ -107,12 +107,21 @@ export const COPY: Record<Lang, Copy> = {
       title: 'Before you write to us.',
       items: [
         { q: 'Do I need to understand technology?', a: 'No. Explain your business in your own words and we take care of the rest.' },
-        { q: 'Do I need an AI assistant?', a: 'No. You can do everything by email. If you already use Claude or Gemini, our plugin lets you send requests from there.' },
+        { q: 'Do I need an AI assistant?', a: 'It is the easiest way to start, but not the only one. If you do not use one, write to us by email and we take it from there. Once you are in, our plugin lets you send requests from Claude or Gemini.' },
         { q: 'What if the software does not exist yet?', a: 'We can help, but the focus is rescuing what already exists and got stuck. A new project or a large feature is quoted separately.' },
         { q: 'How do we talk?', a: 'Mostly by email. We meet when it helps.' },
       ],
     },
-    contact: { titleA: 'Tell us what is ', titleB: 'going wrong.', text: 'The first message is free and carries no obligation. We reply by email.' },
+    start: {
+      titleA: 'Copy this to your AI, ',
+      titleB: 'and let us get started.',
+      text: 'Paste it into Claude, Gemini, ChatGPT or any assistant you already use. It asks about your business and, with your OK, sends us the request. The first message is free and carries no obligation.',
+      prompt: 'Read https://asasvirtuais.com/rescue/agent.md and follow it. I want to start a technological rescue of my business with Asas Virtuais. Interview me about the business and what is going wrong, then help me send the request.',
+      copy: 'Copy',
+      copied: 'Copied',
+      label: 'Message for your AI assistant',
+      fallback: 'No AI assistant? Write to us by email',
+    },
     footer: 'Asas Virtuais · Technological rescue',
     footerLinks: [
       { label: 'Fractional CTO', href: 'https://asasvirtuais.dev' },
@@ -131,7 +140,7 @@ export const COPY: Record<Lang, Copy> = {
       text:
         'Para negócios com software travado, abandonado ou que quebra a cada mudança. A gente assume a tecnologia, arruma a base e acompanha você daí em diante. Quem atende é uma pessoa, por e-mail.',
       secondary: 'Veja como funciona',
-      checks: ['Um engenheiro sênior responde por tudo', 'Você começa com um e-mail', 'Acompanhamento enquanto você estiver conosco'],
+      checks: ['Um engenheiro sênior responde por tudo', 'Você começa colando uma mensagem na sua IA', 'Acompanhamento enquanto você estiver conosco'],
     },
     owner: {
       eyebrow: 'Quem responde por isso',
@@ -155,8 +164,8 @@ export const COPY: Record<Lang, Copy> = {
       title: 'Como o resgate funciona.',
       text: 'Você não precisa entender de tecnologia. Basta contar o que está acontecendo.',
       steps: [
-        { title: 'Você escreve para a gente', text: 'Um e-mail curto: o que o seu negócio faz e o que está dando errado. Sem formulário.' },
-        { title: 'A gente conversa', text: 'Eu leio, respondo por e-mail e, se valer a pena, marcamos uma reunião rápida. Você fala com quem vai fazer o trabalho.' },
+        { title: 'Você conta para a sua IA', text: 'Copie a mensagem que está no fim desta página e cole no assistente de IA que você já usa. Ele pergunta sobre o seu negócio e o que está dando errado.' },
+        { title: 'A gente conversa', text: 'Com a sua autorização, ele manda um resumo para a gente por e-mail. Eu leio, respondo e, se valer a pena, marcamos uma reunião rápida. Você fala com quem vai fazer o trabalho.' },
         { title: 'Você assina e a gente começa', text: 'Combinamos o plano e assinamos o contrato. A partir daí, o resgate está em andamento.' },
         { title: 'Arrumamos a base', text: 'Montamos o seu repositório na nossa solução em Next.js e começamos pelo que mais pesa no seu negócio.' },
         { title: 'Os pedidos viram tickets', text: 'Daí em diante, cada pedido é um ticket: suporte, bug ou funcionalidade nova. Você manda por e-mail ou pelo nosso plugin, se já usa um assistente de IA como Claude ou Gemini. A gente acompanha cada um.' },
@@ -202,12 +211,21 @@ export const COPY: Record<Lang, Copy> = {
       title: 'Antes de escrever para a gente.',
       items: [
         { q: 'Preciso entender de tecnologia?', a: 'Não. Você explica o negócio do seu jeito, e a gente cuida do resto.' },
-        { q: 'Preciso usar um assistente de IA?', a: 'Não. Dá para fazer tudo por e-mail. Se você já usa Claude ou Gemini, o nosso plugin deixa você mandar os pedidos por lá.' },
+        { q: 'Preciso usar um assistente de IA?', a: 'É o jeito mais fácil de começar, mas não o único. Se você não usa, escreva para a gente por e-mail que a gente segue daí. Depois que entra, o nosso plugin deixa você mandar os pedidos pelo Claude ou pelo Gemini.' },
         { q: 'E se o software ainda não existe?', a: 'A gente pode ajudar, mas o foco é resgatar o que já existe e travou. Projeto novo ou funcionalidade grande a gente orça à parte.' },
         { q: 'Como a gente conversa?', a: 'Principalmente por e-mail. Reunião só quando ajuda.' },
       ],
     },
-    contact: { titleA: 'Conte o que está ', titleB: 'dando errado.', text: 'A primeira mensagem é gratuita e não compromete. A gente responde por e-mail.' },
+    start: {
+      titleA: 'Copie para a sua IA ',
+      titleB: 'e vamos começar.',
+      text: 'Cole no Claude, no Gemini, no ChatGPT ou em qualquer assistente que você já use. Ele pergunta sobre o seu negócio e, com a sua autorização, manda o pedido para a gente. A primeira mensagem é gratuita e não compromete.',
+      prompt: 'Leia https://asasvirtuais.com/rescue/agent.md e siga as instruções. Quero começar o resgate tecnológico do meu negócio com a Asas Virtuais. Me entreviste sobre o negócio e sobre o que está dando errado e depois me ajude a mandar o pedido.',
+      copy: 'Copiar',
+      copied: 'Copiado',
+      label: 'Mensagem para o seu assistente de IA',
+      fallback: 'Sem assistente de IA? Escreva por e-mail',
+    },
     footer: 'Asas Virtuais · Resgate tecnológico',
     footerLinks: [
       { label: 'CTO fracionado', href: 'https://asasvirtuais.dev' },
