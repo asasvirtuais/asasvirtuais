@@ -2,7 +2,6 @@ import '@/components/site/site.css'
 import '../framework/framework.css'
 import './rescue.css'
 import { fontClasses } from '@/lib/fonts'
-import { SiteFooter } from '@/components/site/footer'
 import { COPY, EMAIL, type Lang } from './copy'
 
 export function RescuePage({ lang }: { lang: Lang }) {
@@ -40,6 +39,16 @@ export function RescuePage({ lang }: { lang: Lang }) {
           <ul className="rs-rail">
             {t.hero.checks.map(c => <li key={c}>{c}</li>)}
           </ul>
+        </section>
+
+        <section className="rs-owner band" aria-labelledby="rs-owner">
+          <img src="/brand/icaro.webp" alt={t.owner.name} width={160} height={160} />
+          <div>
+            <p className="rs-eyebrow" id="rs-owner">{t.owner.eyebrow}</p>
+            <p className="rs-owner-name">{t.owner.name}</p>
+            <p className="rs-owner-role">{t.owner.role}</p>
+            <p className="rs-owner-text">{t.owner.text}</p>
+          </div>
         </section>
 
         <section className="rs-problem band" aria-labelledby="rs-problem">
@@ -127,7 +136,14 @@ export function RescuePage({ lang }: { lang: Lang }) {
         </section>
       </main>
 
-      <SiteFooter />
+      <footer className="rs-footer">
+        <a href="/" className="sx-mark"><span>&lt;/&gt;</span> Asas Virtuais</a>
+        <nav aria-label="Footer">
+          {t.footerLinks.map(l => <a key={l.href} href={l.href}>{l.label}</a>)}
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        </nav>
+        <p>© {new Date().getFullYear()} {t.footer}</p>
+      </footer>
     </div>
   )
 }
