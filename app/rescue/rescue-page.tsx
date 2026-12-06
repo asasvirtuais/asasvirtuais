@@ -1,12 +1,8 @@
-'use client'
-
-import {
-  Container, Title, Text, Group, Button, Stack, SimpleGrid, Box, ThemeIcon, Anchor, Image, Accordion, rem,
-} from '@mantine/core'
-import { FaArrowRight, FaEnvelope, FaCheck, FaExclamationTriangle } from 'react-icons/fa'
-import { GlassCard } from '@/components/ui/glass-card'
-import { ColorSchemeToggle } from '@/components/ui/color-scheme-toggle'
-import { Logo } from '@/components/ui/logo'
+import '@/components/site/site.css'
+import '../framework/framework.css'
+import './rescue.css'
+import { fontClasses } from '@/lib/fonts'
+import { SiteFooter } from '@/components/site/footer'
 import { COPY, EMAIL, type Lang } from './copy'
 
 export function RescuePage({ lang }: { lang: Lang }) {
@@ -14,201 +10,124 @@ export function RescuePage({ lang }: { lang: Lang }) {
   const contact = t.price.href
 
   return (
-    <Box lang={t.htmlLang} style={{ backgroundColor: 'var(--site-bg)', minHeight: '100vh', color: 'var(--site-text)', overflowX: 'hidden' }}>
-      {/* Header */}
-      <Box component="header" style={{ position: 'sticky', top: 0, zIndex: 100, background: 'var(--site-header-bg)', backdropFilter: 'saturate(180%) blur(12px)', borderBottom: '1px solid var(--site-border)' }}>
-        <Container size="lg" h={68}>
-          <Group justify="space-between" h="100%" wrap="nowrap">
-            <Anchor href="/" aria-label="Asas Virtuais" style={{ display: 'flex' }}><Logo h={32} /></Anchor>
-            <Group gap="xl" visibleFrom="md">
-              <NavLink href="#como-funciona">{t.nav.how}</NavLink>
-              <NavLink href="#compromisso">{t.nav.commitment}</NavLink>
-              <NavLink href="#valor">{t.nav.price}</NavLink>
-              <NavLink href="#duvidas">{t.nav.faq}</NavLink>
-            </Group>
-            <Group gap="xs" wrap="nowrap">
-              <Anchor href={t.other.href} size="sm" c="var(--site-text-body)">{t.other.label}</Anchor>
-              <ColorSchemeToggle {...(lang === 'pt' ? { lightLabel: 'Modo claro', darkLabel: 'Modo escuro' } : {})} />
-              <Button component="a" href={contact} radius="md" size="sm" visibleFrom="sm">{t.cta}</Button>
-            </Group>
-          </Group>
-        </Container>
-      </Box>
+    <div className={`sx ${fontClasses}`} lang={t.htmlLang}>
+      <header className="sx-header">
+        <a href="#main" className="sx-skip">{lang === 'pt' ? 'Ir para o conteúdo' : 'Skip to content'}</a>
+        <a href="/" className="sx-mark"><span>&lt;/&gt;</span> asasvirtuais</a>
+        <nav className="sx-nav" aria-label="Main">
+          <a href="#como-funciona">{t.nav.how}</a>
+          <a href="#compromisso">{t.nav.commitment}</a>
+          <a href="#valor">{t.nav.price}</a>
+          <a href="#duvidas">{t.nav.faq}</a>
+        </nav>
+        <div className="sx-actions">
+          <a href={t.other.href} className="sx-ghost" hrefLang={lang === 'pt' ? 'en' : 'pt-BR'}>{t.other.label}</a>
+          <a href={contact} className="sx-solid">{t.cta}</a>
+        </div>
+      </header>
 
-      {/* Hero */}
-      <Container size="lg" pt={{ base: 56, md: 104 }} pb={{ base: 64, md: 104 }}>
-        <Box maw={760}>
-          <Eyebrow>{t.hero.eyebrow}</Eyebrow>
-          <Title order={1} fz={{ base: rem(34), sm: rem(44), md: rem(52) }} lh={1.1} fw={800} mb="lg" style={{ letterSpacing: '-0.02em' }}>
-            {t.hero.titleA}<Text span c="var(--site-accent)" inherit>{t.hero.titleB}</Text>
-          </Title>
-          <Text size="lg" c="var(--site-text-body)" lh={1.65} mb="xl">{t.hero.text}</Text>
-          <Group gap="sm" mb="xl">
-            <Button size="lg" radius="md" rightSection={<FaArrowRight size={14} />} component="a" href={contact}>{t.cta}</Button>
-            <Button size="lg" radius="md" variant="default" component="a" href="#como-funciona">{t.hero.secondary}</Button>
-          </Group>
-          <Group gap="lg">
-            {t.hero.checks.map(c => <Check key={c}>{c}</Check>)}
-          </Group>
-        </Box>
-      </Container>
+      <main id="main">
+        <section className="rs-hero band" aria-labelledby="rs-title">
+          <div>
+            <p className="rs-eyebrow">{t.hero.eyebrow}</p>
+            <h1 id="rs-title">{t.hero.titleA}<em>{t.hero.titleB}</em></h1>
+            <p className="rs-lead">{t.hero.text}</p>
+            <div className="rs-ctas">
+              <a className="sx-btn blue" href={contact}>{t.cta}</a>
+              <a className="sx-btn alt" href="#como-funciona">{t.hero.secondary}</a>
+            </div>
+          </div>
+          <ul className="rs-rail">
+            {t.hero.checks.map(c => <li key={c}>{c}</li>)}
+          </ul>
+        </section>
 
-      {/* Problem */}
-      <Section band>
-        <Heading eyebrow={t.problem.eyebrow} title={t.problem.title} />
-        <Stack gap="md" maw={760}>
-          {t.problem.items.map(item => (
-            <Group key={item} gap="md" wrap="nowrap" align="flex-start">
-              <ThemeIcon size={28} radius="xl" style={{ background: 'var(--site-accent-soft)', color: 'var(--site-accent)', flexShrink: 0 }}>
-                <FaExclamationTriangle size={12} />
-              </ThemeIcon>
-              <Text c="var(--site-text-body)" lh={1.6}>{item}</Text>
-            </Group>
-          ))}
-        </Stack>
-      </Section>
+        <section className="rs-problem band" aria-labelledby="rs-problem">
+          <div className="rs-head">
+            <p className="rs-eyebrow">{t.problem.eyebrow}</p>
+            <h2 id="rs-problem">{t.problem.title}</h2>
+          </div>
+          <ol className="rs-list">
+            {t.problem.items.map(i => <li key={i}>{i}</li>)}
+          </ol>
+        </section>
 
-      {/* How it works */}
-      <Section id="como-funciona">
-        <Heading eyebrow={t.how.eyebrow} title={t.how.title} description={t.how.text} />
-        <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="xl" mb="xl">
-          {t.how.steps.map((s, i) => <Step key={s.title} n={String(i + 1)} title={s.title} text={s.text} />)}
-        </SimpleGrid>
-        <Text c="dimmed" size="sm">{t.how.note}</Text>
-      </Section>
+        <section className="band" id="como-funciona" aria-labelledby="rs-how">
+          <div className="rs-head">
+            <p className="rs-eyebrow">{t.how.eyebrow}</p>
+            <h2 id="rs-how">{t.how.title}</h2>
+            <p>{t.how.text}</p>
+          </div>
+          <ol className="rs-steps">
+            {t.how.steps.map(s => (
+              <li key={s.title}><h3>{s.title}</h3><p>{s.text}</p></li>
+            ))}
+          </ol>
+          <p className="rs-note">{t.how.note}</p>
+        </section>
 
-      {/* Outcomes */}
-      <Section band>
-        <Heading eyebrow={t.outcomes.eyebrow} title={t.outcomes.title} />
-        <SimpleGrid cols={{ base: 1, sm: 2, md: 4 }} spacing="lg">
-          {t.outcomes.items.map(o => (
-            <Box key={o.title}>
-              <Text fw={700} size="lg" mb={6}>{o.title}</Text>
-              <Text size="sm" c="var(--site-text-body)" lh={1.7}>{o.text}</Text>
-            </Box>
-          ))}
-        </SimpleGrid>
-      </Section>
+        <section className="rs-outcomes band" aria-labelledby="rs-outcomes">
+          <div className="rs-head">
+            <p className="rs-eyebrow">{t.outcomes.eyebrow}</p>
+            <h2 id="rs-outcomes">{t.outcomes.title}</h2>
+          </div>
+          <div className="rs-cols">
+            {t.outcomes.items.map(o => <div key={o.title}><h3>{o.title}</h3><p>{o.text}</p></div>)}
+          </div>
+        </section>
 
-      {/* Commitment: deliberately below the process */}
-      <Section id="compromisso">
-        <Heading eyebrow={t.commitment.eyebrow} title={t.commitment.title} description={t.commitment.text} />
-        <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="lg" maw={860}>
-          {t.commitment.points.map(p => (
-            <GlassCard key={p.title} style={{ borderLeft: '3px solid var(--site-blue)' }}>
-              <Text fw={700} size="lg" mb={6}>{p.title}</Text>
-              <Text size="sm" c="var(--site-text-body)" lh={1.7}>{p.text}</Text>
-            </GlassCard>
-          ))}
-        </SimpleGrid>
-      </Section>
+        <section className="rs-commit band" id="compromisso" aria-labelledby="rs-commit">
+          <div className="rs-head">
+            <p className="rs-eyebrow">{t.commitment.eyebrow}</p>
+            <h2 id="rs-commit">{t.commitment.title}</h2>
+            <p>{t.commitment.text}</p>
+          </div>
+          <div className="rs-points">
+            {t.commitment.points.map(p => <div key={p.title}><h3>{p.title}</h3><p>{p.text}</p></div>)}
+          </div>
+        </section>
 
-      {/* Price */}
-      <Section id="valor" band>
-        <GlassCard padding="xl" maw={760} mx="auto" style={{ textAlign: 'center' }}>
-          <Eyebrow>{t.price.eyebrow}</Eyebrow>
-          <Title order={2} fz={{ base: rem(26), md: rem(32) }} mb="md">{t.price.title}</Title>
-          {t.price.amount && (
-            <Box mb="md">
-              <Text ff="heading" fw={800} fz={{ base: rem(44), md: rem(56) }} lh={1.1} c="var(--site-text-strong)">{t.price.amount}</Text>
-              <Text c="var(--site-text-body)" size="lg">{t.price.amountNote}</Text>
-            </Box>
-          )}
-          <Text c="var(--site-text-body)" lh={1.7} mb="lg">{t.price.text}</Text>
-          <Stack gap="xs" align="center" mb="xl">
-            {t.price.items.map(i => <Check key={i}>{i}</Check>)}
-          </Stack>
-          <Button size="lg" radius="md" rightSection={<FaArrowRight size={14} />} component="a" href={t.price.href}>{t.price.button}</Button>
-        </GlassCard>
-      </Section>
+        <section className="band" id="valor" aria-labelledby="rs-price">
+          <div className="rs-price">
+            <p className="rs-eyebrow">{t.price.eyebrow}</p>
+            <h2 id="rs-price">{t.price.title}</h2>
+            {t.price.amount && (
+              <>
+                <p className="rs-amount">{t.price.amount}</p>
+                <p className="rs-amount-note">{t.price.amountNote}</p>
+              </>
+            )}
+            <p>{t.price.text}</p>
+            <ul className="rs-checks">
+              {t.price.items.map(i => <li key={i}>{i}</li>)}
+            </ul>
+            <a className="sx-btn blue" href={t.price.href}>{t.price.button}</a>
+          </div>
+        </section>
 
-      {/* FAQ */}
-      <Section id="duvidas">
-        <Heading eyebrow={t.faq.eyebrow} title={t.faq.title} />
-        <Accordion variant="separated" radius="md" maw={760}>
-          {t.faq.items.map(f => (
-            <Accordion.Item key={f.q} value={f.q}>
-              <Accordion.Control>{f.q}</Accordion.Control>
-              <Accordion.Panel><Text c="var(--site-text-body)" lh={1.7}>{f.a}</Text></Accordion.Panel>
-            </Accordion.Item>
-          ))}
-        </Accordion>
-      </Section>
+        <section className="rs-outcomes band" id="duvidas" aria-labelledby="rs-faq">
+          <div className="rs-head">
+            <p className="rs-eyebrow">{t.faq.eyebrow}</p>
+            <h2 id="rs-faq">{t.faq.title}</h2>
+          </div>
+          <div className="rs-faq">
+            {t.faq.items.map(f => (
+              <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
+            ))}
+          </div>
+        </section>
 
-      {/* Contact */}
-      <Container size="lg" pb={{ base: 64, md: 96 }}>
-        <Box
-          px={{ base: 'xl', md: rem(64) }}
-          py={{ base: rem(48), md: rem(72) }}
-          style={{ background: 'var(--site-cta-bg)', border: '1px solid var(--site-border)', borderRadius: 'var(--mantine-radius-xl)', textAlign: 'center', color: '#eef0f4' }}
-        >
-          <Image src="/brand/mark-dark.png" alt="" h={56} w="auto" mx="auto" mb="lg" />
-          <Title order={2} c="#ffffff" mb="sm" fz={{ base: rem(28), sm: rem(36) }}>
-            {t.contact.titleA}<Text span c="#fb7a2c" inherit>{t.contact.titleB}</Text>
-          </Title>
-          <Text c="#a6aab5" size="lg" mb="xl" maw={560} mx="auto">{t.contact.text}</Text>
-          <Stack align="center" gap="sm">
-            <Button size="lg" radius="md" leftSection={<FaEnvelope size={16} />} component="a" href={contact}>{t.cta}</Button>
-            <Anchor href={`mailto:${EMAIL}`} c="#a6aab5" size="sm">{EMAIL}</Anchor>
-          </Stack>
-        </Box>
-      </Container>
+        <section className="rs-cta band" aria-labelledby="rs-cta">
+          <h2 id="rs-cta">{t.contact.titleA}{t.contact.titleB}</h2>
+          <p>{t.contact.text}</p>
+          <div className="rs-ctas">
+            <a className="sx-btn white" href={contact}>{t.cta}</a>
+            <a className="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </div>
+        </section>
+      </main>
 
-      <Box style={{ borderTop: '1px solid var(--site-border)' }}>
-        <Container size="lg" py="xl">
-          <Group justify="space-between" gap="md">
-            <Group gap="md"><Logo h={26} /><Text size="sm" c="dimmed">© 2026 · {t.footer}</Text></Group>
-            <Anchor href={`mailto:${EMAIL}`} c="dimmed" size="sm">{EMAIL}</Anchor>
-          </Group>
-        </Container>
-      </Box>
-    </Box>
-  )
-}
-
-function NavLink({ href, children }: { href: string, children: React.ReactNode }) {
-  return <Anchor href={href} size="sm" fw={500} c="var(--site-text-body)" underline="never">{children}</Anchor>
-}
-
-function Section({ id, band, children }: { id?: string, band?: boolean, children: React.ReactNode }) {
-  return (
-    <Box component="section" id={id} py={{ base: 64, md: 96 }} style={{ background: band ? 'var(--site-band)' : undefined, scrollMarginTop: rem(68) }}>
-      <Container size="lg">{children}</Container>
-    </Box>
-  )
-}
-
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <Text size="sm" fw={600} c="var(--site-accent)" tt="uppercase" mb="sm" style={{ letterSpacing: '0.08em' }}>{children}</Text>
-}
-
-function Heading({ eyebrow, title, description }: { eyebrow: string, title: string, description?: string }) {
-  return (
-    <Box mb={{ base: 32, md: 48 }} maw={720}>
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <Title order={2} fz={{ base: rem(26), md: rem(34) }} lh={1.2} style={{ letterSpacing: '-0.01em' }}>{title}</Title>
-      {description && <Text size="lg" c="var(--site-text-body)" mt="sm" lh={1.6}>{description}</Text>}
-    </Box>
-  )
-}
-
-function Check({ children }: { children: React.ReactNode }) {
-  return (
-    <Group gap={8} wrap="nowrap" align="flex-start">
-      <FaCheck size={12} color="var(--site-blue)" style={{ flexShrink: 0, marginTop: 5 }} />
-      <Text size="sm" c="var(--site-text-body)">{children}</Text>
-    </Group>
-  )
-}
-
-function Step({ n, title, text }: { n: string, title: string, text: string }) {
-  return (
-    <Box>
-      <Box w={40} h={40} mb="md" style={{ borderRadius: '50%', border: '2px solid var(--site-accent)', color: 'var(--site-accent)', display: 'grid', placeItems: 'center' }}>
-        <Text ff="heading" fw={700}>{n}</Text>
-      </Box>
-      <Text fw={700} size="lg" mb={6}>{title}</Text>
-      <Text size="sm" c="var(--site-text-body)" lh={1.7}>{text}</Text>
-    </Box>
+      <SiteFooter />
+    </div>
   )
 }

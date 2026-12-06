@@ -1,0 +1,85 @@
+/* Rescue pages, in the asasvirtuais.com house style (see components/site/site.css and the framework page):
+   white, ink #0a0a0a, signal blue #1f4fff, Plex Sans, strict left edge, thick rules, hanging figures. */
+
+.rs-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: end; padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(36px, 4vw, 56px); max-width: calc(1240px + 10vw); margin: 0 auto; }
+.rs-hero > * { max-width: none; margin: 0; }
+.rs-eyebrow { margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); }
+.rs-hero h1 { margin: 0; font-size: clamp(38px, 4.8vw, 66px); line-height: 1.03; letter-spacing: -.035em; font-weight: 700; max-width: 18ch; }
+.rs-hero h1 em { font-style: normal; color: var(--blue); }
+.rs-lead { margin: 22px 0 0; font-size: clamp(17px, 1.5vw, 19px); color: var(--muted); max-width: 58ch; }
+.rs-ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+.rs-rail { border-top: 6px solid var(--ink); padding-top: 12px; margin: 0; padding-left: 0; list-style: none; }
+.rs-rail li { border-bottom: 1px solid var(--line); padding: 12px 0; font-size: 17px; font-weight: 700; letter-spacing: -.01em; display: flex; gap: 12px; align-items: baseline; }
+.rs-rail li::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); transform: translateY(-1px); }
+
+.rs-head { max-width: 720px; margin-bottom: clamp(28px, 4vw, 48px); }
+.rs-head p { margin: 14px 0 0; font-size: 18px; color: var(--muted); max-width: 60ch; }
+
+/* problem: a timetable */
+.rs-problem { background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.rs-list { list-style: none; margin: 0; padding: 0; border-top: 6px solid var(--ink); max-width: 860px; counter-reset: p; }
+.rs-list li { counter-increment: p; display: grid; grid-template-columns: 3.2em minmax(0, 1fr); gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 18px; line-height: 1.45; }
+.rs-list li::before { content: counter(p, decimal-leading-zero); font-family: var(--font-plex-mono), monospace; font-size: 14px; color: var(--blue); padding-top: 3px; }
+
+/* process: big hanging figures */
+.rs-steps { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 44px); counter-reset: s; }
+.rs-steps li { counter-increment: s; border-top: 6px solid var(--ink); padding: 14px 0 34px; }
+.rs-steps li::before { content: counter(s); display: block; font-size: 56px; line-height: 1; font-weight: 700; letter-spacing: -.04em; color: var(--blue); margin-bottom: 14px; }
+.rs-steps h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.015em; }
+.rs-steps p { margin: 0; color: var(--muted); font-size: 16px; }
+.rs-note { margin: 0; font-size: 15px; color: var(--muted); }
+
+/* outcomes */
+.rs-outcomes { background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.rs-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+.rs-cols > div { border-top: 3px solid var(--ink); padding-top: 14px; }
+.rs-cols h3 { margin: 0 0 8px; font-size: 19px; letter-spacing: -.015em; }
+.rs-cols p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+/* commitment: ink ground, lower on the page by design */
+.rs-commit { background: var(--ink); color: #fff; }
+.rs-commit .rs-eyebrow { color: #8fa6ff; }
+.rs-commit .rs-head p { color: #b8bcc6; }
+.rs-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); max-width: 860px; }
+.rs-points > div { border-top: 3px solid #5c7cff; padding-top: 14px; }
+.rs-points h3 { margin: 0 0 8px; font-size: 21px; letter-spacing: -.015em; }
+.rs-points p { margin: 0; color: #b8bcc6; }
+
+/* price */
+.rs-price { max-width: 760px; border-top: 6px solid var(--ink); padding-top: 18px; }
+.rs-amount { margin: 6px 0 0; font-size: clamp(52px, 8vw, 92px); line-height: 1; font-weight: 700; letter-spacing: -.045em; }
+.rs-amount-note { margin: 6px 0 18px; font-size: 20px; color: var(--muted); }
+.rs-price > p { color: var(--muted); max-width: 56ch; }
+.rs-checks { list-style: none; margin: 18px 0 26px; padding: 0; }
+.rs-checks li { padding: 9px 0; border-bottom: 1px solid var(--line); font-weight: 600; display: flex; gap: 12px; align-items: baseline; }
+.rs-checks li::before { content: '✓'; color: var(--blue); font-weight: 700; }
+
+/* faq */
+.rs-faq { max-width: 860px; border-top: 6px solid var(--ink); }
+.rs-faq details { border-bottom: 1px solid var(--line); }
+.rs-faq summary { cursor: pointer; padding: 18px 0; font-size: 18px; font-weight: 700; letter-spacing: -.01em; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.rs-faq summary::-webkit-details-marker { display: none; }
+.rs-faq summary::after { content: '+'; color: var(--blue); font-size: 24px; line-height: 1; }
+.rs-faq details[open] summary::after { content: '−'; }
+.rs-faq details p { margin: 0 0 18px; color: var(--muted); max-width: 62ch; }
+
+/* closing call */
+.rs-cta { background: var(--blue); color: #fff; }
+.rs-cta h2 { max-width: 16ch; }
+.rs-cta p { margin: 14px 0 0; font-size: 18px; max-width: 52ch; color: #dfe6ff; }
+.rs-cta .rs-ctas a.mail { color: #fff; font-weight: 600; align-self: center; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 980px) {
+  .rs-hero { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .rs-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rs-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .rs-steps, .rs-cols, .rs-points { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* narrow blocks hug the left edge of the 1240px column instead of centring */
+.rs-head, .rs-list, .rs-faq, .rs-points, .rs-price, .rs-note { margin-left: max(0px, calc((100% - 1240px) / 2)); margin-right: auto; }
+.rs-cta h2, .rs-cta p, .rs-cta .rs-ctas { margin-left: max(0px, calc((100% - 1240px) / 2)); }
+.rs-steps, .rs-cols { margin-left: auto; margin-right: auto; }
+.rs-price > .rs-amount { color: var(--ink); max-width: none; }
