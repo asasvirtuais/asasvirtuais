@@ -42,7 +42,7 @@ export function RescuePage({ lang }: { lang: Lang }) {
         </section>
 
         <section className="rs-owner band" aria-labelledby="rs-owner">
-          <img src="/brand/icaro.webp" alt={t.owner.name} width={160} height={160} />
+          <img src="/brand/icaro-ai-brasil.webp" alt={t.owner.name} width={160} height={160} />
           <div>
             <p className="rs-eyebrow" id="rs-owner">{t.owner.eyebrow}</p>
             <p className="rs-owner-name">{t.owner.name}</p>
