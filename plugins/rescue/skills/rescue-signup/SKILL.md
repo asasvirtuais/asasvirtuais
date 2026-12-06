@@ -10,7 +10,8 @@ they decide and sign themselves.
 
 ## Steps
 1. Confirm they have a quote or the public price in writing, and understand the plan in plain words:
-   - we take over the technology and answer for it; we rebuild it on a foundation made to last 5 years and maintain it;
+   - we take over the technology, rebuild it on our foundation and give advisory and support, but only while the client keeps paying; there is no multi-year guarantee;
+   - hosting and every other third-party cost (Vercel, domain, Stripe fees, email) are the client's, paid directly to those services;
    - the contract is for 1 year;
    - requests become tickets (see `rescue-ticket`); contact is mostly by email.
    If anything differs from what we told them, stop and ask them to check with us.

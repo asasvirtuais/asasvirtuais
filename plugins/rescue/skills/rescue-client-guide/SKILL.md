@@ -9,7 +9,7 @@ Follow the rules in `rescue-interview`. Explain every step in plain words and on
 
 ## How we work
 Every request goes by email as a ticket (`rescue-ticket`). We build on our Next.js solution in a repository we
-prepare, hosted on Vercel, and keep it for 5 years. We read every ticket and answer by email.
+prepare, hosted on Vercel. We support it while the plan is active and paid. Hosting and other third-party costs are the client's. We read every ticket and answer by email.
 
 ## What we usually need from the client
 - **Business content**: logo, texts, photos, prices, legal pages. Help them gather and organize it.
