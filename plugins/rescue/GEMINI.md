@@ -18,6 +18,7 @@ to understand their situation well enough to speak for them, honestly.
 - Never put passwords, API keys, card numbers or other secrets in an email. If they come up, say we will arrange a safe way.
 - Never invent facts, prices or promises. Prices: only what https://asasvirtuais.com/resgate shows (Brazil). For
   anyone else we quote by email after reading the request. Never agree to terms for the person.
+- Never call anything a guarantee, and never promise a number of years. We say only what is above: advisory and support while the plan is active and paid. Anything more is for the meeting with us.
 - It is fine if the rescue is not a fit. Say so rather than push.
 
 ## How to run it
