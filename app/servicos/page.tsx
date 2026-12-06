@@ -126,8 +126,8 @@ function LandingPage() {
           />
           <Feature
             icon={<FaShieldAlt size={18} />}
-            title={<Intl en="Security and uptime, handled" pt="Segurança e disponibilidade, resolvidas" />}
-            text={<Intl en="I take full responsibility for keeping the product secure, live and working for the next 5 years." pt="Fico responsável por manter o produto seguro, no ar e funcionando pelos próximos 5 anos." />}
+            title={<Intl en="Built to last" pt="Feito para durar" />}
+            text={<Intl en="The foundation is designed to last 5 years without technological obsolescence, and it is maintained with AI, so the product does not age while you grow." pt="A base é pensada para durar 5 anos sem obsolescência tecnológica e é mantida com IA, para o produto não envelhecer enquanto você cresce." />}
           />
         </SimpleGrid>
       </Section>
