@@ -1,0 +1,55 @@
+/* Página de indústria e maquinário, no estilo asasvirtuais.com (reaproveita rescue.css e site.css). */
+.in-plain { max-width: 860px; }
+.in-plain li { grid-template-columns: 1fr; }
+.in-plain li::before { content: none; }
+.in-points { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; }
+@media (max-width: 980px) { .in-points { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .in-points { grid-template-columns: minmax(0, 1fr); } }
+
+.in-demo { border: 1px solid var(--ink); border-radius: 12px; overflow: hidden; background: #fff; max-width: 1240px; box-shadow: 0 1px 0 var(--ink); }
+.in-demo-bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 12px 18px; background: var(--ink); color: #fff; font-size: 15px; }
+.in-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--blue); }
+.in-demo-tag { margin-left: auto; font-size: 13px; color: #b8bcc6; }
+.in-demo h3 { margin: 0 0 14px; font-size: 20px; letter-spacing: -.015em; }
+.in-demo-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.in-config { padding: 22px clamp(16px, 2.5vw, 28px); border-right: 1px solid var(--line); display: grid; gap: 18px; align-content: start; }
+.in-result { padding: 22px clamp(16px, 2.5vw, 28px); background: var(--soft); }
+.in-config fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.in-config legend, .in-field label { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 0; margin-bottom: 8px; display: block; }
+.in-field label strong { color: var(--ink); text-transform: none; letter-spacing: 0; font-size: 15px; }
+.in-seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.in-seg label, .in-stack label { position: relative; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; cursor: pointer; font-size: 15px; font-weight: 600; background: #fff; min-height: 44px; display: inline-flex; align-items: center; }
+.in-seg label:hover, .in-stack label:hover { border-color: var(--ink); }
+.in-seg label.on, .in-stack label.on { border-color: var(--blue); background: var(--blue-soft); box-shadow: inset 0 0 0 1px var(--blue); }
+.in-seg input, .in-stack input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
+.in-seg label:has(input:focus-visible), .in-stack label:has(input:focus-visible) { outline: 2px solid var(--blue); outline-offset: 2px; }
+.in-stack { display: grid; gap: 8px; }
+.in-stack label { display: flex; }
+.in-stack span { display: grid; gap: 2px; }
+.in-stack small { font-weight: 400; color: var(--muted); font-size: 14px; }
+.in-field input[type=range] { width: 100%; accent-color: var(--blue); min-height: 32px; }
+.in-scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.in-field input:not([type=range]), .in-field select { width: 100%; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--ink); border-radius: 8px; min-height: 44px; background: #fff; color: var(--ink); }
+.in-inline { margin-top: 12px; max-width: 240px; }
+.in-model { margin: 0 0 6px; font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+.in-specs { margin: 0; border-top: 6px solid var(--ink); }
+.in-specs > div { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.in-specs dt { color: var(--muted); font-size: 14px; }
+.in-specs dd { margin: 0; font-weight: 600; }
+.in-ok { color: #0a7a3a; }
+.in-wait { color: #8a5a00; }
+.in-warn { padding: 14px; border: 1px solid var(--ink); border-radius: 8px; background: #fff; }
+.in-fine { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+.in-quote { border-top: 1px solid var(--ink); padding: 22px clamp(16px, 2.5vw, 28px) 26px; }
+.in-quote > p { margin: -6px 0 16px; color: var(--muted); max-width: 70ch; }
+.in-quote-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(16px, 3vw, 36px); }
+.in-fields { display: grid; gap: 14px; align-content: start; }
+.in-summary { margin: 0; padding: 14px 16px; background: var(--ink); color: #e9ecf5; border-radius: 8px; font-size: 13.5px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.in-quote .rs-ctas { margin-top: 14px; }
+.in-quote .sx-btn { min-height: 44px; }
+@media (max-width: 860px) {
+  .in-demo-body, .in-quote-grid { grid-template-columns: minmax(0, 1fr); }
+  .in-config { border-right: 0; border-bottom: 1px solid var(--line); }
+  .in-specs > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .in-demo-tag { margin-left: 0; }
+}
