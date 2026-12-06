@@ -3,7 +3,7 @@ import { RescuePage } from '../rescue/rescue-page'
 
 const title = 'Resgate tecnológico para o seu negócio — Asas Virtuais'
 const description =
-  'Software travado, abandonado ou desmoronando? Assumimos a tecnologia, reconstruímos sobre uma base sólida e orientamos você, pelo seu assistente de IA.'
+  'Software travado, abandonado ou desmoronando? Assumimos a tecnologia, reconstruímos sobre uma base sólida e orientamos você. Você conversa com um engenheiro sênior, por e-mail.'
 
 export const metadata: Metadata = {
   title,

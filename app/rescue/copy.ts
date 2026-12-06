@@ -13,6 +13,7 @@ export type Copy = {
   nav: { how: string; commitment: string; price: string; faq: string }
   cta: string
   hero: { eyebrow: string; titleA: string; titleB: string; text: string; secondary: string; checks: string[] }
+  owner: { eyebrow: string; name: string; role: string; text: string }
   problem: { eyebrow: string; title: string; items: string[] }
   how: { eyebrow: string; title: string; text: string; steps: Item[]; note: string }
   outcomes: { eyebrow: string; title: string; items: Item[] }
@@ -21,6 +22,7 @@ export type Copy = {
   faq: { eyebrow: string; title: string; items: { q: string; a: string }[] }
   contact: { titleA: string; titleB: string; text: string }
   footer: string
+  footerLinks: { label: string; href: string }[]
 }
 
 export const COPY: Record<Lang, Copy> = {
@@ -34,9 +36,15 @@ export const COPY: Record<Lang, Copy> = {
       titleA: 'Your software is in trouble. ',
       titleB: 'We take it from here.',
       text:
-        'For businesses whose software is stuck, abandoned or falling apart. We take over the technology, rebuild it on a solid foundation, and guide it for you, with an AI assistant that speaks to us on your behalf.',
+        'For businesses whose software is stuck, abandoned or falling apart. We take over the technology, rebuild it on a solid foundation, and guide it for you. You talk to a person, not to a ticket system.',
       secondary: 'See how the rescue works',
-      checks: ['One team answering for the technology', 'You talk to your own AI assistant', 'Support for as long as you are with us'],
+      checks: ['A senior engineer answering for your technology', 'You start with a plain email, no tools to learn', 'Support for as long as you are with us'],
+    },
+    owner: {
+      eyebrow: 'Who answers for it',
+      name: 'Ícaro Capobianco',
+      role: 'Senior engineer and CTO on demand, Asas Virtuais',
+      text: 'I lead every rescue myself, backed by the method and infrastructure of Asas Virtuais. More than seven years building production systems for companies in Brazil and the United States, Top Rated on Upwork. When something needs a decision, you hear it from me.',
     },
     problem: {
       eyebrow: 'Sound familiar?',
@@ -52,22 +60,22 @@ export const COPY: Record<Lang, Copy> = {
     how: {
       eyebrow: 'The process',
       title: 'How the rescue works.',
-      text: 'You do not need technical knowledge. You talk to your AI assistant, and it talks to us.',
+      text: 'You do not need technical knowledge. You start by telling a person what is wrong.',
       steps: [
-        { title: 'Install our plugin', text: 'Add the plugin to the AI assistant you already use: Claude, Gemini or another. It gives the assistant the tools and skills for the rescue.' },
-        { title: 'Your assistant learns your business', text: 'By talking with you, it understands what your business needs and what is going wrong.' },
-        { title: 'It speaks to us for you', text: 'It explains the problems of your business to us, and books a meeting when a conversation is worth having.' },
-        { title: 'You sign, and you are in', text: 'The rescue plan and contract are started and signed through the same assistant. From then on you are part of the program.' },
+        { title: 'You write to us', text: 'A plain email, in your own words: what the business does and what is going wrong. No forms, no tools to learn.' },
+        { title: 'We talk to you', text: 'I read it, reply by email, and book a short meeting if a conversation is worth having. You are talking to the engineer who will do the work.' },
+        { title: 'You sign, and you are in', text: 'We agree on the rescue plan and sign the contract. From then on you are part of the program.' },
         { title: 'We prepare your foundation', text: 'We set up your repository on our Next.js solution and start building what your business needs: an app, a site, an online store, or whatever it takes.' },
+        { title: 'You install the plugin', text: 'Once you are in, you add our plugin to the AI assistant you already use, such as Claude or Gemini. From then on it is your direct line to us.' },
         { title: 'You ask, we deliver', text: 'Every request becomes a ticket: technical support, a new feature or a bug report. Your assistant files it, and we handle it. It also guides you through what we need from you, such as opening a Stripe account.' },
       ],
-      note: 'Most of the contact is by email. We meet only when it helps.',
+      note: 'Most of the contact is by email, and that is a feature: you reply when it suits you, nothing depends on both of us being free at the same time, and everything is written down. We meet only when it helps.',
     },
     outcomes: {
       eyebrow: 'What changes',
       title: 'What you get at the end of a rescue.',
       items: [
-        { title: 'Someone answers for it', text: 'One accountable team for the technology, instead of a chain of contractors.' },
+        { title: 'Someone answers for it', text: 'One accountable engineer for the technology, instead of a chain of contractors.' },
         { title: 'It keeps growing', text: 'New features keep arriving without breaking what already works, and without piling up technical debt.' },
         { title: 'Nothing left half-built', text: 'Every business rule is built and tested, none left for later.' },
         { title: 'Guided and secure', text: 'For as long as you are with us, we advise on the technology and keep security and quality in check.' },
@@ -99,13 +107,17 @@ export const COPY: Record<Lang, Copy> = {
       title: 'Before you write to us.',
       items: [
         { q: 'Do I need technical knowledge?', a: 'No. You describe your business in your own words, and your assistant and we deal with the technology.' },
-        { q: 'Which AI assistant do I need?', a: 'The one you already use. The plugin is meant for Claude, Gemini and other assistants that accept plugins. If you prefer, you can start by email with no assistant at all.' },
+        { q: 'Do I need an AI assistant?', a: 'Not to start: you begin with an email. After you join, our plugin connects the assistant you already use, such as Claude or Gemini, so you can file requests and tickets in plain language.' },
         { q: 'Is it only for software that is broken?', a: 'No. It also fits businesses that need something built from scratch: an app, a site or an online store.' },
-        { q: 'How do we communicate?', a: 'Mostly by email. Meetings are booked when they help, including through your assistant.' },
+        { q: 'How do we communicate?', a: 'Mostly by email, which keeps everything written down and lets you answer when it suits you. Meetings are booked when they help.' },
       ],
     },
     contact: { titleA: 'Tell us what is ', titleB: 'going wrong.', text: 'The first message is free and carries no obligation. We reply by email.' },
     footer: 'Asas Virtuais · Technological rescue',
+    footerLinks: [
+      { label: 'Fractional CTO', href: 'https://asasvirtuais.dev' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/company/asasvirtuaiscom' },
+    ],
   },
   pt: {
     htmlLang: 'pt-BR',
@@ -117,9 +129,15 @@ export const COPY: Record<Lang, Copy> = {
       titleA: 'O seu software está em apuros. ',
       titleB: 'A partir de agora é com a gente.',
       text:
-        'Para negócios cujo software está travado, abandonado ou desmoronando. Assumimos a tecnologia, reconstruímos sobre uma base sólida e orientamos você, com um assistente de IA que fala conosco em seu nome.',
+        'Para negócios cujo software está travado, abandonado ou desmoronando. Assumimos a tecnologia, reconstruímos sobre uma base sólida e orientamos você. Você conversa com uma pessoa, não com um sistema de tickets.',
       secondary: 'Veja como funciona o resgate',
-      checks: ['Um time responsável pela tecnologia', 'Você conversa com o seu próprio assistente de IA', 'Assessoria enquanto você estiver conosco'],
+      checks: ['Um engenheiro sênior responde pela sua tecnologia', 'Você começa com um e-mail simples, sem ferramenta nova', 'Assessoria enquanto você estiver conosco'],
+    },
+    owner: {
+      eyebrow: 'Quem responde por isso',
+      name: 'Ícaro Capobianco',
+      role: 'Engenheiro sênior e CTO sob demanda, Asas Virtuais',
+      text: 'Eu conduzo cada resgate pessoalmente, com o método e a infraestrutura da Asas Virtuais. Mais de sete anos construindo sistemas em produção para empresas no Brasil e nos Estados Unidos, Top Rated no Upwork. Quando algo precisa de decisão, você ouve de mim.',
     },
     problem: {
       eyebrow: 'Isso soa familiar?',
@@ -135,22 +153,22 @@ export const COPY: Record<Lang, Copy> = {
     how: {
       eyebrow: 'O processo',
       title: 'Como funciona o resgate.',
-      text: 'Você não precisa de conhecimento técnico. Você conversa com o seu assistente de IA, e ele conversa com a gente.',
+      text: 'Você não precisa de conhecimento técnico. Você começa contando a uma pessoa o que está errado.',
       steps: [
-        { title: 'Instale o nosso plugin', text: 'Adicione o plugin ao assistente de IA que você já usa: Claude, Gemini ou outro. Ele dá ao assistente as ferramentas e habilidades do resgate.' },
-        { title: 'O assistente aprende o seu negócio', text: 'Conversando com você, ele entende do que o seu negócio precisa e o que está dando errado.' },
-        { title: 'Ele fala conosco por você', text: 'Ele explica para nós os problemas do seu negócio e marca uma reunião quando uma conversa valer a pena.' },
-        { title: 'Você assina e entra', text: 'O plano de resgate e o contrato são iniciados e assinados pelo mesmo assistente. A partir daí você faz parte do programa.' },
+        { title: 'Você escreve para nós', text: 'Um e-mail simples, com as suas palavras: o que o negócio faz e o que está dando errado. Sem formulário e sem ferramenta nova para aprender.' },
+        { title: 'Nós conversamos com você', text: 'Eu leio, respondo por e-mail e marco uma reunião curta se valer a pena conversar. Você fala com o engenheiro que vai fazer o trabalho.' },
+        { title: 'Você assina e entra', text: 'Combinamos o plano de resgate e assinamos o contrato. A partir daí você faz parte do programa.' },
         { title: 'Preparamos a sua base', text: 'Montamos o seu repositório sobre a nossa solução em Next.js e começamos a construir o que o seu negócio precisa: um aplicativo, um site, uma loja virtual ou o que for preciso.' },
+        { title: 'Você instala o plugin', text: 'Depois que entra, você adiciona o nosso plugin ao assistente de IA que já usa, como Claude ou Gemini. A partir daí ele é a sua linha direta conosco.' },
         { title: 'Você pede, nós entregamos', text: 'Cada pedido vira um ticket: suporte técnico, nova funcionalidade ou relato de bug. O seu assistente abre o ticket e nós cuidamos dele. Ele também orienta o que precisamos de você, como abrir uma conta no Stripe.' },
       ],
-      note: 'A maior parte do contato é por e-mail. Só nos reunimos quando ajuda.',
+      note: 'A maior parte do contato é por e-mail, e isso é uma vantagem: você responde quando for conveniente, nada depende de nós dois estarmos livres ao mesmo tempo, e tudo fica registrado por escrito. Só nos reunimos quando ajuda.',
     },
     outcomes: {
       eyebrow: 'O que muda',
       title: 'O que você tem no fim de um resgate.',
       items: [
-        { title: 'Alguém responde por isso', text: 'Um time responsável pela tecnologia, em vez de uma cadeia de prestadores.' },
+        { title: 'Alguém responde por isso', text: 'Um engenheiro responsável pela tecnologia, em vez de uma cadeia de prestadores.' },
         { title: 'Continua crescendo', text: 'As novas funcionalidades continuam chegando sem quebrar o que já funciona e sem acumular dívida técnica.' },
         { title: 'Nada pela metade', text: 'Cada regra de negócio é construída e testada, nenhuma fica para depois.' },
         { title: 'Orientado e seguro', text: 'Enquanto você estiver conosco, orientamos a tecnologia e cuidamos da segurança e da qualidade.' },
@@ -184,13 +202,17 @@ export const COPY: Record<Lang, Copy> = {
       title: 'Antes de nos escrever.',
       items: [
         { q: 'Preciso de conhecimento técnico?', a: 'Não. Você descreve o seu negócio com as suas palavras, e o seu assistente e nós cuidamos da tecnologia.' },
-        { q: 'Qual assistente de IA eu preciso ter?', a: 'O que você já usa. O plugin é pensado para o Claude, o Gemini e outros assistentes que aceitam plugins. Se preferir, você pode começar por e-mail, sem assistente nenhum.' },
+        { q: 'Preciso de um assistente de IA?', a: 'Não para começar: você começa com um e-mail. Depois que entra, o nosso plugin conecta o assistente que você já usa, como Claude ou Gemini, para você abrir pedidos e tickets em linguagem simples.' },
         { q: 'Serve só para software quebrado?', a: 'Não. Serve também para quem precisa de algo novo: um aplicativo, um site ou uma loja virtual.' },
-        { q: 'Como conversamos?', a: 'Principalmente por e-mail. Marcamos reunião quando ajuda, inclusive pelo seu assistente.' },
+        { q: 'Como conversamos?', a: 'Principalmente por e-mail, que mantém tudo por escrito e deixa você responder quando for conveniente. Marcamos reunião quando ajuda.' },
       ],
     },
     contact: { titleA: 'Conte o que está ', titleB: 'dando errado.', text: 'A primeira mensagem é gratuita e sem compromisso. Respondemos por e-mail.' },
     footer: 'Asas Virtuais · Resgate tecnológico',
+    footerLinks: [
+      { label: 'CTO fracionado', href: 'https://asasvirtuais.dev' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/company/asasvirtuaiscom' },
+    ],
   },
 }
 
