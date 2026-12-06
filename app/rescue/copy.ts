@@ -29,7 +29,7 @@ export const COPY: Record<Lang, Copy> = {
   en: {
     htmlLang: 'en',
     other: { href: '/resgate', label: 'Português' },
-    nav: { how: 'How it works', commitment: 'Commitment', price: 'Pricing', faq: 'Questions' },
+    nav: { how: 'How it works', commitment: 'Commitment', price: 'Quote', faq: 'Questions' },
     cta: 'Start the rescue',
     hero: {
       eyebrow: 'Technological rescue',
@@ -92,11 +92,11 @@ export const COPY: Record<Lang, Copy> = {
       ],
     },
     price: {
-      eyebrow: 'Pricing',
+      eyebrow: 'Quote',
       title: 'Every business is different, so every quote is too.',
       text: 'Start with the message at the bottom of this page. We read the request and reply by email with a quote for your case. Bigger features are always quoted separately, before we start.',
       items: ['Paste the message into your AI', 'It sends us the request, with your OK', 'We reply by email with a quote'],
-      button: 'Start the rescue',
+      button: 'Get a quote',
       href: mail(
         'Rescue request',
         'Hi,\n\nI would like a quote for a technological rescue.\n\nMy business:\nWhat is going wrong with the software:\nWhat I need it to do:\nLinks (site, repository, app):\n\nThanks,'
