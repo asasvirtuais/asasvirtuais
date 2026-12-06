@@ -84,7 +84,7 @@ function LandingPage() {
           </Grid.Col>
           <Grid.Col span={{ base: 12, md: 5 }}>
             <Box mx="auto" maw={rem(380)} style={{ aspectRatio: '1 / 1', borderRadius: '50%', background: 'linear-gradient(160deg, var(--site-blue-soft), var(--site-accent-soft))', border: '1px solid var(--site-border)', overflow: 'hidden', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
-              <Image src="/brand/icaro.webp" alt="Ícaro Capobianco" w="78%" />
+              <Image src="/brand/icaro-ai-brasil.webp" alt="Ícaro Capobianco" w="100%" h="100%" fit="cover" />
             </Box>
           </Grid.Col>
         </Grid>
