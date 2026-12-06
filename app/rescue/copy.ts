@@ -44,7 +44,7 @@ export const COPY: Record<Lang, Copy> = {
       eyebrow: 'Who answers for it',
       name: 'Ícaro Capobianco',
       role: 'Senior engineer and CTO on demand, Asas Virtuais',
-      text: 'I lead every rescue myself, with the method and infrastructure of Asas Virtuais behind me. I have spent more than seven years building production systems for companies in Brazil and the United States, and I am Top Rated on Upwork. When something needs a decision, you hear it from me.',
+      text: 'I lead every rescue myself, with the method and infrastructure of Asas Virtuais behind me. I have spent more than seven years building production systems for companies in Brazil and the United States. When something needs a decision, you hear it from me.',
     },
     problem: {
       eyebrow: 'Sound familiar?',
@@ -146,7 +146,7 @@ export const COPY: Record<Lang, Copy> = {
       eyebrow: 'Quem responde por isso',
       name: 'Ícaro Capobianco',
       role: 'Engenheiro sênior e CTO sob demanda, Asas Virtuais',
-      text: 'Eu conduzo cada resgate pessoalmente, com o método e a estrutura da Asas Virtuais por trás. São mais de sete anos construindo sistemas em produção para empresas do Brasil e dos Estados Unidos, e sou Top Rated no Upwork. Quando algo precisa de decisão, você ouve de mim.',
+      text: 'Eu conduzo cada resgate pessoalmente, com o método e a estrutura da Asas Virtuais por trás. São mais de sete anos construindo sistemas em produção para empresas do Brasil e dos Estados Unidos. Quando algo precisa de decisão, você ouve de mim.',
     },
     problem: {
       eyebrow: 'Reconhece algum destes?',
