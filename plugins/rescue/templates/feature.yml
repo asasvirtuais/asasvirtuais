@@ -1,0 +1,14 @@
+name: Feature
+description: Something new, or a change in behaviour.
+labels: [feature]
+body:
+  - type: textarea
+    id: goal
+    attributes: { label: What is the goal for the business?, description: Who will use it? }
+    validations: { required: true }
+  - type: textarea
+    id: done
+    attributes: { label: What does "done" look like? }
+  - type: dropdown
+    id: urgency
+    attributes: { label: Urgency, options: ["Blocking the business", "Soon", "Whenever"] }

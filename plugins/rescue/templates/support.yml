@@ -1,0 +1,11 @@
+name: Support
+description: A question, or something the client cannot do or understand.
+labels: [support]
+body:
+  - type: textarea
+    id: question
+    attributes: { label: What do you need help with?, description: What did you try? }
+    validations: { required: true }
+  - type: dropdown
+    id: urgency
+    attributes: { label: Urgency, options: ["Blocking the business", "Soon", "Whenever"] }

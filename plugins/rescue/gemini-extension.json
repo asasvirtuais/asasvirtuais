@@ -1,0 +1,6 @@
+{
+  "name": "asasvirtuais-rescue",
+  "version": "0.1.0",
+  "description": "Technological rescue by Asas Virtuais, from inside Gemini: describe your business, request a quote, book a meeting, sign up and file tickets.",
+  "contextFileName": "GEMINI.md"
+}

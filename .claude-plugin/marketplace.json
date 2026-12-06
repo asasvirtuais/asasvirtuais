@@ -1,0 +1,15 @@
+{
+  "name": "asasvirtuais-rescue",
+  "owner": { "name": "Asas Virtuais", "email": "rescue@asasvirtuais.com" },
+  "metadata": { "description": "Hire Asas Virtuais for a technological rescue of your business, through your own AI assistant." },
+  "plugins": [
+    {
+      "name": "asasvirtuais-rescue",
+      "source": "./plugins/rescue",
+      "description": "Your assistant learns your business, explains its technology problems to Asas Virtuais, books a meeting, starts the rescue plan and files support tickets for you.",
+      "version": "0.1.0",
+      "category": "business",
+      "homepage": "https://asasvirtuais.com/rescue"
+    }
+  ]
+}

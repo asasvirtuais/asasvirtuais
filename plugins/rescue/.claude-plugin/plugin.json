@@ -1,0 +1,8 @@
+{
+  "name": "asasvirtuais-rescue",
+  "version": "0.1.0",
+  "description": "Technological rescue by Asas Virtuais, from inside your AI assistant: describe your business, request a quote, book a meeting, sign up and file tickets.",
+  "author": { "name": "Asas Virtuais", "email": "rescue@asasvirtuais.com", "url": "https://asasvirtuais.com" },
+  "homepage": "https://asasvirtuais.com/rescue",
+  "keywords": ["rescue", "cto", "maintenance", "small-business", "software"]
+}
