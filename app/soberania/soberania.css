@@ -7,3 +7,4 @@
 .so-link { color: inherit; text-decoration: underline; }
 @media (max-width: 980px) { .so-grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 680px) { .so-grid, .so-grid3 { grid-template-columns: minmax(0, 1fr); } }
+.so-privacy { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--muted); max-width: 80ch; }

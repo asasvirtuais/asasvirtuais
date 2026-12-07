@@ -136,6 +136,7 @@ export function SoberaniaPage() {
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
         </nav>
         <p>© {new Date().getFullYear()} Asas Virtuais — Engenharia de Software e Arquitetura Determinística | Sede em São Paulo, SP — Brasil</p>
+        <p className="so-privacy">Privacidade: este site usa o Vercel Analytics para medir o número de visitas de forma agregada. Não pedimos cadastro, e as informações que você enviar por e-mail, WhatsApp ou LinkedIn são usadas apenas para responder ao seu contato.</p>
       </footer>
     </div>
   )
