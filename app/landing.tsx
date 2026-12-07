@@ -63,10 +63,10 @@ export default function Landing() {
           {t.title.map((line, i) => <span key={i}>{line}</span>)}
         </h1>
         <nav className="av-links">
-          <a href={LINKS.framework}>{t.framework}<i>→</i></a>
-          <a href={LINKS.docs}>{t.docs}<i>→</i></a>
-          <a href={LINKS.rescue[lang]}>{t.rescue}<i>→</i></a>
-          <a href={LINKS.linkedin} target="_blank" rel="noreferrer">{t.contact}<i>↗</i></a>
+          <a href={LINKS.framework}><b>01</b>{t.framework}<i>→</i></a>
+          <a href={LINKS.docs}><b>02</b>{t.docs}<i>→</i></a>
+          <a href={LINKS.rescue[lang]}><b>03</b>{t.rescue}<i>→</i></a>
+          <a href={LINKS.linkedin} target="_blank" rel="noreferrer"><b>04</b>{t.contact}<i>↗</i></a>
         </nav>
       </section>
 
@@ -156,7 +156,7 @@ function Fabric() {
 
           const r = 0.9 + depth * 1.6 + wave * 0.15
           const a = 0.14 + depth * 0.72 + (wave + 1) * 0.03
-          ctx.fillStyle = `rgba(0,0,0,${a})`
+          ctx.fillStyle = depth > 0.02 ? `rgba(31,79,255,${Math.min(1, a + 0.15)})` : `rgba(10,10,10,${a})`
           ctx.beginPath()
           ctx.arc(x, y, r, 0, Math.PI * 2)
           ctx.fill()
@@ -189,8 +189,8 @@ function Fabric() {
 const css = `
 .av {
   position: fixed; inset: 0; overflow: hidden;
-  background: #fff; color: #000;
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  background: #fff; color: #0a0a0a;
+  font-family: var(--font-plex-sans), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   display: flex; flex-direction: column;
   -webkit-font-smoothing: antialiased;
 }
@@ -204,11 +204,11 @@ const css = `
   padding: clamp(20px, 3.2vw, 40px) clamp(20px, 4vw, 56px);
 }
 .av-mark {
-  font-family: var(--font-montserrat), var(--font-inter), sans-serif;
-  font-weight: 700; font-size: 14px; letter-spacing: 0.42em;
+  font-family: var(--font-plex-sans), var(--font-inter), sans-serif;
+  font-weight: 700; font-size: 15px; letter-spacing: -0.01em;
   display: inline-flex; align-items: center; gap: 14px;
 }
-.av-code { font-family: var(--font-inter), sans-serif; font-weight: 600; font-size: 18px; letter-spacing: 0; }
+.av-code { font-family: var(--font-plex-mono), monospace; font-weight: 600; font-size: 18px; color: #1f4fff; }
 .av-lang {
   background: none; border: 0; color: #000; cursor: pointer;
   font: inherit; font-size: 12px; letter-spacing: 0.18em; padding: 6px 0;
@@ -223,28 +223,30 @@ const css = `
 }
 .av-kicker {
   margin: 0 0 clamp(18px, 2.4vw, 28px);
-  font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; opacity: 0.55;
+  font-family: var(--font-plex-mono), monospace; font-size: 12.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #1f4fff;
 }
 .av-title {
-  margin: 0; font-weight: 500;
-  font-size: clamp(42px, 8.2vw, 128px); line-height: 0.95; letter-spacing: -0.045em;
+  margin: 0; font-weight: 700;
+  font-size: clamp(42px, 8.2vw, 128px); line-height: 0.98; letter-spacing: -0.055em;
 }
 .av-title span { display: block; }
-.av-title span:last-child { color: transparent; -webkit-text-stroke: 1px #000; }
+.av-title span:last-child { color: transparent; -webkit-text-stroke: 1.5px #0a0a0a; }
+.av-title span:nth-child(2) { color: #1f4fff; }
 
-.av-links { display: flex; gap: clamp(20px, 3vw, 44px); margin-top: clamp(28px, 4vw, 52px); flex-wrap: wrap; }
+.av-links { display: flex; flex-direction: column; width: min(560px, 100%); margin-top: clamp(20px, 3vw, 36px); border-top: 6px solid #0a0a0a; background: rgba(255,255,255,0.86); }
 .av-links a {
-  font-size: 15px; letter-spacing: 0.04em; padding-bottom: 6px;
-  border-bottom: 1px solid rgba(0,0,0,0.3); transition: border-color .25s;
+  display: grid; grid-template-columns: 44px 1fr auto; align-items: baseline; gap: 8px;
+  font-size: 17px; font-weight: 600; letter-spacing: -0.01em; padding: 12px 0; border-bottom: 1px solid #e7e7e9; transition: background .2s;
 }
-.av-links a:hover { border-color: #000; }
-.av-links i { font-style: normal; margin-left: 10px; display: inline-block; transition: transform .25s; }
+.av-links a:hover { background: #eef2ff; }
+.av-links b { font-family: var(--font-plex-mono), monospace; font-size: 13px; font-weight: 600; color: #1f4fff; }
+.av-links i { font-style: normal; padding: 0 12px; display: inline-block; transition: transform .25s; }
 .av-links a:hover i { transform: translateX(4px); }
 
 .av-bottom {
   display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;
   padding: clamp(20px, 3.2vw, 40px) clamp(20px, 4vw, 56px);
-  font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+  font-family: var(--font-plex-mono), monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
 }
 .av-socials { display: flex; gap: 24px; }
 .av-socials a, .av-bta { opacity: 0.55; transition: opacity .2s; }
