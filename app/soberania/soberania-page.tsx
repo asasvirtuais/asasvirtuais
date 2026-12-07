@@ -8,30 +8,30 @@ const EMAIL = 'icaro@asasvirtuais.dev'
 const LINKEDIN = 'https://www.linkedin.com/company/asasvirtuaiscom'
 const MAIL = `mailto:${EMAIL}?subject=${encodeURIComponent('Projeto corporativo / parceria técnica')}&body=${encodeURIComponent('Olá,\n\nGostaria de conversar sobre um projeto ou parceria técnica.\n\nOrganização:\nContexto (sistema atual, projeto de inovação, auditoria):\n\nObrigado,')}`
 
-const riscos = [
-  { t: 'Sistemas “vibe-coded” e caixa-preta', p: 'O uso descontrolado de agentes de IA para criar software gera bases de código entrópicas, com regras de permissão espalhadas e vulnerabilidades invisíveis. Esse tipo de sistema dificulta auditorias de segurança e a prestação de contas a órgãos reguladores.' },
-  { t: 'Dependência de SaaS dolarizado', p: 'Licenças recorrentes por usuário em plataformas estrangeiras consomem caixa em moeda forte, não formam patrimônio tecnológico próprio e mantêm dados estratégicos sob jurisdição externa.' },
-  { t: 'Exigência de rastreabilidade', p: 'A evolução da regulação financeira e de inteligência artificial tende a exigir que a empresa demonstre quem acessa, altera ou processa cada registro operacional.' },
-]
-
-const alinhamentos = [
-  { t: 'Nova Indústria Brasil (Missão 4) e Plano Brasileiro de IA (PBIA)', p: 'A Missão 4 da NIB trata da transformação digital da indústria, e o PBIA coloca capacidade tecnológica e infraestrutura nacionais entre suas prioridades. Nosso trabalho caminha na mesma direção: capacidade tecnológica própria, digitalização produtiva e software em que a empresa mantém o controle sobre os dados e as regras de negócio.' },
-  { t: 'Fomento à inovação: BNDES, Finep e Lei do Bem (Lei nº 11.196/2005)', p: 'Em vez de importar licenças, o projeto desenvolvido pela Asas Virtuais resulta em código-fonte e propriedade intelectual que passam a pertencer à empresa contratante, com engenharia sediada no Brasil. Esse perfil é compatível com projetos de inovação e transformação digital. A elegibilidade a qualquer linha, incentivo ou subvenção é avaliada caso a caso pela empresa, com a sua consultoria de captação e conforme o edital ou a legislação aplicável; a Asas Virtuais não atua como intermediária nem garante enquadramento.' },
-  { t: 'LGPD (Lei nº 13.709/2018) e residência de dados no Brasil', p: 'A arquitetura é desacoplada da infraestrutura e pode ser implantada em data centers e nuvens localizados em território brasileiro, inclusive em São Paulo. Isso facilita manter os dados fora de jurisdições estrangeiras quando a política da empresa assim determinar. O enquadramento jurídico na LGPD continua sendo responsabilidade do controlador, com apoio do seu jurídico e do seu encarregado de dados.' },
-  { t: 'Governança algorítmica e auditoria (regulação do setor financeiro e PL 2338/2023)', p: 'Agentes de IA operam confinados por regras determinísticas: não improvisam arquitetura nem acessam o banco de dados livremente, e cada operação segue contratos rígidos de leitura e escrita, validados em tempo de execução. É uma base técnica coerente com as exigências de rastreabilidade das normas de segurança cibernética do Banco Central e com o debate do marco legal de IA em tramitação (PL nº 2.338/2023).' },
-]
-
-const auditoria = [
-  { t: 'Uma porta de autorização por domínio', p: 'Cada entidade de dados tem um único módulo isolado, em TypeScript puro, que governa todas as leituras e gravações. Quem audita verifica as regras de acesso de um domínio inteiro lendo um único arquivo, sem procurar permissões espalhadas pelo sistema.' },
-  { t: 'Contratos rígidos de dados', p: 'Esquemas de leitura e de escrita validados em tempo de execução impedem que clientes ou agentes autônomos enviem campos não autorizados.' },
-  { t: 'Independência de banco e de infraestrutura', p: 'Compatível com PostgreSQL e com infraestrutura padrão em contêineres, o que permite migrar para servidores dedicados ou nuvens nacionais sem dependência de um único fornecedor.' },
-  { t: 'Sem custo por assento e com propriedade integral', p: 'O código-fonte completo fica sob o domínio da organização contratante. Não há licença por usuário.' },
+const vetores = [
+  { t: 'Crédito e fomento direcionados', p: 'Linhas de financiamento, subvenção e incentivo fiscal à inovação passam a priorizar projetos que gerem capacidade tecnológica nacional. Quem chega com o projeto bem estruturado e documentado tende a negociar em posição mais forte.' },
+  { t: 'Pressão sobre custos e barreiras comerciais', p: 'Câmbio, tarifas e a reorganização do comércio internacional encarecem insumos e licenças pagas em moeda forte. Reduzir essa exposição é uma decisão de planejamento, e é mais barato tomá-la antes de o custo chegar.' },
+  { t: 'Conformidade e rastreabilidade', p: 'A regulação de dados, de IA e do setor financeiro caminha para exigir que a empresa demonstre como seus sistemas funcionam e quem responde por eles.' },
 ]
 
 const frentes = [
-  { t: 'Desenvolvimento de sistemas próprios sob medida', p: 'Substituição de ferramentas estrangeiras caras por plataformas operacionais da própria empresa: ERPs setoriais, portais, gestão de fluxos críticos e operações internas.' },
-  { t: 'Resgate e adequação de sistemas gerados por IA', p: 'Reestruturação de aplicações frágeis para o padrão determinístico asasvirtuais, preparando a empresa para auditorias técnicas, crescimento seguro e requisitos regulatórios.' },
-  { t: 'Parceria técnica em projetos de inovação e fomento', p: 'Atuação conjunta com diretorias de inovação e consultorias especializadas em BNDES, Finep e Lei do Bem, executando a parte de engenharia com escopo e governança verificáveis.' },
+  { t: 'Diagnóstico de prontidão', p: 'Mapeamos onde a empresa está exposta (licenças estrangeiras, sistemas sem documentação, dados fora do seu controle) e onde há espaço para projetos aderentes a linhas de fomento. O resultado é um relatório objetivo, com prioridades.' },
+  { t: 'Estruturação técnica de projetos de inovação', p: 'Escopo, arquitetura, cronograma e documentação preparados para análise por agentes financeiros, diretorias de inovação e consultorias de captação, com o ativo desenvolvido pertencendo à empresa contratante.' },
+  { t: 'Redução de exposição cambial e tarifária', p: 'Planejamos a substituição gradual de ferramentas contratadas em dólar, cobradas por usuário, por sistemas próprios, mantidos no Brasil e sem custo de licença por assento.' },
+  { t: 'Parceria com consultorias e jurídico', p: 'Atuamos como parceira de engenharia de quem cuida da captação, da tributação e da conformidade. Cada parte faz o que sabe, e a empresa recebe um projeto coerente de ponta a ponta.' },
+]
+
+const marcos = [
+  { t: 'Nova Indústria Brasil (Missão 4) e Plano Brasileiro de IA (PBIA)', p: 'A Missão 4 da NIB trata da transformação digital da indústria, e o PBIA inclui capacidade e infraestrutura nacionais entre suas prioridades. Nosso trabalho se propõe a servir a esse movimento.' },
+  { t: 'BNDES, Finep e Lei do Bem (Lei nº 11.196/2005)', p: 'Projetos executados no Brasil, que geram propriedade intelectual para a empresa contratante, são compatíveis com o perfil de projetos de inovação e transformação digital. A elegibilidade a qualquer linha ou incentivo depende do edital ou da lei aplicável e é avaliada caso a caso com a consultoria da empresa. Não garantimos enquadramento nem aprovação.' },
+  { t: 'LGPD (Lei nº 13.709/2018)', p: 'Sistemas preparados para operar em infraestrutura localizada no Brasil facilitam a política de residência de dados. O enquadramento jurídico permanece com o controlador e o seu encarregado.' },
+  { t: 'Regulação de IA e do setor financeiro', p: 'Acompanhamos o marco legal de IA em tramitação (PL nº 2.338/2023) e as normas de segurança cibernética do Banco Central, e desenhamos os sistemas para que a rastreabilidade seja demonstrável.' },
+]
+
+const fundamento = [
+  { t: 'Código-fonte da empresa', p: 'Todo sistema é entregue com o código completo sob domínio da contratante, sem licença por usuário.' },
+  { t: 'Regras de acesso verificáveis', p: 'A auditoria consegue conferir quem pode ler e alterar cada tipo de dado, em um único ponto por domínio.' },
+  { t: 'Independência de infraestrutura', p: 'Funciona em servidores e nuvens padrão, inclusive no Brasil, e pode migrar de um para outro sem reescrita.' },
 ]
 
 export function SoberaniaPage() {
@@ -41,10 +41,10 @@ export function SoberaniaPage() {
         <a href="#main" className="sx-skip">Ir para o conteúdo</a>
         <a href="/" className="sx-mark"><span>&lt;/&gt;</span> asasvirtuais</a>
         <nav className="sx-nav" aria-label="Principal">
-          <a href="#risco">O problema</a>
-          <a href="#alinhamento">Alinhamento</a>
-          <a href="#auditabilidade">Auditabilidade</a>
-          <a href="#frentes">Frentes</a>
+          <a href="#cenario">Cenário</a>
+          <a href="#frentes">Como ajudamos</a>
+          <a href="#marcos">Marcos</a>
+          <a href="#fundamento">Base técnica</a>
         </nav>
         <div className="sx-actions">
           <a href="#contato" className="sx-solid">Contato</a>
@@ -55,58 +55,57 @@ export function SoberaniaPage() {
         <section className="rs-hero band" aria-labelledby="so-title">
           <div>
             <p className="rs-eyebrow">Engenharia Nacional • Sede em São Paulo, SP</p>
-            <h1 id="so-title">Soberania Digital, Governança Determinística de IA e <em>Arquitetura Auditável</em></h1>
-            <p className="rs-lead">A Asas Virtuais estrutura, resgata e desenvolve sistemas corporativos críticos no Brasil, usando arquitetura determinística para agentes de Inteligência Artificial. Substituímos passivos tecnológicos, como softwares estrangeiros cobrados por assento (<i>per seat</i>) e aplicações frágeis geradas por IA sem controle arquitetural, por ativos próprios: código-fonte nacional, auditável linha a linha e preparado para manter os dados em território brasileiro.</p>
+            <h1 id="so-title">Preparar a empresa para o próximo ciclo de <em>fomento e de regulação.</em></h1>
+            <p className="rs-lead">O Brasil está direcionando crédito, incentivo e regulação para a soberania tecnológica, ao mesmo tempo em que custos em moeda forte e barreiras comerciais pressionam o caixa das empresas. A Asas Virtuais se coloca à disposição desse movimento: ajudamos empresas e negócios a se estruturarem para acessar crédito e fomento e a reduzirem a exposição aos custos que se desenham.</p>
             <div className="rs-ctas">
               <a className="sx-btn blue" href={MAIL}>{EMAIL}</a>
               <a className="sx-btn alt" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn da Asas Virtuais</a>
             </div>
           </div>
           <ul className="rs-rail">
-            <li>Código-fonte sob domínio da empresa contratante</li>
-            <li>Regras de acesso verificáveis em um único arquivo por domínio</li>
-            <li>Implantação possível em infraestrutura no Brasil</li>
+            <li>Projetos estruturados para análise de agentes de fomento</li>
+            <li>Menos dependência de custos em moeda forte</li>
+            <li>Engenharia sediada em São Paulo, com o ativo na empresa</li>
           </ul>
         </section>
 
-        <section className="rs-problem band" id="risco" aria-labelledby="so-risco">
+        <section className="rs-problem band" id="cenario" aria-labelledby="so-cen">
           <div className="rs-head">
-            <p className="rs-eyebrow">O problema de 2027</p>
-            <h2 id="so-risco">Entropia de IA, risco cibernético e exposição cambial.</h2>
-            <p>Três riscos que empresas brasileiras já enfrentam ao adotar software e IA sem controle sobre a própria arquitetura.</p>
+            <p className="rs-eyebrow">O cenário</p>
+            <h2 id="so-cen">Três movimentos que as empresas brasileiras precisam acompanhar.</h2>
           </div>
-          <ol className="rs-list">{riscos.map(r => <li key={r.t}><span><strong>{r.t}.</strong> {r.p}</span></li>)}</ol>
+          <div className="so-grid so-grid3">{vetores.map(v => <div key={v.t}><h3>{v.t}</h3><p>{v.p}</p></div>)}</div>
         </section>
 
-        <section className="rs-outcomes band" id="alinhamento" aria-labelledby="so-alin">
+        <section className="band" id="frentes" aria-labelledby="so-frentes">
           <div className="rs-head">
-            <p className="rs-eyebrow">Diretrizes nacionais e marcos regulatórios</p>
-            <h2 id="so-alin">Engenharia estruturada em alinhamento técnico com o cenário brasileiro.</h2>
-            <p>A arquitetura e os serviços da Asas Virtuais são estruturados em alinhamento técnico com as diretrizes de fomento e de regulação vigentes no Brasil. Isso não constitui certificação, homologação ou selo de qualquer órgão público, e não substitui a análise jurídica e regulatória de cada organização.</p>
+            <p className="rs-eyebrow">Como podemos ajudar</p>
+            <h2 id="so-frentes">Quatro frentes de atuação com empresas e negócios.</h2>
           </div>
-          <div className="so-grid">{alinhamentos.map(a => <div key={a.t}><h3>{a.t}</h3><p>{a.p}</p></div>)}</div>
+          <div className="so-grid">{frentes.map(f => <div key={f.t}><h3>{f.t}</h3><p>{f.p}</p></div>)}</div>
         </section>
 
-        <section className="band" id="auditabilidade" aria-labelledby="so-aud">
+        <section className="rs-outcomes band" id="marcos" aria-labelledby="so-marcos">
           <div className="rs-head">
-            <p className="rs-eyebrow">Framework asasvirtuais</p>
-            <h2 id="so-aud">Por que a auditoria é rápida onde sistemas convencionais falham.</h2>
-            <p>Os diferenciais técnicos do nosso framework, traduzidos para quem responde por tecnologia, finanças e conformidade.</p>
+            <p className="rs-eyebrow">Marcos de referência</p>
+            <h2 id="so-marcos">Alinhamento técnico com as diretrizes vigentes.</h2>
+            <p>A atuação da Asas Virtuais é estruturada em alinhamento técnico com estas diretrizes. Isso não é certificação, homologação nem selo de qualquer órgão público, e não substitui a análise jurídica, tributária e regulatória de cada organização.</p>
           </div>
-          <div className="rs-cols so-cols">{auditoria.map(a => <div key={a.t}><h3>{a.t}</h3><p>{a.p}</p></div>)}</div>
+          <div className="so-grid">{marcos.map(m => <div key={m.t}><h3>{m.t}</h3><p>{m.p}</p></div>)}</div>
         </section>
 
-        <section className="rs-commit band" id="frentes" aria-labelledby="so-frentes">
+        <section className="rs-commit band" id="fundamento" aria-labelledby="so-fund">
           <div className="rs-head">
-            <p className="rs-eyebrow">Frentes de atuação no Brasil</p>
-            <h2 id="so-frentes">Como podemos trabalhar com a sua organização.</h2>
+            <p className="rs-eyebrow">O que sustenta a proposta</p>
+            <h2 id="so-fund">Uma base técnica simples de auditar.</h2>
+            <p>Os sistemas que construímos usam o framework asasvirtuais, que a equipe técnica pode examinar na <a href="/docs" className="so-link">documentação oficial</a>.</p>
           </div>
-          <div className="rs-points">{frentes.map(f => <div key={f.t}><h3>{f.t}</h3><p>{f.p}</p></div>)}</div>
+          <div className="rs-points">{fundamento.map(f => <div key={f.t}><h3>{f.t}</h3><p>{f.p}</p></div>)}</div>
         </section>
 
         <section className="rs-cta band" id="contato" aria-labelledby="so-cta">
-          <h2 id="so-cta">Projetos corporativos e parcerias técnicas.</h2>
-          <p>Escreva para o contato executivo com uma descrição breve do sistema atual ou do projeto. A equipe de engenharia ou de auditoria pode validar a arquitetura na <a href="/docs" className="so-link">documentação técnica do framework</a>.</p>
+          <h2 id="so-cta">Vamos conversar sobre a sua empresa.</h2>
+          <p>Escreva para o contato executivo com uma descrição breve do negócio e do que você pretende estruturar. A primeira conversa é para entender o cenário, sem compromisso.</p>
           <p className="rs-fallback"><a href={MAIL}>{EMAIL}</a> · <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="/docs">Documentação técnica</a></p>
         </section>
       </main>
