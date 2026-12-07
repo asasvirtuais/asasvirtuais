@@ -6,6 +6,7 @@ import { fontClasses } from '@/lib/fonts'
 
 const EMAIL = 'icaro@asasvirtuais.dev'
 const LINKEDIN = 'https://www.linkedin.com/company/asasvirtuaiscom'
+const WHATSAPP = 'https://wa.me/5511999335766?text=' + encodeURIComponent('Olá! Vi a página de soberania digital da Asas Virtuais e gostaria de conversar sobre a nossa empresa.')
 const MAIL = `mailto:${EMAIL}?subject=${encodeURIComponent('Projeto corporativo / parceria técnica')}&body=${encodeURIComponent('Olá,\n\nGostaria de conversar sobre um projeto ou parceria técnica.\n\nOrganização:\nContexto (sistema atual, projeto de inovação, auditoria):\n\nObrigado,')}`
 
 const vetores = [
@@ -23,13 +24,20 @@ const frentes = [
 
 const marcos = [
   { t: 'Nova Indústria Brasil (Missão 4) e Plano Brasileiro de IA (PBIA)', p: 'A Missão 4 da NIB trata da transformação digital da indústria, e o PBIA inclui capacidade e infraestrutura nacionais entre suas prioridades. Nosso trabalho se propõe a servir a esse movimento.' },
-  { t: 'BNDES, Finep e Lei do Bem (Lei nº 11.196/2005)', p: 'Projetos executados no Brasil, que geram propriedade intelectual para a empresa contratante, são compatíveis com o perfil de projetos de inovação e transformação digital. A elegibilidade a qualquer linha ou incentivo depende do edital ou da lei aplicável e é avaliada caso a caso com a consultoria da empresa. Não garantimos enquadramento nem aprovação.' },
+  { t: 'BNDES, Finep e Lei do Bem (Lei nº 11.196/2005)', p: 'Projetos executados no Brasil, que geram propriedade intelectual para a empresa contratante, são compatíveis com o perfil de projetos de inovação e transformação digital. A Lei do Bem se aplica a empresas tributadas pelo Lucro Real, enquanto as linhas de crédito e subvenção do BNDES e da Finep atendem portes variados, conforme as regras de cada programa. A elegibilidade a qualquer linha ou incentivo depende do edital ou da lei aplicável e é avaliada caso a caso com a consultoria da empresa. Não garantimos enquadramento nem aprovação.' },
   { t: 'LGPD (Lei nº 13.709/2018)', p: 'Sistemas preparados para operar em infraestrutura localizada no Brasil facilitam a política de residência de dados. O enquadramento jurídico permanece com o controlador e o seu encarregado.' },
-  { t: 'Regulação de IA e do setor financeiro', p: 'Acompanhamos o marco legal de IA em tramitação (PL nº 2.338/2023) e as normas de segurança cibernética do Banco Central, e desenhamos os sistemas para que a rastreabilidade seja demonstrável.' },
+  { t: 'Regulação de IA e do setor financeiro', p: 'Acompanhamos o marco legal de IA em tramitação (PL nº 2.338/2023) e as normas de segurança cibernética e de contratação de computação em nuvem do Banco Central: Resolução CMN nº 4.893/2021, para instituições financeiras, e Resolução BCB nº 85/2021, para instituições de pagamento. Desenhamos os sistemas para que a rastreabilidade seja demonstrável. A aplicação dessas normas a cada instituição é avaliada por ela e pelo seu jurídico.' },
+]
+
+const cenarios = [
+  { t: 'Substituir ferramentas pagas em dólar', p: 'Uma empresa paga licenças por usuário em moeda forte por um sistema de gestão que usa pela metade. Planejamos a migração para um sistema próprio, no ritmo que o caixa permite.' },
+  { t: 'Estruturar um projeto para edital de inovação', p: 'Uma indústria quer submeter um projeto de transformação digital. Preparamos escopo, arquitetura, cronograma e documentação técnica para a consultoria de captação apresentar.' },
+  { t: 'Colocar em ordem um sistema gerado por IA', p: 'Um sistema criado rapidamente com IA funciona, mas ninguém sabe explicar suas regras de acesso. Reestruturamos para que possa ser auditado e evoluir com segurança.' },
 ]
 
 const fundamento = [
   { t: 'Código-fonte da empresa', p: 'Todo sistema é entregue com o código completo sob domínio da contratante, sem licença por usuário.' },
+  { t: 'Comportamento determinístico', p: 'Dada a mesma entrada, o sistema segue sempre as mesmas regras, escritas e verificáveis. É esse o ponto que sustenta auditoria e rastreabilidade: o que o sistema, ou um agente de IA operando nele, pode fazer está definido de antemão, e não é improvisado a cada execução.' },
   { t: 'Regras de acesso verificáveis', p: 'A auditoria consegue conferir quem pode ler e alterar cada tipo de dado, em um único ponto por domínio.' },
   { t: 'Independência de infraestrutura', p: 'Funciona em servidores e nuvens padrão, inclusive no Brasil, e pode migrar de um para outro sem reescrita.' },
 ]
@@ -42,6 +50,7 @@ export function SoberaniaPage() {
         <a href="/" className="sx-mark"><span>&lt;/&gt;</span> asasvirtuais</a>
         <nav className="sx-nav" aria-label="Principal">
           <a href="#cenario">Cenário</a>
+          <a href="#cenarios">Situações</a>
           <a href="#frentes">Como ajudamos</a>
           <a href="#marcos">Marcos</a>
           <a href="#fundamento">Base técnica</a>
@@ -77,7 +86,16 @@ export function SoberaniaPage() {
           <div className="so-grid so-grid3">{vetores.map(v => <div key={v.t}><h3>{v.t}</h3><p>{v.p}</p></div>)}</div>
         </section>
 
-        <section className="band" id="frentes" aria-labelledby="so-frentes">
+        <section className="band" id="cenarios" aria-labelledby="so-cen2">
+          <div className="rs-head">
+            <p className="rs-eyebrow">Situações típicas</p>
+            <h2 id="so-cen2">Onde a nossa atuação costuma começar.</h2>
+            <p>Cenários ilustrativos, sem relação com clientes específicos.</p>
+          </div>
+          <div className="so-grid so-grid3">{cenarios.map(c => <div key={c.t}><h3>{c.t}</h3><p>{c.p}</p></div>)}</div>
+        </section>
+
+        <section className="rs-outcomes band" id="frentes" aria-labelledby="so-frentes">
           <div className="rs-head">
             <p className="rs-eyebrow">Como podemos ajudar</p>
             <h2 id="so-frentes">Quatro frentes de atuação com empresas e negócios.</h2>
@@ -85,7 +103,7 @@ export function SoberaniaPage() {
           <div className="so-grid">{frentes.map(f => <div key={f.t}><h3>{f.t}</h3><p>{f.p}</p></div>)}</div>
         </section>
 
-        <section className="rs-outcomes band" id="marcos" aria-labelledby="so-marcos">
+        <section className="band" id="marcos" aria-labelledby="so-marcos">
           <div className="rs-head">
             <p className="rs-eyebrow">Marcos de referência</p>
             <h2 id="so-marcos">Alinhamento técnico com as diretrizes vigentes.</h2>
@@ -106,7 +124,7 @@ export function SoberaniaPage() {
         <section className="rs-cta band" id="contato" aria-labelledby="so-cta">
           <h2 id="so-cta">Vamos conversar sobre a sua empresa.</h2>
           <p>Escreva para o contato executivo com uma descrição breve do negócio e do que você pretende estruturar. A primeira conversa é para entender o cenário, sem compromisso.</p>
-          <p className="rs-fallback"><a href={MAIL}>{EMAIL}</a> · <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="/docs">Documentação técnica</a></p>
+          <p className="rs-fallback"><a href={MAIL}>{EMAIL}</a> · <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">WhatsApp (11) 99933-5766</a> · <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="/docs">Documentação técnica</a></p>
         </section>
       </main>
 
