@@ -71,11 +71,17 @@ export function SoberaniaPage() {
               <a className="sx-btn alt" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn da Asas Virtuais</a>
             </div>
           </div>
-          <ul className="rs-rail">
-            <li>Projetos estruturados para análise de agentes de fomento</li>
-            <li>Menos dependência de custos em moeda forte</li>
-            <li>Engenharia sediada em São Paulo, com o ativo na empresa</li>
-          </ul>
+          <figure className="so-fig" aria-label="Fluxo de um sistema: schema, formulário, ação, regra única, estado, middleware">
+            <figcaption>FIG. 01 — FLUXO DE UM SISTEMA</figcaption>
+            <svg viewBox="0 0 460 250" role="img" aria-hidden="true">
+              <defs><marker id="so-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0a0a0a" /></marker></defs>
+              <g fill="#fff" stroke="#0a0a0a" strokeWidth="1.5"><rect x="10" y="14" width="110" height="52" /><rect x="175" y="14" width="110" height="52" /><rect x="340" y="14" width="110" height="52" /><rect x="10" y="124" width="110" height="52" /><rect x="175" y="124" width="110" height="52" fill="#1f4fff" /><rect x="340" y="124" width="110" height="52" /></g>
+              <g textAnchor="middle" fontWeight="600" fontSize="11.5"><text x="65" y="36">Schema</text><text x="65" y="52" fill="#5b5f66" fontWeight="400">validação</text><text x="230" y="36">Formulário</text><text x="230" y="52" fill="#5b5f66" fontWeight="400">gerado</text><text x="395" y="36">Server Action</text><text x="395" y="52" fill="#5b5f66" fontWeight="400">tipada</text><text x="65" y="146">Middleware</text><text x="65" y="162" fill="#5b5f66" fontWeight="400">por tabela</text><text x="230" y="146" fill="#fff">Regra única</text><text x="230" y="162" fill="#cdd7ff" fontWeight="400">auditável</text><text x="395" y="146">Estado</text><text x="395" y="162" fill="#5b5f66" fontWeight="400">reativo</text></g>
+              <g stroke="#0a0a0a" strokeWidth="1.5" fill="none" markerEnd="url(#so-ar)"><path d="M120 40H172" /><path d="M285 40H337" /><path d="M395 66V121" /><path d="M340 150H288" /><path d="M175 150H123" /></g>
+              <g stroke="#1f4fff" strokeDasharray="3 4" fill="none"><path d="M65 66V121" /><path d="M230 66V121" /></g>
+              <text x="10" y="214" fontSize="11" fill="#5b5f66">Mesma entrada, mesmo resultado, rastreável até o schema.</text>
+            </svg>
+          </figure>
         </section>
 
         <section className="rs-problem band" id="cenario" aria-labelledby="so-cen">
@@ -83,7 +89,7 @@ export function SoberaniaPage() {
             <p className="rs-eyebrow">O cenário</p>
             <h2 id="so-cen">Três movimentos que as empresas brasileiras precisam acompanhar.</h2>
           </div>
-          <div className="so-grid so-grid3">{vetores.map(v => <div key={v.t}><h3>{v.t}</h3><p>{v.p}</p></div>)}</div>
+          <div className="so-ledger">{vetores.map((v, i) => <div key={v.t} className="so-row"><span className="so-n">{String(i + 1).padStart(2, '0')}</span><h3>{v.t}</h3><p>{v.p}</p></div>)}</div>
         </section>
 
         <section className="band" id="cenarios" aria-labelledby="so-cen2">
@@ -100,7 +106,7 @@ export function SoberaniaPage() {
             <p className="rs-eyebrow">Como podemos ajudar</p>
             <h2 id="so-frentes">Quatro frentes de atuação com empresas e negócios.</h2>
           </div>
-          <div className="so-grid">{frentes.map(f => <div key={f.t}><h3>{f.t}</h3><p>{f.p}</p></div>)}</div>
+          <div className="so-spec">{frentes.map((f, i) => <div key={f.t} className="so-spec-row"><span className="so-ref">F-{String(i + 1).padStart(2, '0')}</span><h3>{f.t}</h3><p>{f.p}</p></div>)}</div>
         </section>
 
         <section className="band" id="marcos" aria-labelledby="so-marcos">

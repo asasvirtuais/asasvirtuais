@@ -8,3 +8,32 @@
 @media (max-width: 980px) { .so-grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 680px) { .so-grid, .so-grid3 { grid-template-columns: minmax(0, 1fr); } }
 .so-privacy { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--muted); max-width: 80ch; }
+
+/* direction A+B: blueprint sheet + editorial ledger */
+.rs-hero.band { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 40px 40px; background-position: -1px -1px; position: relative; }
+.rs-hero.band::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 28% 50%, #fff 45%, rgba(255,255,255,0) 85%); pointer-events: none; }
+.rs-hero.band > * { position: relative; }
+.so-fig { margin: 0; background: #fff; border: 1.5px solid var(--ink); padding: 22px 18px 14px; position: relative; }
+.so-fig figcaption { position: absolute; top: -10px; left: 14px; background: #fff; padding: 0 8px; font: 600 11px var(--font-plex-mono), monospace; letter-spacing: .06em; }
+.so-fig svg { display: block; width: 100%; height: auto; font-family: var(--font-plex-mono), monospace; }
+
+.so-ledger { border-top: 6px solid var(--ink); }
+.so-row { display: grid; grid-template-columns: 90px minmax(0, 1fr) minmax(0, 1.5fr); gap: 8px 28px; padding: 26px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.so-n { font-size: 56px; line-height: 1; font-weight: 700; letter-spacing: -.05em; color: var(--blue); }
+.so-row h3 { margin: 0; font-size: 26px; line-height: 1.12; letter-spacing: -.03em; }
+.so-row p { margin: 0; color: var(--muted); font-size: 17px; }
+
+.so-spec { border-top: 2px solid var(--ink); }
+.so-spec-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.6fr); gap: 8px 28px; padding: 22px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.so-spec-row h3 { margin: 0; font-size: 21px; letter-spacing: -.015em; }
+.so-spec-row p { margin: 0; color: var(--muted); font-size: 15.5px; }
+.so-ref { font: 600 13px var(--font-plex-mono), monospace; color: var(--blue); padding-top: 3px; }
+
+
+@media (max-width: 860px) {
+  .so-row { grid-template-columns: 56px minmax(0, 1fr); }
+  .so-row p { grid-column: 2; }
+  .so-n { font-size: 40px; }
+  .so-spec-row { grid-template-columns: 52px minmax(0, 1fr); }
+  .so-spec-row p { grid-column: 2; }
+}
