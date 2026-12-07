@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE}/resgate`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE}/industria`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE}/cartorios`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${SITE}/soberania`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE}/docs`, lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${SITE}/never-broke-architecture`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     ...docs.map(d => ({
