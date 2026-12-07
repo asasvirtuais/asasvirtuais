@@ -1,0 +1,9 @@
+/* Página de soberania digital, no estilo asasvirtuais.com (reaproveita rescue.css e site.css). */
+.so-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+.so-grid > div { border-top: 3px solid var(--ink); padding-top: 14px; }
+.so-grid h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.015em; }
+.so-grid p { margin: 0; color: var(--muted); font-size: 16px; }
+.so-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rs-list li > span { grid-column: 2; }
+.so-link { color: inherit; text-decoration: underline; }
+@media (max-width: 760px) { .so-grid, .so-cols { grid-template-columns: minmax(0, 1fr); } .rs-list li > span { grid-column: 1; } }
