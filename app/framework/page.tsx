@@ -82,9 +82,9 @@ const jsonLd = {
 const share = encodeURIComponent('asasvirtuais settles how a web app is built, so you only write the app itself. It took a complete multi-tenant app, built with AI, from zero to done in 10 days, through a full economy pivot, without breaking.')
 
 const pillars = [
-  ['10 days', 'From an empty repository to Guild RPG, a complete multi-tenant app built with AI. Finished, not a prototype.'],
-  ['One full pivot', 'Midway, the whole in-game economy was redesigned. Nothing broke, and features kept shipping.'],
-  ['5 refactors', 'Codebase-wide changes across 19 tables, each one done in a day or less.'],
+  ['10 days', 'From an empty repository to a complete app, built with AI. Finished, not a prototype.'],
+  ['Multi-tenant', 'An internal economy, group activities and a game engine, with every feature done.'],
+  ['One full pivot', 'Midway, the whole economy was redesigned. Nothing broke, and features kept shipping.'],
 ] as const
 
 const flow = [
