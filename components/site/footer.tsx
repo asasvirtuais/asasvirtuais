@@ -6,7 +6,7 @@ export function SiteFooter() {
       <div className="sx-footer-grid">
         <div>
           <a href="/" className="sx-mark"><span>&lt;/&gt;</span> Asas Virtuais</a>
-          <p>Fast like AI, safe like engineering. Applied coding-agent engineering consultancy &amp; creator of the asasvirtuais framework.</p>
+          <p>Applied coding-agent engineering consultancy and creator of the asasvirtuais framework.</p>
         </div>
         <div>
           <h4>Framework</h4>

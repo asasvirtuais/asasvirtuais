@@ -1,13 +1,13 @@
 ---
 title: Introduction
-description: Architectural overview of asasvirtuais—the deterministic, feature-driven React 19 and TypeScript framework engineered by Asas Virtuais for coding agents and product teams.
+description: What asasvirtuais is, who it is for and how it works: a feature-driven framework of architectural decisions for junior developers and coding agents.
 order: 1
 section: Start here
 ---
 
 # Introduction
 
-**asasvirtuais** is a deterministic, feature-driven (FDD) React 19 and TypeScript framework engineered for software built and maintained with coding agents. Created and maintained by [Asas Virtuais](https://asasvirtuais.com), an applied AI engineering consultancy, it makes the full-stack architectural decisions once, up front, so product teams, junior developers and coding agents skip them and go straight to the feature. Lego, not rocket science.
+**asasvirtuais** is a feature-driven framework of architectural decisions, created and maintained by [Asas Virtuais](https://asasvirtuais.com). It settles how a web app is built before anyone writes a feature, so a junior developer or a coding agent only writes the app itself: its screens and its business rules. Inside those fixed rails an AI reasons about each new feature instead of improvising a pattern, which keeps tech debt from piling up and lets a founder keep growing the product with AI alone. It is built for React 19 and TypeScript, and fits best MVPs, products built from scratch and codebase rewrites.
 
 ## Why AI-generated codebases drift—and how `asasvirtuais` prevents it
 
