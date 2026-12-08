@@ -6,7 +6,7 @@ export function GET() {
   const docs = getDocs()
   const body = `# asasvirtuais
 
-> asasvirtuais is a deterministic, feature-driven (FDD) React 19 and TypeScript architecture framework engineered by Asas Virtuais (${SITE}) for autonomous coding agents, AI assistants, and full-stack product teams. Instead of leaving data flow, client state synchronization, form mutations, and authorization open to per-session improvisation, asasvirtuais unifies them behind one typed contract—the Interface—paired with isolated per-table middleware and a zero-boilerplate reactive client index.
+> asasvirtuais is a feature-driven framework of architectural decisions, made by Asas Virtuais (${SITE}). A junior developer or an AI agent only writes the app itself, its screens and business rules, and works inside fixed rails so inconsistencies and tech debt do not pile up. Proven on Guild RPG, a complete multi-tenant app built with AI in 10 days that survived a full pivot of its economy without breaking.
 
 ## What it gives you
 
@@ -17,13 +17,13 @@ export function GET() {
 - **Secured middlewares.** One plain middleware per table, written by you.
 - **Architectural decisions that keep the LLM in check.** The agent follows the architecture instead of inventing one, so heavy refactors hold.
 
-Built for coding agents and junior developers alike: Lego, not rocket science.
+Built for coding agents and junior developers alike. Best fit: MVPs, products built from scratch and codebase rewrites.
 
 ## Architectural Overview
 
 Modern AI-assisted codebases rarely fail on the first feature; they degrade across sessions as agents mix ad-hoc Server Actions, mismatched query cache keys, local \`useState\` copies, and scattered permission checks. \`asasvirtuais\` eliminates architectural drift by making four decisions up front:
 
-1. **The Unified Interface (\`find\`, \`list\`, \`create\`, \`update\`, \`remove\`):** Zod \`readable\` and \`writable\` schemas type the entire vertical slice from React forms to Next.js Server Actions, domain middleware, and any database adapter (PostgreSQL, Prisma, Supabase, Firestore, or browser IndexedDB via Dexie).
+1. **The Unified Interface (\`find\`, \`list\`, \`create\`, \`update\`, \`remove\`):** Zod \`readable\` and \`writable\` schemas type the entire vertical slice from React forms to Next.js Server Actions, domain middleware, and any database adapter (Prisma, Firebase, browser IndexedDB via Dexie, or one you write).
 2. **Per-Table Security Middleware:** Every read and write for a domain model routes through \`packages/{model}/middleware.ts\`—a plain TypeScript module with zero decorators or dependency injection containers. You write the rules yourself, and the middleware parses every write with the table's \`writable\` schema at runtime, so clients can only send writable fields.
 3. **Zero-Boilerplate Reactive State:** Every Interface operation automatically merges returned records into an in-memory reactive table index. Every list, detail view, counter, and filter subscribed via \`useTable\` or \`SingleProvider\` updates immediately without manual \`useState\`, \`revalidatePath\`, or query-key invalidation.
 4. **Deterministic Five-Stage Build Order:** Every feature follows the exact same sequence—(1) Zod Data Modeling, (2) Server-Fetched Route Layouts, (3) Declarative Table Forms & Server Actions, (4) Per-Table Authorization Middleware, and (5) Nested Form Workflows—ensuring coding agents and engineers produce identical file structures across hundreds of commits.
@@ -121,7 +121,7 @@ ${SECTIONS.map(section => `## ${section}\n\n${docs.filter(d => d.section === sec
 - [Never Broke Architecture Case Study](${SITE}/never-broke-architecture): How a coding agent built and refactored a live SaaS on asasvirtuais.
 - [GitHub Repository](${REPO}): Source code, adapters, and Claude Code plugin skills.
 - [npm Package](https://www.npmjs.com/package/asasvirtuais): Published TypeScript/React package (\`asasvirtuais\`).
-- [Sponsor & Ecosystem Support](${COFFEE}): Fund new database adapters and open documentation.
+- [Sponsor & Ecosystem Support](${COFFEE}): Fund new database adapters and public documentation.
 `
   return new Response(body, {
     headers: {

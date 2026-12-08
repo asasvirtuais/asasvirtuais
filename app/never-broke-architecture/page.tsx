@@ -64,7 +64,7 @@ export default async function NeverBrokeArchitecturePage() {
             <p className="nb-kicker">Case study · asasvirtuais</p>
             <h1 id="nb-title">{name}.</h1>
             <p className="nb-lead">
-              Guild RPG is a live, multi-tenant AI SaaS built on the asasvirtuais framework by a coding agent. In 240
+              Guild RPG is a live, multi-tenant AI SaaS built with AI on the asasvirtuais framework, complete in 10 days. In 240
               commits it went through 50 schema changes, 48 authorization changes and 5 full-app refactors. Every
               feature was still built the same way as the first one.
             </p>
@@ -100,13 +100,13 @@ export default async function NeverBrokeArchitecturePage() {
         <section className="nb-framework" aria-labelledby="nb-fw-title">
           <div>
             <p className="nb-kicker">The framework behind it</p>
-            <h2 id="nb-fw-title">The FDD framework that agents can’t break.</h2>
+            <h2 id="nb-fw-title">You write the app. The architecture is already decided.</h2>
           </div>
           <div>
             <p>
-              asasvirtuais decides once how forms, server actions, client state and database operations connect. Every
-              table is read and written through the same interface and one middleware for its rules, so a junior developer or a coding
-              agent builds each feature the same way, and a heavy refactor stays a one-day job.
+              asasvirtuais settles how the app is built before the first feature, so a junior developer or an AI agent only
+              writes screens and business rules. Inside those fixed rails the AI reasons about each new feature instead of
+              improvising a pattern. When the whole economy of the app was pivoted midway, nothing broke.
             </p>
             <div className="nb-links">
               <a href="/framework">Framework overview</a>

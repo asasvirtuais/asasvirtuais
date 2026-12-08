@@ -4,7 +4,7 @@ import Landing from './landing'
 
 const title = 'Asas Virtuais — Architecture Coding Agents Cannot Break'
 const description =
-  'Applied coding-agent software consultancy and creator of asasvirtuais: the deterministic, feature-driven React 19 and TypeScript framework unifying Zod schemas, forms, Server Actions, per-table security middleware, and reactive state.'
+  'Applied coding-agent software consultancy and creator of asasvirtuais, the framework where you only write the app and AI builds inside fixed rails, so tech debt never piles up.'
 const image = { url: 'https://asasvirtuais.com/og/asasvirtuais-com.png', width: 1200, height: 630, alt: 'Asas Virtuais — Deterministic Architecture for Coding Agents' }
 
 export const metadata: Metadata = {
@@ -44,9 +44,8 @@ const jsonLd = {
       name: 'Asas Virtuais',
       url: 'https://asasvirtuais.com',
       logo: 'https://asasvirtuais.com/brand/logo-light.png',
-      slogan: 'Fast like AI, safe like engineering.',
       description:
-        'Applied coding-agent software consultancy and creator of asasvirtuais, the deterministic feature-driven React 19 and TypeScript architecture framework. Partnered with Fast Track BTA (https://fasttrackbta.us) for 1–5 business day custom software delivery.',
+        'Applied coding-agent software consultancy and creator of asasvirtuais, the framework where you only write the app and AI builds inside fixed rails. Partnered with Fast Track BTA (https://fasttrackbta.us) for 1–5 business day custom software delivery.',
       email: 'icaro@asasvirtuais.dev',
       founder: { '@type': 'Person', name: 'Ícaro Capobianco', url: 'https://asasvirtuais.com' },
       sameAs: [
@@ -77,7 +76,7 @@ const jsonLd = {
       isAccessibleForFree: true,
       license: 'https://asasvirtuais.com/docs/license',
       description:
-        'Deterministic, feature-driven React 19 and TypeScript framework unifying Zod schemas, declarative forms, Next.js Server Actions, per-table security middleware, and reactive client indexing.',
+        'A feature-driven framework of architectural decisions: you only write screens and business rules, and AI works inside fixed rails so tech debt does not pile up.',
       maintainer: { '@id': 'https://asasvirtuais.com/#organization' },
     },
     {

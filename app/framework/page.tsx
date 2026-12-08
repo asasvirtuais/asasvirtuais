@@ -9,10 +9,10 @@ import { LiveDemo } from './components/live-demo'
 import { CopyButton, Stages } from './components/interactive'
 import { before, after, countLines, mcpConfig, pluginInstall } from './components/code'
 
-const motto = 'The FDD Framework That Agents Can’t Break'
+const motto = 'You write the app. The architecture is already decided'
 const title = `asasvirtuais: ${motto}`
 const description =
-  'asasvirtuais is a deterministic, feature-driven (FDD) React 19 and TypeScript architecture framework by Asas Virtuais. It unifies Zod schemas, declarative forms, Server Actions, per-table security middleware, and reactive client indexing so coding agents build software that holds at scale.'
+  'asasvirtuais is a feature-driven framework of architectural decisions. A junior developer or an AI agent only writes screens and business rules, and the codebase stays free of tech debt. Proven on a complete multi-tenant app built with AI in 10 days.'
 const url = `${SITE}/framework`
 
 export const metadata: Metadata = {
@@ -28,11 +28,11 @@ export const metadata: Metadata = {
 const install = 'pnpm add asasvirtuais zod'
 
 const faq = [
-  ['What is asasvirtuais?', 'A deterministic, feature-driven (FDD) React 19 and TypeScript architecture framework engineered by Asas Virtuais. Instead of leaving data fetching, client state synchronization, form mutations, and authorization open to per-session improvisation, asasvirtuais connects them through one typed layer—the Interface—paired with one plain middleware file per table.'],
+  ['What is asasvirtuais?', 'A feature-driven framework of architectural decisions, made by Asas Virtuais. It settles how a web app is built before anyone writes a feature, so a junior developer or an AI agent only writes the app itself: its screens and its business rules. It fits best when you start a product from scratch, build an MVP fast, or rewrite an existing codebase.'],
   ['Which coding agents and AI assistants does it support?', 'Every coding agent and assistant that consumes AGENTS.md, CLAUDE.md, Agent Skills, llms.txt, or Model Context Protocol (MCP): Claude Code, OpenAI Codex & Dots, xAI Grok, Cursor, Windsurf, GitHub Copilot, Gemini, and Perplexity.'],
   ['How is it licensed for commercial products?', 'Free for both personal and commercial software under the Asas Virtuais Attribution License 1.0. Commercial applications display a visible “Built with asasvirtuais” link to asasvirtuais.com. Attribution-free enterprise licenses are available directly from Asas Virtuais.'],
   ['Can a specialized team build our application on asasvirtuais?', 'Yes. Fast Track BTA (fasttrackbta.us), our specialized turnkey partner, delivers custom business tools and applications on asasvirtuais in 1 to 5 business days from a written brief—with a working version to evaluate before payment and full code ownership.'],
-  ['How does per-table security work?', 'Every client read and write passes through the Interface into packages/{model}/middleware.ts—a plain TypeScript module with zero decorators or dependency injection containers. You write the rules yourself, and the middleware parses every write with the table’s writable Zod schema at runtime, so users can only send writable fields.'],
+  ['How does per-table security work?', 'Each table keeps its access rules in one plain TypeScript file that you write, and every read and write on that table goes through it. Writes are also checked against the table’s writable schema at runtime, so users can only send writable fields.'],
 ] as const
 
 const jsonLd = {
@@ -69,7 +69,6 @@ const jsonLd = {
       url: SITE,
       logo: `${SITE}/brand/logo-light.png`,
       email: EMAIL,
-      slogan: 'Fast like AI, safe like engineering.',
       sameAs: [LINKEDIN, 'https://github.com/asasvirtuais'],
       description: 'Applied coding-agent software consultancy that created and maintains the asasvirtuais framework. Partnered with Fast Track BTA (https://fasttrackbta.us) for 1–5 business day turnkey software builds.',
     },
@@ -80,15 +79,15 @@ const jsonLd = {
   ],
 }
 
-const share = encodeURIComponent('asasvirtuais: the feature-driven React & TypeScript architecture that coding agents can’t break. Build apps like Lego, not rocket science.')
+const share = encodeURIComponent('asasvirtuais: a framework where you only write the app, and AI builds inside fixed rails so tech debt never piles up. Proven on a full multi-tenant app built in 10 days.')
 
 const pillars = [
-  ['Unified architecture', 'Forms, Server Actions, table middleware, adapters, and Zod schemas connect through one typed five-method layer.'],
-  ['Seamless state management', 'Every mutation merges into an in-memory per-table index. Every list, detail view, and counter updates automatically.'],
-  ['Less boilerplate', 'Features are declarative forms over typed tables—eliminating per-field endpoints and cache-key wiring.'],
-  ['Feature-driven development', 'Every feature follows the exact same five build stages across predictable package files: one clear instruction for any AI.'],
-  ['Secured middlewares', 'One plain TypeScript middleware file per table, written by you, with zero decorators or DI containers.'],
-  ['Keeps the LLM in check', 'The architecture is decided, so agents follow it across sessions instead of inventing one, and full-codebase refactors hold.'],
+  ['You only write the app', 'Screens, and the rules for what the app does with its data. No pattern is left to invent.'],
+  ['AI works inside fixed rails', 'A model reasons within one settled way of building every feature, so it does not improvise a new approach each time.'],
+  ['Tech debt does not pile up', 'Every feature comes out shaped like the first one, so the codebase stays consistent as it grows.'],
+  ['Maintain it with AI', 'A founder can keep evolving the product with AI alone, without hiring a developer.'],
+  ['Best fit', 'MVPs, products built from scratch, and rewrites of existing codebases.'],
+  ['Proof', 'Guild RPG, a complete multi-tenant app with an internal economy, group activities and a game engine, built with AI in 10 days. The whole economy was pivoted midway and nothing broke.'],
 ] as const
 
 const flow = [
@@ -96,7 +95,7 @@ const flow = [
   ['Declarative form', 'UpdateForm', 'Executes the mutation with built-in loading and error state—no manual fetch handler.'],
   ['Interface gateway', 'app/actions.ts', 'Single five-operation Server Action switch (find, list, create, update, remove) across all tables.'],
   ['Table middleware', 'packages/todos/middleware.ts', 'Domain authorization in one plain TypeScript file.'],
-  ['Database adapter', 'app/db.ts', 'PostgreSQL, Prisma, Supabase, Firestore, or browser IndexedDB with zero backend changes.'],
+  ['Database adapter', 'app/db.ts', 'Prisma, Firebase, or browser IndexedDB, or an adapter of your own, without touching the screens.'],
 ] as const
 
 const points = [
@@ -126,7 +125,7 @@ claude mcp add --transport http asasvirtuais-docs https://asasvirtuais.com/mcp`,
     code: `@AGENTS.md
 
 # Project Architecture
-Built with asasvirtuais, the FDD framework that agents can't break.
+Built with asasvirtuais (https://asasvirtuais.com/framework).
 Architecture Wiki: https://asasvirtuais.com/docs
 Complete LLM Corpus: https://asasvirtuais.com/llms-full.txt
 
@@ -183,11 +182,11 @@ export default function FrameworkPage() {
         <div className="fw-hero-text">
           <h1 id="fw-title">{motto}.</h1>
           <p className="fw-lead">
-            <strong>asasvirtuais</strong> makes the full-stack architectural decisions once, up front, so coding agents and
-            junior developers go straight to the feature. Declarative forms, Next.js Server Actions, per-table security
-            middleware, database adapters, and Zod schemas connect through a single typed layer—the Interface—eliminating
-            manual cache invalidation, scattered permission checks, and multi-session AI drift. Build apps like Lego, not
-            rocket science.
+            <strong>asasvirtuais</strong> settles how a web app is built before anyone writes a line. Whoever builds on it,
+            a junior developer or an AI agent, only writes the app itself: its screens and its business rules. Given those
+            fixed rails, AI reasons inside them instead of improvising a new approach on every task, so the inconsistencies
+            that usually pile up into tech debt never do. A founder can keep growing the product with AI alone, without
+            hiring a developer.
           </p>
           <div className="fw-ctas">
             <a className="sx-btn blue" href="/docs/getting-started">Get started</a>
@@ -200,7 +199,7 @@ export default function FrameworkPage() {
           </div>
         </div>
         <div className="fw-proof">
-          <span className="fw-proof-title">Architectural decisions made up front</span>
+          <span className="fw-proof-title">What it gives you</span>
           <dl>
             {pillars.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}
           </dl>
@@ -315,7 +314,7 @@ export default function FrameworkPage() {
 
       <section className="fw-case band" aria-label="Case study">
         <p>
-          <b>Case study.</b> A coding agent built Guild RPG, a live multi-tenant AI SaaS, on asasvirtuais.{' '}
+          <b>Case study.</b> Guild RPG, a live multi-tenant AI SaaS, was built with AI on asasvirtuais in 10 days and survived a full pivot of its economy.{' '}
           <a href="/never-broke-architecture">Read Never Broke Architecture →</a>
         </p>
       </section>
@@ -377,7 +376,7 @@ export default function FrameworkPage() {
           <table>
             <caption className="sr-only">What the asasvirtuais license allows</caption>
             <tbody>
-              <tr><th scope="row">Personal, open-research, academic &amp; non-commercial software</th><td><b>Free.</b> No attribution required.</td></tr>
+              <tr><th scope="row">Personal, research, academic &amp; non-commercial software</th><td><b>Free.</b> No attribution required.</td></tr>
               <tr><th scope="row">Commercial SaaS, client deliverables &amp; business tools</th><td><b>Free</b> with a visible <code>Built with asasvirtuais</code> link to asasvirtuais.com.</td></tr>
               <tr><th scope="row">White-label or proprietary commercial use without attribution</th><td><b>Commercial license</b> issued directly by Asas Virtuais.</td></tr>
               <tr><th scope="row">Modifying framework internals inside your own application</th><td><b>Allowed.</b></td></tr>
@@ -398,7 +397,7 @@ export default function FrameworkPage() {
           <h2 id="fw-sponsor-title">Maintained by Asas Virtuais. Open to corporate sponsors.</h2>
           <p>
             <code>asasvirtuais</code> is actively engineered by Asas Virtuais and deployed in production builds.
-            Sponsorships fund official database adapters, agent benchmarks, and open documentation—putting your platform
+            Sponsorships fund official database adapters, agent benchmarks, and public documentation—putting your platform
             in front of engineering teams and autonomous agents.
           </p>
         </div>
