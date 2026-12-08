@@ -7,7 +7,7 @@ section: Start here
 
 # Introduction
 
-**asasvirtuais** is a feature-driven framework of architectural decisions, created and maintained by [Asas Virtuais](https://asasvirtuais.com). It settles how a web app is built before anyone writes a feature, so a junior developer or a coding agent only writes the app itself: its screens and its business rules. Inside those fixed rails an AI reasons about each new feature instead of improvising a pattern, which keeps tech debt from piling up and lets a founder keep growing the product with AI alone. It is built for React 19 and TypeScript, and fits best MVPs, products built from scratch and codebase rewrites.
+**asasvirtuais** is a feature-driven framework of architectural decisions, created and maintained by [Asas Virtuais](https://asasvirtuais.com). It settles how a web app is built before anyone writes a feature, so a junior developer or a coding agent only writes the app itself: its screens and its business rules. With the rails already laid, a model reasons inside them instead of inventing a new approach for each feature, so tech debt doesn't get a chance to pile up, and a founder can keep growing the product with AI alone. It runs on React 19 and TypeScript, and it is made for MVPs, products started from scratch and rewrites.
 
 ## Why AI-generated codebases drift—and how `asasvirtuais` prevents it
 
