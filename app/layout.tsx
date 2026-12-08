@@ -15,7 +15,7 @@ const montserrat = Montserrat({ subsets: ['latin'], weight: ['600', '700', '800'
 
 const title = 'Asas Virtuais — Applied Coding-Agent Engineering & the asasvirtuais Framework'
 const description =
-  'Asas Virtuais is an applied coding-agent software consultancy and creator of asasvirtuais, the feature-driven framework where you only write the app and AI builds inside fixed rails.'
+  'Asas Virtuais is an applied coding-agent software consultancy and creator of asasvirtuais, a feature-driven framework of architectural decisions on which a junior developer or an AI agent builds complete apps without tech debt piling up.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://asasvirtuais.com'),

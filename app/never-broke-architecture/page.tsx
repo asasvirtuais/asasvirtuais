@@ -29,11 +29,11 @@ export const metadata: Metadata = {
 
 const stats = [
   ['5', 'full-app refactors', 'each done in a day or less, while features kept shipping'],
-  ['50', 'schema changes', 'types, forms and hooks followed the schema on their own'],
-  ['48', 'authorization changes', 'each one inside the middleware of the table it governs'],
-  ['19', 'tables', 'all read and written through the same interface'],
-  ['240', 'commits', 'every feature wired the same way as the first'],
-  ['0', 'times it broke', 'no competing patterns, no rewrite'],
+  ['50', 'schema changes', 'the data model kept changing, and the screens kept up'],
+  ['48', 'authorization changes', 'each rule found and changed in the one place it lives'],
+  ['19', 'tables', 'an internal economy, group activities and a game engine'],
+  ['240', 'commits', 'the last feature built the same way as the first'],
+  ['0', 'times it broke', 'no rewrite, no second way of doing things'],
 ] as const
 
 export default async function NeverBrokeArchitecturePage() {
@@ -100,13 +100,14 @@ export default async function NeverBrokeArchitecturePage() {
         <section className="nb-framework" aria-labelledby="nb-fw-title">
           <div>
             <p className="nb-kicker">The framework behind it</p>
-            <h2 id="nb-fw-title">You write the app. The architecture is already decided.</h2>
+            <h2 id="nb-fw-title">Built on asasvirtuais.</h2>
           </div>
           <div>
             <p>
-              asasvirtuais settles how the app is built before the first feature, so a junior developer or an AI agent only
-              writes screens and business rules. Inside those fixed rails the AI reasons about each new feature instead of
-              improvising a pattern. When the whole economy of the app was pivoted midway, nothing broke.
+              asasvirtuais is a feature-driven framework of architectural decisions. How the app is put together was settled
+              before the first feature, so the AI building Guild RPG only had to reason about the product itself, inside
+              rails that were already laid. That is why a full redesign of the economy, halfway through, was a change of
+              rules and not a rewrite.
             </p>
             <div className="nb-links">
               <a href="/framework">Framework overview</a>

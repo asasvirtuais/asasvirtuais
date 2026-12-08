@@ -4,7 +4,7 @@ import Landing from './landing'
 
 const title = 'Asas Virtuais — Architecture Coding Agents Cannot Break'
 const description =
-  'Applied coding-agent software consultancy and creator of asasvirtuais, the framework where you only write the app and AI builds inside fixed rails, so tech debt never piles up.'
+  'Applied coding-agent software consultancy and creator of asasvirtuais, a feature-driven framework of architectural decisions on which a junior developer or an AI agent builds complete apps without tech debt piling up.'
 const image = { url: 'https://asasvirtuais.com/og/asasvirtuais-com.png', width: 1200, height: 630, alt: 'Asas Virtuais — Deterministic Architecture for Coding Agents' }
 
 export const metadata: Metadata = {
@@ -45,7 +45,7 @@ const jsonLd = {
       url: 'https://asasvirtuais.com',
       logo: 'https://asasvirtuais.com/brand/logo-light.png',
       description:
-        'Applied coding-agent software consultancy and creator of asasvirtuais, the framework where you only write the app and AI builds inside fixed rails. Partnered with Fast Track BTA (https://fasttrackbta.us) for 1–5 business day custom software delivery.',
+        'Applied coding-agent software consultancy and creator of asasvirtuais, a feature-driven framework of architectural decisions. Partnered with Fast Track BTA (https://fasttrackbta.us) for 1–5 business day custom software delivery.',
       email: 'icaro@asasvirtuais.dev',
       founder: { '@type': 'Person', name: 'Ícaro Capobianco', url: 'https://asasvirtuais.com' },
       sameAs: [
@@ -76,7 +76,7 @@ const jsonLd = {
       isAccessibleForFree: true,
       license: 'https://asasvirtuais.com/docs/license',
       description:
-        'A feature-driven framework of architectural decisions: you only write screens and business rules, and AI works inside fixed rails so tech debt does not pile up.',
+        'A feature-driven framework of architectural decisions. Whoever builds on it, a junior developer or an AI agent, writes only the screens and business rules, and the codebase stays consistent as it grows.',
       maintainer: { '@id': 'https://asasvirtuais.com/#organization' },
     },
     {

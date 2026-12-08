@@ -6,7 +6,7 @@ export function GET() {
   const docs = getDocs()
   const body = `# asasvirtuais
 
-> asasvirtuais is a feature-driven framework of architectural decisions, made by Asas Virtuais (${SITE}). A junior developer or an AI agent only writes the app itself, its screens and business rules, and works inside fixed rails so inconsistencies and tech debt do not pile up. Proven on Guild RPG, a complete multi-tenant app built with AI in 10 days that survived a full pivot of its economy without breaking.
+> asasvirtuais is a feature-driven framework of architectural decisions, made by Asas Virtuais (${SITE}). A junior developer or an AI agent only writes the app itself, its screens and business rules, and reasons inside rails that are already laid, so inconsistencies and tech debt do not pile up. Proven on Guild RPG, a complete multi-tenant app built with AI in 10 days that survived a full pivot of its economy without breaking.
 
 ## What it gives you
 
@@ -17,7 +17,7 @@ export function GET() {
 - **Secured middlewares.** One plain middleware per table, written by you.
 - **Architectural decisions that keep the LLM in check.** The agent follows the architecture instead of inventing one, so heavy refactors hold.
 
-Built for coding agents and junior developers alike. Best fit: MVPs, products built from scratch and codebase rewrites.
+Built for coding agents and junior developers alike, and made for MVPs, products started from scratch and codebase rewrites.
 
 ## Architectural Overview
 

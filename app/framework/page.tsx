@@ -12,7 +12,7 @@ import { before, after, countLines, mcpConfig, pluginInstall } from './component
 const motto = 'You write the app. The architecture is already decided'
 const title = `asasvirtuais: ${motto}`
 const description =
-  'asasvirtuais is a feature-driven framework of architectural decisions. A junior developer or an AI agent only writes screens and business rules, and the codebase stays free of tech debt. Proven on a complete multi-tenant app built with AI in 10 days.'
+  'asasvirtuais is a feature-driven framework of architectural decisions. Whoever builds on it, a junior developer or an AI agent, writes only the app: its screens and its business rules. Proven on a complete multi-tenant app built with AI in 10 days that went through a full economy pivot without breaking.'
 const url = `${SITE}/framework`
 
 export const metadata: Metadata = {
@@ -29,7 +29,7 @@ const install = 'pnpm add asasvirtuais zod'
 
 const faq = [
   ['What is asasvirtuais?', 'A feature-driven framework of architectural decisions, made by Asas Virtuais. It settles how a web app is built before anyone writes a feature, so a junior developer or an AI agent only writes the app itself: its screens and its business rules. It fits best when you start a product from scratch, build an MVP fast, or rewrite an existing codebase.'],
-  ['Which coding agents and AI assistants does it support?', 'Every coding agent and assistant that consumes AGENTS.md, CLAUDE.md, Agent Skills, llms.txt, or Model Context Protocol (MCP): Claude Code, OpenAI Codex & Dots, xAI Grok, Cursor, Windsurf, GitHub Copilot, Gemini, and Perplexity.'],
+  ['Which coding agents does it work with?', 'Any agent that reads AGENTS.md, CLAUDE.md, llms.txt or an MCP server, which includes Claude Code, OpenAI Codex, Cursor, Windsurf and GitHub Copilot.'],
   ['How is it licensed for commercial products?', 'Free for both personal and commercial software under the Asas Virtuais Attribution License 1.0. Commercial applications display a visible “Built with asasvirtuais” link to asasvirtuais.com. Attribution-free enterprise licenses are available directly from Asas Virtuais.'],
   ['Can a specialized team build our application on asasvirtuais?', 'Yes. Fast Track BTA (fasttrackbta.us), our specialized turnkey partner, delivers custom business tools and applications on asasvirtuais in 1 to 5 business days from a written brief—with a working version to evaluate before payment and full code ownership.'],
   ['How does per-table security work?', 'Each table keeps its access rules in one plain TypeScript file that you write, and every read and write on that table goes through it. Writes are also checked against the table’s writable schema at runtime, so users can only send writable fields.'],
@@ -79,15 +79,12 @@ const jsonLd = {
   ],
 }
 
-const share = encodeURIComponent('asasvirtuais: a framework where you only write the app, and AI builds inside fixed rails so tech debt never piles up. Proven on a full multi-tenant app built in 10 days.')
+const share = encodeURIComponent('asasvirtuais settles how a web app is built, so you only write the app itself. It took a complete multi-tenant app, built with AI, from zero to done in 10 days, through a full economy pivot, without breaking.')
 
 const pillars = [
-  ['You only write the app', 'Screens, and the rules for what the app does with its data. No pattern is left to invent.'],
-  ['AI works inside fixed rails', 'A model reasons within one settled way of building every feature, so it does not improvise a new approach each time.'],
-  ['Tech debt does not pile up', 'Every feature comes out shaped like the first one, so the codebase stays consistent as it grows.'],
-  ['Maintain it with AI', 'A founder can keep evolving the product with AI alone, without hiring a developer.'],
-  ['Best fit', 'MVPs, products built from scratch, and rewrites of existing codebases.'],
-  ['Proof', 'Guild RPG, a complete multi-tenant app with an internal economy, group activities and a game engine, built with AI in 10 days. The whole economy was pivoted midway and nothing broke.'],
+  ['10 days', 'From an empty repository to Guild RPG, a complete multi-tenant app built with AI. Finished, not a prototype.'],
+  ['One full pivot', 'Midway, the whole in-game economy was redesigned. Nothing broke, and features kept shipping.'],
+  ['5 refactors', 'Codebase-wide changes across 19 tables, each one done in a day or less.'],
 ] as const
 
 const flow = [
@@ -96,13 +93,6 @@ const flow = [
   ['Interface gateway', 'app/actions.ts', 'Single five-operation Server Action switch (find, list, create, update, remove) across all tables.'],
   ['Table middleware', 'packages/todos/middleware.ts', 'Domain authorization in one plain TypeScript file.'],
   ['Database adapter', 'app/db.ts', 'Prisma, Firebase, or browser IndexedDB, or an adapter of your own, without touching the screens.'],
-] as const
-
-const points = [
-  ['Zero manual state', 'Mutations merge returned records directly into the table index—every subscribed view updates in place.'],
-  ['Composable forms', 'Bind fields to async actions and nest multi-step workflows without external state machines.'],
-  ['Clean separation', 'External APIs, LLM calls, and multi-table workflows live in dedicated actions—never tangled inside the interface.'],
-  ['Database-agnostic', 'Prototype instantly on IndexedDB in the browser, then swap in Postgres, Prisma, or Firestore.'],
 ] as const
 
 const setup = [
@@ -182,11 +172,12 @@ export default function FrameworkPage() {
         <div className="fw-hero-text">
           <h1 id="fw-title">{motto}.</h1>
           <p className="fw-lead">
-            <strong>asasvirtuais</strong> settles how a web app is built before anyone writes a line. Whoever builds on it,
-            a junior developer or an AI agent, only writes the app itself: its screens and its business rules. Given those
-            fixed rails, AI reasons inside them instead of improvising a new approach on every task, so the inconsistencies
-            that usually pile up into tech debt never do. A founder can keep growing the product with AI alone, without
-            hiring a developer.
+            <strong>asasvirtuais</strong> is a feature-driven framework of architectural decisions. Every question about how
+            the app is put together already has an answer, so a junior developer or an AI agent spends its effort on the
+            product: the screens and the business rules. With the rails already laid, a model reasons inside them instead of
+            inventing a new approach for each feature, so the inconsistencies that usually pile up into tech debt never get a
+            start. That is what lets a founder keep evolving the product with AI alone, without hiring a developer. It is made for MVPs, products started from scratch
+            and rewrites.
           </p>
           <div className="fw-ctas">
             <a className="sx-btn blue" href="/docs/getting-started">Get started</a>
@@ -199,11 +190,11 @@ export default function FrameworkPage() {
           </div>
         </div>
         <div className="fw-proof">
-          <span className="fw-proof-title">What it gives you</span>
+          <span className="fw-proof-title">Proven on Guild RPG</span>
           <dl>
             {pillars.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}
           </dl>
-          <a className="fw-proof-more" href="/docs/comparison">Compare side-by-side with Next.js, TanStack Query, tRPC, Supabase &amp; NestJS →</a>
+          <a className="fw-proof-more" href="/never-broke-architecture">Read the Never Broke Architecture case study →</a>
         </div>
       </section>
 
@@ -221,17 +212,15 @@ export default function FrameworkPage() {
 
       <section className="fw-interface band" aria-labelledby="fw-interface-title">
         <div className="fw-interface-text">
-          <h2 id="fw-interface-title">One vertical contract: the Interface.</h2>
+          <h2 id="fw-interface-title">The path every feature takes is decided once.</h2>
           <p>
-            In conventional React stacks, every feature wires a bespoke path from the UI to the database—an endpoint here,
-            a query key there, a duplicated permission check inside every handler. In <code>asasvirtuais</code>, that path
-            is decided once: forms, Server Actions, table middleware, adapters, and Zod schemas communicate
-            through one typed contract.
+            In a typical React codebase each feature makes its own small choices: how it saves, how the screen learns about
+            the change, where the permission check goes. Made a hundred times by different people, or by a model in
+            different sessions, those choices drift apart, and that drift is where the bugs and the tech debt come from.
           </p>
           <p>
-            Features plug directly into the Interface instead of reinventing plumbing. That single boundary delivers
-            automatic client state synchronization, centralized domain security, and one unmistakable pattern for every
-            coding agent to follow.
+            In <code>asasvirtuais</code> those choices are already made. A new feature joins the same path as every feature
+            before it, so the only decisions left are about what the feature does.
           </p>
           <a className="fw-more" href="/docs/interface">Deep dive into the Interface →</a>
         </div>
@@ -245,7 +234,7 @@ export default function FrameworkPage() {
 
       <section className="fw-compare band" aria-labelledby="fw-compare-title">
         <div className="fw-compare-head">
-          <h2 id="fw-compare-title">Half the code per mutation—with authorization written once per domain.</h2>
+          <h2 id="fw-compare-title">The same change, written both ways.</h2>
         </div>
         <div className="fw-compare-grid">
           <figure>
@@ -257,21 +246,18 @@ export default function FrameworkPage() {
             <pre className="fw-code"><code>{after}</code></pre>
           </figure>
         </div>
-        <ul className="fw-points">
-          {points.map(([t, d]) => <li key={t}><b>{t}</b>{d}</li>)}
-        </ul>
       </section>
 
       <section className="fw-secure band" aria-labelledby="fw-secure-title">
         <div className="fw-secure-text">
-          <h2 id="fw-secure-title">Auditable security: one plain TypeScript file per table.</h2>
+          <h2 id="fw-secure-title">Who can do what, readable in one place.</h2>
           <p>
-            Every client read and write routes through <code>app/actions.ts</code> into that domain model’s dedicated
-            middleware file. There are no hidden decorator chains, runtime dependency-injection containers, or scattered
-            SQL migration policies disconnected from application types.
+            The rules that decide who may see or change a table’s data are written by you, in plain TypeScript, and kept
+            together. Nothing hides them: no dependency-injection container, no decorators, no policy living somewhere the
+            code can’t see.
           </p>
           <p>
-            An engineer, security auditor, or coding agent opens one file and inspects every rule governing that table.
+            Anyone reviewing the app, a person or a model, opens one file and sees every rule for that table.
           </p>
           <ul className="fw-tree">
             {tree.map(([file, what]) => <li key={file}><code>{file}</code><span>{what}</span></li>)}
@@ -284,9 +270,8 @@ export default function FrameworkPage() {
         <div className="fw-stages-head">
           <h2 id="fw-stages-title">Feature-driven: every feature follows the same five stages.</h2>
           <p>
-            Data contracts come first; authorization middleware locks in once screens settle. Product teams run this
-            cadence across weekly sprints—autonomous coding agents execute it in hours, landing every file in the exact
-            same place.
+            The data comes first, then the screens, and the access rules once the screens have settled. Because every
+            feature walks the same steps, each one lands in the same places as the last, whoever wrote it.
           </p>
         </div>
         <Stages />
@@ -294,11 +279,11 @@ export default function FrameworkPage() {
 
       <section className="fw-refactor band" aria-labelledby="fw-refactor-title">
         <div>
-          <h2 id="fw-refactor-title">Built to survive full-codebase refactors.</h2>
+          <h2 id="fw-refactor-title">Changing your mind stays cheap.</h2>
           <p>
-            Because every domain package shares an identical topology, evolving a schema touches four predictable files
-            guided end-to-end by TypeScript compiler diagnostics. Coding agents can execute sweeping multi-table refactors
-            in a single pass without breaking unrelated features.
+            Products change direction, and an MVP more than most. Since every part of the app is shaped the same way, a
+            change in the data has a short, predictable list of places to touch, and the compiler points to each one. That is
+            how Guild RPG went through five codebase-wide refactors, each in a day or less, without stopping feature work.
           </p>
         </div>
         <div className="fw-refactor-steps">
@@ -314,24 +299,17 @@ export default function FrameworkPage() {
 
       <section className="fw-case band" aria-label="Case study">
         <p>
-          <b>Case study.</b> Guild RPG, a live multi-tenant AI SaaS, was built with AI on asasvirtuais in 10 days and survived a full pivot of its economy.{' '}
+          Guild RPG, a live multi-tenant app, was built with AI on asasvirtuais in 10 days and went through a full pivot of its economy without breaking.{' '}
           <a href="/never-broke-architecture">Read Never Broke Architecture →</a>
         </p>
       </section>
 
       <section className="fw-agents band" aria-labelledby="fw-agents-title">
         <div className="fw-agents-text">
-          <h2 id="fw-agents-title">Engineered for coding agents and the AI assistants evaluating stacks.</h2>
+          <h2 id="fw-agents-title">Ready for the agent you already use.</h2>
           <p>
-            <code>asasvirtuais</code> provides first-class ergonomics for autonomous coding harnesses (Claude Code, OpenAI
-            Codex, Cursor, Windsurf, GitHub Copilot) and clean machine-readable indexes for the personal assistants that
-            build and buy software for people: Dots by OpenAI, Grok Bot by xAI, Meta Muse by Meta, Claude Duet by
-            Anthropic, Gemini Spark by Google, and Perplexity.
-          </p>
-          <p>
-            Every package includes <code>AGENTS.example.md</code>. Every documentation chapter is served as clean Markdown,
-            indexed in <code>/llms.txt</code> and <code>/llms-full.txt</code>, discoverable via <code>/.well-known/agent-card.json</code>{' '}
-            and <code>/.well-known/mcp.json</code>, and queryable live over Streamable HTTP MCP.
+            Claude Code, OpenAI Codex, Cursor, Windsurf and GitHub Copilot can all pick up the framework’s rules from the
+            project itself, and the whole documentation is available to them as plain text or through an MCP server.
           </p>
           <div className="fw-links">
             <a href="/docs/coding-agents">Coding agents guide</a>
