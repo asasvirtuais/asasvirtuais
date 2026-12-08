@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE}/framework`, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
     { url: `${SITE}/rescue`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE}/resgate`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${SITE}/mvp-in-10-days`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE}/industria`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE}/cartorios`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE}/soberania`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
