@@ -25,7 +25,7 @@ const included = [
   ['Working, complete product', 'Not a prototype and not 80 percent. Every screen, rule and flow you describe works end to end, deployed and ready for real customers.'],
   ['Payments', 'Stripe subscriptions, one-time charges, trials, coupons, invoices and a customer billing portal, so people can subscribe, pay and cancel on their own.'],
   ['User accounts', 'Sign-up and sign-in with email, Google and other social providers, password recovery, roles, teams and per-customer data separation when the product needs it.'],
-  ['Landing page', 'A fast, clear public page for the product, with pricing, SEO basics and analytics, so you can start selling the day it ships.'],
+  ['Landing page', 'A fast, clear public page for the product, with pricing, SEO basics, tag manager, analytics and tracking set up, so you can start selling the day it ships.'],
   ['Your business logic', 'The rules that make your product yours, written down and built. Any custom feature you ask for is welcome once it passes our review, including demanding ones such as audio, real-time and AI features.'],
   ['Tests where they matter', 'Automated tests on the critical paths (money, access, your core rules) and on every bug we fix, so the same mistake never returns.'],
 ]
@@ -37,8 +37,8 @@ const integrations = [
 ]
 
 const sprints = [
-  ['Sprint one', 'Days 1 to 5', 'We settle the scope with you, then build the foundation: accounts, payments, data and the core of your product. On day five you open the real thing and use it.'],
-  ['Sprint two', 'Days 6 to 10', 'The remaining features, the landing page, the integrations, the tests and the hardening. On day ten the product is live, complete, and yours.'],
+  ['Sprint one', 'Days 1 to 5', 'The whole map of your app gets built in the first week: accounts, payments, your data, your business rules and every screen the product needs. On day five you open the complete working product and use it.'],
+  ['Sprint two', 'Days 6 to 10', 'The second week is for everything that takes a product from working to polished: advanced features, interface refinement, the landing page, tag manager, analytics and tracking, and the other finishing touches. On day ten it is live.'],
 ]
 
 const tiers = [
@@ -57,7 +57,7 @@ const tiers = [
   {
     name: 'Private Office', price: 'By invitation', note: 'from US$30,000',
     text: 'For founders building more than one product.',
-    items: ['Several products or a platform with its own ecosystem', 'A senior engineer assigned to you across the whole year', 'Delivery plan and timeline agreed with you before we start', 'Terms written for your case'],
+    items: ['Several products or a platform with its own ecosystem', 'The same engineer on call to you across the whole year', 'Delivery plan and timeline agreed with you before we start', 'Terms written for your case'],
     cta: 'Ask about Private Office',
   },
 ]
@@ -69,7 +69,7 @@ const faq = [
   ['Who pays for hosting and third-party services?', 'You do, directly to the providers: hosting, domains, Stripe fees, email and AI usage. Everything is set up in your own accounts, so you own and control it all.'],
   ['Do I own the code?', 'Yes. The full source code, the accounts and the data belong to you from the first day.'],
   ['What happens after the support period?', 'The product is built to be easy to keep growing, with or without us. If you want us to stay, we can talk about continuing, and if you do not, you leave with everything you need.'],
-  ['Why do you take only a few builds at a time?', 'Because each build gets a senior engineer\'s full attention for two weeks. We keep the number small so that every client gets that.'],
+  ['Why do you take only a few builds at a time?', 'Because each build gets one engineer\'s full attention for two weeks. We keep the number small so that every client gets that.'],
 ]
 
 export default function Page() {
@@ -94,7 +94,7 @@ export default function Page() {
         <section className="mv-hero band" aria-labelledby="mv-title">
           <p className="rs-eyebrow">Private Builds</p>
           <h1 id="mv-title">MVP in <em>10 days.</em></h1>
-          <p className="mv-lead">Your product, complete and working, in two weeks. Built privately for one founder at a time by a senior engineer, from the first conversation to the day it goes live.</p>
+          <p className="mv-lead">Your product, complete and working, in two weeks. Built privately for one founder at a time, by one senior engineer who gives it full attention, from the first conversation to the day it goes live.</p>
           <div className="rs-ctas">
             <a className="sx-btn blue" href={start}>Request a Private Build</a>
             <a className="sx-btn alt" href="#tiers">See the tiers</a>
@@ -110,7 +110,7 @@ export default function Page() {
           <div className="rs-head">
             <p className="rs-eyebrow">How it is delivered</p>
             <h2 id="mv-delivery">Two sprints. One finished product.</h2>
-            <p>You see the real product at the end of the first week, not a plan and not a mockup. You use it, tell us what to change, and the second week finishes the job.</p>
+            <p>You see the real, complete product at the end of the first week, not a plan and not a mockup. The second week goes entirely to refinement and the extras that make it ready to launch.</p>
           </div>
           <ol className="mv-sprints">
             {sprints.map(([n, d, t]) => (
@@ -185,7 +185,7 @@ export default function Page() {
 
         <section className="rs-cta band" id="begin" aria-labelledby="mv-cta">
           <h2 id="mv-cta">Tell us what you want to build.</h2>
-          <p>Send a few lines about your product. You will hear back from the engineer who would build it, with an honest answer on scope and a start date.</p>
+          <p>Send a few lines about your product. You will hear back from the engineer who would build it, directly, with an honest answer on scope and a start date.</p>
           <div className="rs-ctas">
             <a className="sx-btn mv-white" href={mail('Private Build')}>Request a Private Build</a>
             <a className="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
