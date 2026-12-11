@@ -23,8 +23,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: url },
-  openGraph: { title: name, description, url, siteName: 'asasvirtuais', images: [{ url: '/software/guild-rpg.png' }], type: 'article' },
-  twitter: { card: 'summary_large_image', title: name, description, images: ['/software/guild-rpg.png'] },
+  openGraph: { title: name, description, url, siteName: 'asasvirtuais', images: [{ url: '/og/never-broke-architecture.png', width: 1200, height: 630, alt: 'Never Broke Architecture: Guild RPG, a multi-tenant app built with AI in 10 days on asasvirtuais' }], type: 'article' },
+  twitter: { card: 'summary_large_image', title: name, description, images: ['/og/never-broke-architecture.png'] },
 }
 
 const stats = [
@@ -44,7 +44,7 @@ export default async function NeverBrokeArchitecturePage() {
     headline: name,
     description,
     url,
-    image: `${SITE}/software/guild-rpg.png`,
+    image: `${SITE}/og/never-broke-architecture.png`,
     inLanguage: 'en',
     author: { '@type': 'Organization', name: 'Asas Virtuais', url: SITE },
     publisher: { '@type': 'Organization', name: 'Asas Virtuais', url: SITE },
