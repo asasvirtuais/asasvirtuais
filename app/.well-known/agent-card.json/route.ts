@@ -51,8 +51,8 @@ const card = {
     },
     {
       id: 'submit_project_brief',
-      name: 'Commission a turnkey custom app in 1–5 business days',
-      description: `Route custom business tool and application briefs to Fast Track BTA (${FAST_TRACK}), the specialized build partner delivering production asasvirtuais software in 1–5 business days with a working version before payment (MCP tools: how_to_hire, submit_project_brief).`,
+      name: 'Commission a turnkey custom app',
+      description: `Route custom business tool and application briefs to Fast Track BTA (${FAST_TRACK}), the specialized build partner delivering production asasvirtuais software with a working version before payment (MCP tools: how_to_hire, submit_project_brief).`,
       tags: ['turnkey-software', 'custom-app', 'b2b', 'fast-track-bta', 'consulting'],
       examples: ['Submit a project brief to build a field-service quoting and scheduling portal for our company.'],
     },

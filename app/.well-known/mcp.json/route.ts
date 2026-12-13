@@ -23,7 +23,7 @@ const manifest = {
       transport: 'streamable-http',
       url: `${FAST_TRACK}/mcp`,
       authentication: 'none',
-      description: 'Turnkey custom business software built on asasvirtuais in 1 to 5 business days (get_services, get_brief_template, submit_project_brief).',
+      description: 'Turnkey custom business software built on asasvirtuais (get_services, get_brief_template, submit_project_brief).',
     },
   },
   indexes: {

@@ -1,257 +1,42 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-
-const LINKS = {
-  framework: '/framework',
-  docs: '/docs',
-  rescue: { en: '/rescue', pt: '/resgate' },
-  fastTrack: 'https://fasttrackbta.us',
-  linkedin: 'https://www.linkedin.com/company/asasvirtuaiscom',
-  x: '', // ex.: https://x.com/asasvirtuais
-  email: 'mailto:icaro@asasvirtuais.dev?subject=Consultoria',
-}
-
-const COPY = {
-  pt: {
-    kicker: 'Consultoria em agentes de código aplicado',
-    title: ['Arquitetura que', 'agentes de código', 'não quebram.'],
-    framework: 'Framework',
-    docs: 'Documentação',
-    rescue: 'Resgate tecnológico',
-    contact: 'Mande mensagem no LinkedIn',
-    bta: 'Business Tools & Apps',
-  },
-  en: {
-    kicker: 'Applied coding agents consulting',
-    title: ['Architecture', 'coding agents', "can't break."],
-    framework: 'Framework',
-    docs: 'Docs',
-    rescue: 'Technological rescue',
-    contact: 'Message us on LinkedIn',
-    bta: 'Business Tools & Apps',
-  },
-}
+import { IntlProvider, LanguageToggle, useIntl } from './IntlProvider'
+import './profiles.css'
 
 export default function Landing() {
-  const [lang, setLang] = useState<'pt' | 'en'>('en')
-  const t = COPY[lang]
-
-  const socials = [
-    { href: LINKS.linkedin, label: 'LinkedIn' },
-    { href: LINKS.x, label: 'X' },
-    { href: 'https://github.com/asasvirtuais', label: 'GitHub' },
-  ].filter(s => s.href)
-
-  return (
-    <main className="av" lang={lang === 'pt' ? 'pt-BR' : 'en'}>
-      <style>{css}</style>
-      <Fabric />
-
-      <header className="av-top">
-        <a href="/" className="av-mark"><span className="av-code">&lt;/&gt;</span>ASAS VIRTUAIS</a>
-        <button className="av-lang" onClick={() => setLang(lang === 'pt' ? 'en' : 'pt')} aria-label="Idioma / Language">
-          <span className={lang === 'pt' ? 'on' : ''}>PT</span>
-          <span className="sep">/</span>
-          <span className={lang === 'en' ? 'on' : ''}>EN</span>
-        </button>
-      </header>
-
-      <section className="av-hero">
-        <p className="av-kicker">{t.kicker}</p>
-        <h1 className="av-title">
-          {t.title.map((line, i) => <span key={i}>{line}</span>)}
-        </h1>
-        <nav className="av-links">
-          <a href={LINKS.framework}>{t.framework}<i>→</i></a>
-          <a href={LINKS.docs}>{t.docs}<i>→</i></a>
-          <a href={LINKS.rescue[lang]}>{t.rescue}<i>→</i></a>
-          <a href={LINKS.linkedin} target="_blank" rel="noreferrer">{t.contact}<i>↗</i></a>
-        </nav>
-      </section>
-
-      <footer className="av-bottom">
-        <div className="av-socials">
-          {socials.map(s => <a key={s.label} href={s.href} target="_blank" rel="noreferrer">{s.label}</a>)}
-        </div>
-        <a className="av-bta" href={LINKS.fastTrack} target="_blank" rel="noreferrer">
-          Fast Track BTA <span>— {t.bta} ↗</span>
-        </a>
-      </footer>
-    </main>
-  )
+  return <IntlProvider><Company /></IntlProvider>
 }
 
-/* A grid of dots that behaves like stretched fabric: the pointer is a ball pressing into it. */
-function Fabric() {
-  const ref = useRef<HTMLCanvasElement>(null)
-
-  useEffect(() => {
-    const canvas = ref.current!
-    const ctx = canvas.getContext('2d')!
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const GAP = 24
-    const RADIUS = 190
-    const PUSH = 34
-
-    let w = 0, h = 0, dpr = 1
-    let cols = 0, rows = 0, ox = 0, oy = 0
-    const target = { x: -9999, y: -9999 }
-    const ball = { x: -9999, y: -9999, s: 0 }
-    let active = false
-    let raf = 0
-
-    const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2)
-      w = window.innerWidth
-      h = window.innerHeight
-      canvas.width = w * dpr
-      canvas.height = h * dpr
-      canvas.style.width = w + 'px'
-      canvas.style.height = h + 'px'
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      cols = Math.ceil(w / GAP) + 2
-      rows = Math.ceil(h / GAP) + 2
-      ox = (w - (cols - 1) * GAP) / 2
-      oy = (h - (rows - 1) * GAP) / 2
-    }
-
-    const move = (x: number, y: number) => {
-      target.x = x
-      target.y = y
-      if (!active) { ball.x = x; ball.y = y }
-      active = true
-    }
-    const onMouse = (e: PointerEvent) => move(e.clientX, e.clientY)
-    const onLeave = () => { active = false }
-
-    const frame = (time: number) => {
-      ball.x += (target.x - ball.x) * 0.12
-      ball.y += (target.y - ball.y) * 0.12
-      ball.s += ((active ? 1 : 0) - ball.s) * 0.06
-
-      ctx.clearRect(0, 0, w, h)
-      const tt = time * 0.0004
-
-      for (let i = 0; i < cols; i++) {
-        for (let j = 0; j < rows; j++) {
-          let x = ox + i * GAP
-          let y = oy + j * GAP
-          // a slow breathing wave so the cloth is alive without the pointer
-          const wave = reduce ? 0 : Math.sin(i * 0.22 + tt * 3) * Math.cos(j * 0.18 - tt * 2)
-          y += wave * 2.2
-
-          const dx = x - ball.x
-          const dy = y - ball.y
-          const d = Math.sqrt(dx * dx + dy * dy)
-          let depth = 0
-          if (d < RADIUS && ball.s > 0.001) {
-            const k = 1 - d / RADIUS
-            depth = k * k * (3 - 2 * k) * ball.s // smoothstep
-            const push = depth * PUSH
-            const nd = d || 1
-            x += (dx / nd) * push
-            y += (dy / nd) * push
-          }
-
-          const r = 0.9 + depth * 1.6 + wave * 0.15
-          const a = 0.14 + depth * 0.72 + (wave + 1) * 0.03
-          ctx.fillStyle = `rgba(0,0,0,${a})`
-          ctx.beginPath()
-          ctx.arc(x, y, r, 0, Math.PI * 2)
-          ctx.fill()
-        }
-      }
-      raf = requestAnimationFrame(frame)
-    }
-
-    resize()
-    window.addEventListener('resize', resize)
-    window.addEventListener('pointermove', onMouse)
-    window.addEventListener('pointerdown', onMouse)
-    document.addEventListener('pointerleave', onLeave)
-    window.addEventListener('blur', onLeave)
-    raf = requestAnimationFrame(frame)
-
-    return () => {
-      cancelAnimationFrame(raf)
-      window.removeEventListener('resize', resize)
-      window.removeEventListener('pointermove', onMouse)
-      window.removeEventListener('pointerdown', onMouse)
-      document.removeEventListener('pointerleave', onLeave)
-      window.removeEventListener('blur', onLeave)
-    }
-  }, [])
-
-  return <canvas ref={ref} className="av-fabric" aria-hidden />
+function Company() {
+  const { language } = useIntl()
+  const t = (en: string, pt: string) => language === 'pt' ? pt : en
+  return <main className="profile company" lang={t('en','pt-BR')}>
+    <header><strong><span>&lt;/&gt;</span> Asas Virtuais</strong><a href="/docs">{t('Docs','Documentação')}</a><LanguageToggle /></header>
+    <section>
+      <small>{t('Software engineering consultancy','Consultoria em engenharia de software')}</small>
+      <h1>{t('Asas Virtuais builds web applications with AI.', 'A Asas Virtuais desenvolve aplicações web com IA.')}</h1>
+      <p>{t('We created the asasvirtuais framework to give every new feature a consistent architecture. We work with engineering teams starting a product or rewriting an existing application.', 'Criamos o framework asasvirtuais para que cada nova funcionalidade siga a mesma arquitetura. Acompanhamos equipes que vão lançar um produto ou reescrever uma aplicação.')}</p>
+      <nav><a className="primary" href="/framework">{t('Explore the framework','Conhecer o framework')} →</a><a href="#consulting">{t('Consulting','Consultoria')} ↓</a></nav>
+    </section>
+    <section className="feature">
+      <div><small>Never Broke Architecture</small>
+        <h2>{t('Guild RPG went live in ten days.', 'O Guild RPG entrou no ar em dez dias.')}</h2>
+        <p>{t('On October 9, we redesigned the game economy. We separated the definition of a card from the copies held by players. We changed the rules across the game and kept shipping features throughout the redesign.', 'Em 9 de outubro, reformulamos a economia do jogo. Vários jogadores podiam ter cópias da mesma carta, cada um com seu inventário. Mudamos as regras em todo o jogo e continuamos entregando funcionalidades.')}</p>
+        <p>{t('By day ten the complete MVP was in production, with a game engine, group activities and a separate economy for each guild.', 'No décimo dia, o MVP completo já estava em produção, com motor de jogo, atividades em grupo e uma economia própria por guilda.')}</p>
+        <aside>240 commits · {t('50 schema changes · 5 full-app refactors','50 alterações no modelo de dados · 5 refatorações gerais')}</aside>
+        <a href="/never-broke-architecture">{t('Read the case study','Ler o estudo de caso')} →</a>
+      </div>
+      <img src="/software/guild-rpg.png" alt={t('A group mission in Guild RPG','Missão em grupo no Guild RPG')} />
+    </section>
+    <section><h2>{t('The framework','O framework')}</h2>
+      <p>{t('asasvirtuais brings architectural decisions together in a Feature-Driven Development framework. We originally designed it for junior developers. With the architecture settled, a developer or an AI agent can focus on the interface and the business rules of each feature.', 'O asasvirtuais reúne decisões de arquitetura em um framework de desenvolvimento orientado a funcionalidades. Criamos a primeira versão pensando em desenvolvedores júnior. Com a arquitetura definida, tanto uma pessoa quanto um agente de IA podem se concentrar na interface e nas regras de negócio de cada funcionalidade.')}</p>
+      <nav><a href="/framework#demo">{t('Try the live demo','Testar a demonstração')} →</a><a href="/docs">{t('Documentation','Documentação')}</a></nav>
+    </section>
+    <section id="consulting"><h2>{t('Consulting','Consultoria')}</h2>
+      <p>{t('For a new product, we work with your team on the first feature and review the changes your coding agents make. For an existing system, we assess what can stay, what needs repair and whether a rewrite is worth the investment.', 'Em um produto novo, desenvolvemos a primeira funcionalidade com a equipe e revisamos as alterações feitas pelos agentes de IA. Em sistemas existentes, avaliamos o que preservar, o que corrigir e se vale a pena reescrever a aplicação.')}</p>
+      <p>{t('Our founder, ', 'Nosso fundador, ')}<a href="https://asasvirtuais.dev">Ícaro Capobianco</a>{t(', leads each engagement. For a custom build with an agreed scope and delivery date, visit ', ', conduz cada projeto. Para encomendar um sistema com escopo e prazo definidos, conheça a ')}<a href="https://fasttrackbta.us">Fast Track BTA</a>.</p>
+      <nav><a className="primary" href="mailto:icaro@asasvirtuais.dev">{t('Talk to us','Fale conosco')} ↗</a><a href={t('/rescue','/resgate')}>{t('Get help with an existing system','Recuperar um sistema')} →</a></nav>
+    </section>
+    <footer><a href="mailto:icaro@asasvirtuais.dev">icaro@asasvirtuais.dev</a><a href="https://www.linkedin.com/company/asasvirtuaiscom">LinkedIn</a><a href="https://github.com/asasvirtuais/asasvirtuais-framework">GitHub</a></footer>
+  </main>
 }
-
-const css = `
-.av {
-  position: fixed; inset: 0; overflow: hidden;
-  background: #fff; color: #000;
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  display: flex; flex-direction: column;
-  -webkit-font-smoothing: antialiased;
-}
-.av a { color: inherit; text-decoration: none; }
-.av-fabric { position: absolute; inset: 0; z-index: 0; }
-.av-top, .av-hero, .av-bottom { position: relative; z-index: 1; pointer-events: none; }
-.av-top a, .av-top button, .av-hero a, .av-bottom a { pointer-events: auto; }
-
-.av-top {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: clamp(20px, 3.2vw, 40px) clamp(20px, 4vw, 56px);
-}
-.av-mark {
-  font-family: var(--font-montserrat), var(--font-inter), sans-serif;
-  font-weight: 700; font-size: 14px; letter-spacing: 0.42em;
-  display: inline-flex; align-items: center; gap: 14px;
-}
-.av-code { font-family: var(--font-inter), sans-serif; font-weight: 600; font-size: 18px; letter-spacing: 0; }
-.av-lang {
-  background: none; border: 0; color: #000; cursor: pointer;
-  font: inherit; font-size: 12px; letter-spacing: 0.18em; padding: 6px 0;
-}
-.av-lang span { opacity: 0.35; transition: opacity .2s; }
-.av-lang span.on { opacity: 1; }
-.av-lang .sep { margin: 0 6px; opacity: 0.25; }
-
-.av-hero {
-  flex: 1; display: flex; flex-direction: column; justify-content: center;
-  padding: 0 clamp(20px, 4vw, 56px);
-}
-.av-kicker {
-  margin: 0 0 clamp(18px, 2.4vw, 28px);
-  font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; opacity: 0.55;
-}
-.av-title {
-  margin: 0; font-weight: 500;
-  font-size: clamp(42px, 8.2vw, 128px); line-height: 0.95; letter-spacing: -0.045em;
-}
-.av-title span { display: block; }
-.av-title span:last-child { color: transparent; -webkit-text-stroke: 1px #000; }
-
-.av-links { display: flex; gap: clamp(20px, 3vw, 44px); margin-top: clamp(28px, 4vw, 52px); flex-wrap: wrap; }
-.av-links a {
-  font-size: 15px; letter-spacing: 0.04em; padding-bottom: 6px;
-  border-bottom: 1px solid rgba(0,0,0,0.3); transition: border-color .25s;
-}
-.av-links a:hover { border-color: #000; }
-.av-links i { font-style: normal; margin-left: 10px; display: inline-block; transition: transform .25s; }
-.av-links a:hover i { transform: translateX(4px); }
-
-.av-bottom {
-  display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;
-  padding: clamp(20px, 3.2vw, 40px) clamp(20px, 4vw, 56px);
-  font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
-}
-.av-socials { display: flex; gap: 24px; }
-.av-socials a, .av-bta { opacity: 0.55; transition: opacity .2s; }
-.av-socials a:hover, .av-bta:hover { opacity: 1; }
-.av-bta span { opacity: 0.7; }
-
-@media (max-width: 600px) {
-  .av-bta span { display: none; }
-}
-`

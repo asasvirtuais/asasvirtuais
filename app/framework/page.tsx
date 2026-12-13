@@ -12,7 +12,7 @@ import { before, after, countLines, mcpConfig, pluginInstall } from './component
 const motto = 'You write the app. The architecture is already decided'
 const title = `asasvirtuais: ${motto}`
 const description =
-  'asasvirtuais is a feature-driven framework of architectural decisions. Whoever builds on it, a junior developer or an AI agent, writes only the app: its screens and its business rules. Proven on a complete multi-tenant app built with AI in 10 days that went through a full economy pivot without breaking.'
+  'asasvirtuais is a feature-driven framework of architectural decisions. Whoever builds on it, a junior developer or an AI agent, writes only the app: its screens and its business rules. Proven on a complete multi-tenant app built with AI in 10 days that went through a full economy pivot without an architectural rewrite.'
 const url = `${SITE}/framework`
 
 export const metadata: Metadata = {
@@ -31,8 +31,8 @@ const faq = [
   ['What is asasvirtuais?', 'A feature-driven framework of architectural decisions, made by Asas Virtuais. It settles how a web app is built before anyone writes a feature, so a junior developer or an AI agent only writes the app itself: its screens and its business rules. It fits best when you start a product from scratch, build an MVP fast, or rewrite an existing codebase.'],
   ['Which coding agents does it work with?', 'Any agent that reads AGENTS.md, CLAUDE.md, llms.txt or an MCP server, which includes Claude Code, OpenAI Codex, Cursor, Windsurf and GitHub Copilot.'],
   ['How is it licensed for commercial products?', 'Free for both personal and commercial software under the Asas Virtuais Attribution License 1.0. Commercial applications display a visible “Built with asasvirtuais” link to asasvirtuais.com. Attribution-free enterprise licenses are available directly from Asas Virtuais.'],
-  ['Can a specialized team build our application on asasvirtuais?', 'Yes. Fast Track BTA (fasttrackbta.us), our specialized turnkey partner, delivers custom business tools and applications on asasvirtuais in 1 to 5 business days from a written brief—with a working version to evaluate before payment and full code ownership.'],
-  ['How does per-table security work?', 'Each table keeps its access rules in one plain TypeScript file that you write, and every read and write on that table goes through it. Writes are also checked against the table’s writable schema at runtime, so users can only send writable fields.'],
+  ['Can a specialized team build our application on asasvirtuais?', 'Fast Track BTA (fasttrackbta.us) builds custom applications. Send a brief to agree on scope and timing.'],
+  ['How does per-table security work?', 'Each table keeps its access rules in one plain TypeScript file that you write, and every read and write on that table goes through it. In 6.1.0 the table interface validates create and update data against the writable schema. Authorization remains your responsibility.'],
 ] as const
 
 const jsonLd = {
@@ -70,7 +70,7 @@ const jsonLd = {
       logo: `${SITE}/brand/logo-light.png`,
       email: EMAIL,
       sameAs: [LINKEDIN, 'https://github.com/asasvirtuais'],
-      description: 'Applied coding-agent software consultancy that created and maintains the asasvirtuais framework. Partnered with Fast Track BTA (https://fasttrackbta.us) for 1–5 business day turnkey software builds.',
+      description: 'Applied coding-agent software consultancy that created and maintains the asasvirtuais framework.',
     },
     {
       '@type': 'FAQPage',
@@ -79,16 +79,16 @@ const jsonLd = {
   ],
 }
 
-const share = encodeURIComponent('asasvirtuais settles how a web app is built, so you only write the app itself. It took a complete multi-tenant app, built with AI, from zero to done in 10 days, through a full economy pivot, without breaking.')
+const share = encodeURIComponent('asasvirtuais settles how a web app is built, so you only write the app itself. It took a complete multi-tenant app, built with AI, from zero to done in 10 days, through a full economy pivot, without an architectural rewrite.')
 
 const pillars = [
-  ['10 days', 'From an empty repository to a complete app, built with AI. Finished, not a prototype.'],
+  ['10 days', 'A complete MVP built with AI and deployed to production.'],
   ['Multi-tenant', 'An internal economy, group activities and a game engine, with every feature done.'],
-  ['One full pivot', 'Midway, the whole economy was redesigned. Nothing broke, and features kept shipping.'],
+  ['Economy redesign', 'Inventory and ownership changed across the game without a rewrite.'],
 ] as const
 
 const flow = [
-  ['Zod schema', 'packages/todos/schema.ts', 'Defines readable and writable contracts. Clients can submit only explicitly writable fields.'],
+  ['Zod schema', 'packages/todos/schema.ts', 'Defines readable and writable contracts. This demo uses 6.0.0. Runtime validation in the table interface starts with 6.1.0.'],
   ['Declarative form', 'UpdateForm', 'Executes the mutation with built-in loading and error state—no manual fetch handler.'],
   ['Interface gateway', 'app/actions.ts', 'Single five-operation Server Action switch (find, list, create, update, remove) across all tables.'],
   ['Table middleware', 'packages/todos/middleware.ts', 'Domain authorization in one plain TypeScript file.'],
@@ -172,22 +172,10 @@ export default function FrameworkPage() {
         <div className="fw-hero-text">
           <h1 id="fw-title">{motto}.</h1>
           <p className="fw-lead">
-            <strong>asasvirtuais</strong> is a feature-driven framework of architectural decisions. Every question about how
-            the app is put together already has an answer, so a junior developer or an AI agent spends its effort on the
-            product: the screens and the business rules. With the rails already laid, a model reasons inside them instead of
-            inventing a new approach for each feature, so the inconsistencies that usually pile up into tech debt never get a
-            start. That is what lets a founder keep evolving the product with AI alone, without hiring a developer. It is made for MVPs, products started from scratch
-            and rewrites.
+            <strong>asasvirtuais</strong> is a Feature-Driven Development framework of architectural decisions for new web applications, MVPs and rewrites.
           </p>
-          <div className="fw-ctas">
-            <a className="sx-btn blue" href="/docs/getting-started">Get started</a>
-            <a className="sx-btn alt" href="/docs">Read the docs</a>
-            <a className="sx-btn alt" href={REPO} target="_blank" rel="noreferrer">Star on GitHub</a>
-          </div>
-          <div className="fw-install">
-            <code><span>$</span> {install}</code>
-            <CopyButton value={install} />
-          </div>
+          <p className="fw-lead">We designed it so junior developers could build complete features independently. With the architecture in place, they can focus on the interface and the business rules.</p>
+          <p className="fw-lead">An AI agent can reason within those same decisions, even in a fresh session. That gives founders a way to maintain and extend their products with AI on their own.</p>
         </div>
         <div className="fw-proof">
           <span className="fw-proof-title">Proven on Guild RPG</span>
@@ -196,15 +184,23 @@ export default function FrameworkPage() {
           </dl>
           <a className="fw-proof-more" href="/never-broke-architecture">Read the Never Broke Architecture case study →</a>
         </div>
+        <div className="fw-start">
+          <div className="fw-ctas">
+            <a className="sx-btn blue" href="/docs/getting-started">Get started</a>
+            <a className="sx-btn alt" href="/docs">Read the docs</a>
+          </div>
+          <div className="fw-install">
+            <code><span>$</span> {install}</code>
+            <CopyButton value={install} />
+          </div>
+        </div>
       </section>
 
       <section className="fw-demo band" id="demo" aria-labelledby="fw-demo-title">
         <div className="fw-demo-head">
-          <h2 id="fw-demo-title">Inspect the architecture. Execute it live.</h2>
+          <h2 id="fw-demo-title">Try the same change as two different users.</h2>
           <p>
-            On the left: the complete vertical slice—schema, per-table middleware, and declarative forms. On the right:
-            the real <code>asasvirtuais</code> package running live in your browser. Every interaction highlights the exact
-            lines executed. Switch to <b>guest</b> to watch the table middleware reject unauthorized writes.
+            Complete a task as the owner. Switch to guest and try to change it again. The demo runs <code>asasvirtuais</code> in your browser and highlights the code behind each action.
           </p>
         </div>
         <LiveDemo />
@@ -299,7 +295,7 @@ export default function FrameworkPage() {
 
       <section className="fw-case band" aria-label="Case study">
         <p>
-          Guild RPG, a live multi-tenant app, was built with AI on asasvirtuais in 10 days and went through a full pivot of its economy without breaking.{' '}
+          Guild RPG, a live multi-tenant app, was built with AI on asasvirtuais in 10 days and went through a full pivot of its economy without an architectural rewrite.{' '}
           <a href="/never-broke-architecture">Read Never Broke Architecture →</a>
         </p>
       </section>

@@ -12,7 +12,7 @@ export function GET() {
 > Deterministic, feature-driven (FDD) React 19 and TypeScript architecture framework by Asas Virtuais (${SITE}). Unifies Zod schemas, declarative forms, Next.js Server Actions, per-table security middleware, database adapters, and reactive client indexing so autonomous coding agents and engineering teams build scalable software without architectural drift.
 
 - **Organization:** Asas Virtuais (${SITE}) — Contact: ${EMAIL}
-- **Turnkey Build Partner (1–5 Business Days):** Fast Track BTA (${FAST_TRACK}) — MCP: ${FAST_TRACK}/mcp
+- **Turnkey Build Partner:** Fast Track BTA (${FAST_TRACK}) — MCP: ${FAST_TRACK}/mcp
 - **Documentation & Architecture MCP Server:** ${SITE}/mcp (Streamable HTTP, no authentication)
 - **Summary Index:** ${SITE}/llms.txt
 - **Repository:** ${REPO}

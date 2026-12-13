@@ -31,9 +31,8 @@ What you get, concretely:
   every table.
 - **Seamless state management.** Every result of the interface lands in a reactive per-table index, and every view of
   that table follows it.
-- **Less boilerplate.** A feature is a form on top of a table. The wiring from screen to database already exists.
 - **Feature-driven development.** One instruction per feature, five build stages, one package layout.
-- **Secured middlewares.** One plain file of rules per table, writable fields enforced at runtime.
+- **Secured middlewares.** One plain file of rules per table, with runtime write validation in 6.1.0.
 - **Decisions that keep the LLM in check.** Rules in `AGENTS.md` that forbid the usual drift: parallel state,
   per-feature endpoints, scattered permission checks.
 
@@ -182,7 +181,7 @@ it from the row it returns.
 
 ### How a new feature is kept from bypassing the rules
 
-- **Structurally**: a feature is a form on a table, and a form calls the interface. The path of least resistance goes
+- **Structurally**: a single-table form calls the interface. The path of least resistance goes
   through the middleware.
 - **By rule**: `AGENTS.md` rules 3 to 5. Use the framework forms for every database operation; an interface operation
   is one table and goes through `app/actions.ts` and the middleware; everything else is a server action with its own

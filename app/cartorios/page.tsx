@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
 import { CartoriosPage } from './cartorios-page'
 
-const title = 'Sites e portais para cartórios, acessíveis e em conformidade — Asas Virtuais'
-const description =
-  'Modernizamos o digital de cartórios de Notas, Registro de Imóveis, Registro Civil, Protesto e Títulos e Documentos: acessibilidade, LGPD, transparência e atendimento claro ao cidadão. Veja uma demonstração funcional.'
+const title = 'Demonstração · Portal de cartório — Asas Virtuais'
+const description = 'Experimente a consulta de documentos, os controles de acessibilidade e a simulação de atendimento de um cartório fictício.'
 
 export const metadata: Metadata = {
   title,

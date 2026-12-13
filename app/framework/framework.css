@@ -265,3 +265,8 @@
 
 /* Long lines wrap instead of scrolling sideways: setup commands, MCP config, middleware. */
 .fw-snippet pre, .fw-secure .fw-code { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (min-width: 1001px) {
+  .fw-hero { row-gap: 0 }
+  .fw-proof { grid-area: 1 / 2 / 3 / 3; align-self: center }
+}

@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
 import { IndustriaPage } from './industria-page'
 
-const title = 'Portais e configuradores para indústria e maquinário — Asas Virtuais'
-const description =
-  'Fabricantes, importadores e locadoras de equipamentos pesados: transformamos fichas técnicas complexas em portais e configuradores que o comprador entende e que já saem com a cotação montada. Veja a demonstração.'
+const title = 'Demonstração · Configurador industrial — Asas Virtuais'
+const description = 'Configure uma cortadora a laser fictícia e acompanhe a ficha técnica e a cotação.'
 
 export const metadata: Metadata = {
   title,

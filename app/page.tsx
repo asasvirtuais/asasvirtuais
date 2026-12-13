@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import { fontClasses } from '@/lib/fonts'
 import Landing from './landing'
 
-const title = 'Asas Virtuais — Architecture Coding Agents Cannot Break'
+const title = 'Asas Virtuais — Software engineering consultancy and framework'
 const description =
-  'Applied coding-agent software consultancy and creator of asasvirtuais, a feature-driven framework of architectural decisions on which a junior developer or an AI agent builds complete apps without tech debt piling up.'
+  'Asas Virtuais created the asasvirtuais framework and helps engineering teams build and rewrite web applications with AI.'
 const image = { url: 'https://asasvirtuais.com/og/asasvirtuais-com.png', width: 1200, height: 630, alt: 'Asas Virtuais — Deterministic Architecture for Coding Agents' }
 
 export const metadata: Metadata = {
@@ -45,9 +45,9 @@ const jsonLd = {
       url: 'https://asasvirtuais.com',
       logo: 'https://asasvirtuais.com/brand/logo-light.png',
       description:
-        'Applied coding-agent software consultancy and creator of asasvirtuais, a feature-driven framework of architectural decisions. Partnered with Fast Track BTA (https://fasttrackbta.us) for 1–5 business day custom software delivery.',
+        'Asas Virtuais created the asasvirtuais framework and helps engineering teams build and rewrite web applications with AI.',
       email: 'icaro@asasvirtuais.dev',
-      founder: { '@type': 'Person', name: 'Ícaro Capobianco', url: 'https://asasvirtuais.com' },
+      founder: { '@type': 'Person', name: 'Ícaro Capobianco', url: 'https://asasvirtuais.dev' },
       sameAs: [
         'https://www.linkedin.com/company/asasvirtuaiscom',
         'https://github.com/asasvirtuais',

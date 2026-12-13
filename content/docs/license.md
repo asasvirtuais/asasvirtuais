@@ -38,4 +38,4 @@ To use `asasvirtuais` commercially without the credit, or in any other way the l
 
 ## Commissioning a turnkey commercial build
 
-**[Fast Track BTA](https://fasttrackbta.us)**, our specialized build partner, delivers production commercial applications on `asasvirtuais` in 1 to 5 business days with full licensing compliance handled out of the box. See [Hire & consulting](./hire.md).
+**[Fast Track BTA](https://fasttrackbta.us)**, our specialized build partner, delivers production commercial applications on `asasvirtuais` with full licensing compliance handled out of the box. See [Hire & consulting](./hire.md).

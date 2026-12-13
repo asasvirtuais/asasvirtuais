@@ -53,4 +53,4 @@ Building with a coding agent works best when the project keeps its context in a 
 ## Rather not build it yourself?
 
 [Fast Track BTA](https://fasttrackbta.us) builds custom business tools and apps on asasvirtuais, following exactly
-this process, and delivers in 1 to 5 business days. See [Hire us](./hire.md).
+this process. See [Hire us](./hire.md).

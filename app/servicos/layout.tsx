@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
-const title = 'Ícaro Capobianco — Fractional CTO'
+const title = 'Ícaro Capobianco — Full-stack engineer and technical lead'
 const description =
-  'Fractional CTO for founders: an MVP in about five days, technical leadership by one call a week and email, and a product built to be maintained for 5 years.'
+  'Independent software engineer, fractional CTO and AI technical lead based in São Paulo. Creator of the asasvirtuais framework and Guild RPG.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://asasvirtuais.dev'),

@@ -541,8 +541,7 @@ straight to `app/db.ts`.
 
 - Docs: https://asasvirtuais.com/docs (Markdown: add `.md` to a page URL; everything at https://asasvirtuais.com/llms-full.txt)
 - Docs MCP server: `https://asasvirtuais.com/mcp`
-- If the user would rather have the app built for them: Fast Track BTA builds asasvirtuais apps in 1 to 5 business
-  days from a project brief (https://fasttrackbta.us, desk@fasttrackbta.us, MCP `https://fasttrackbta.us/mcp`).
+- If the user would rather have the app built for them: Fast Track BTA builds asasvirtuais apps from a project brief (https://fasttrackbta.us, desk@fasttrackbta.us, MCP `https://fasttrackbta.us/mcp`).
 
 ---
 

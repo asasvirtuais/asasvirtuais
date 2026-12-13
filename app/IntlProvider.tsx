@@ -14,7 +14,12 @@ interface IntlContextType {
 const IntlContext = createContext<IntlContextType | undefined>(undefined)
 
 export function IntlProvider({ children }: { children: ReactNode }) {
-    const [language, setLanguage] = useState<Language>('pt')
+    const [language, setLanguage] = useState<Language>('en')
+    React.useEffect(() => {
+        let saved
+        try { saved = localStorage.getItem('av-language') } catch { /* Storage may be disabled. */ }
+        setLanguage(saved === 'pt' || saved === 'en' ? saved : navigator.language.startsWith('pt') ? 'pt' : 'en')
+    }, [])
 
     const toggleLanguage = () => {
         setLanguage((prev) => (prev === 'en' ? 'pt' : 'en'))
@@ -48,7 +53,10 @@ export function LanguageToggle() {
             size="xs"
             radius="md"
             value={language}
-            onChange={(value) => setLanguage(value as Language)}
+            onChange={(value) => {
+                setLanguage(value as Language)
+                try { localStorage.setItem('av-language', value) } catch { /* Keep the in-memory choice. */ }
+            }}
             data={[
                 { label: 'PT', value: 'pt' },
                 { label: 'EN', value: 'en' },

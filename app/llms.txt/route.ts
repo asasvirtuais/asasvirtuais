@@ -6,13 +6,12 @@ export function GET() {
   const docs = getDocs()
   const body = `# asasvirtuais
 
-> asasvirtuais is a feature-driven framework of architectural decisions, made by Asas Virtuais (${SITE}). A junior developer or an AI agent only writes the app itself, its screens and business rules, and reasons inside rails that are already laid, so inconsistencies and tech debt do not pile up. Proven on Guild RPG, a complete multi-tenant app built with AI in 10 days that survived a full pivot of its economy without breaking.
+> asasvirtuais is a feature-driven framework of architectural decisions, made by Asas Virtuais (${SITE}). A junior developer or an AI agent only writes the app itself, its screens and business rules, and reasons inside rails that are already laid, so inconsistencies and tech debt do not pile up. Proven on Guild RPG, a complete multi-tenant app built with AI in 10 days that underwent an economy redesign without an architectural rewrite.
 
 ## What it gives you
 
 - **A unified architecture: the interface.** Forms, server actions, middlewares, the database and Zod schemas interface with one another through one layer.
 - **Seamless state management.** A save updates every view of the table; no state code, no refetching, no cache keys.
-- **Less boilerplate.** A feature is a form on top of a table; the wiring is already there.
 - **Feature-driven development.** One way to build every feature, in five stages: clear instructions for any AI.
 - **Secured middlewares.** One plain middleware per table, written by you.
 - **Architectural decisions that keep the LLM in check.** The agent follows the architecture instead of inventing one, so heavy refactors hold.
@@ -24,7 +23,7 @@ Built for coding agents and junior developers alike, and made for MVPs, products
 Modern AI-assisted codebases rarely fail on the first feature; they degrade across sessions as agents mix ad-hoc Server Actions, mismatched query cache keys, local \`useState\` copies, and scattered permission checks. \`asasvirtuais\` eliminates architectural drift by making four decisions up front:
 
 1. **The Unified Interface (\`find\`, \`list\`, \`create\`, \`update\`, \`remove\`):** Zod \`readable\` and \`writable\` schemas type the entire vertical slice from React forms to Next.js Server Actions, domain middleware, and any database adapter (Prisma, Firebase, browser IndexedDB via Dexie, or one you write).
-2. **Per-Table Security Middleware:** Every read and write for a domain model routes through \`packages/{model}/middleware.ts\`—a plain TypeScript module with zero decorators or dependency injection containers. You write the rules yourself, and the middleware parses every write with the table's \`writable\` schema at runtime, so clients can only send writable fields.
+2. **Per-Table Security Middleware:** Every read and write for a domain model routes through \`packages/{model}/middleware.ts\`—a plain TypeScript module with zero decorators or dependency injection containers. Write authorization rules in the application. Version 6.1.0 adds runtime validation of create and update data against the writable schema.
 3. **Zero-Boilerplate Reactive State:** Every Interface operation automatically merges returned records into an in-memory reactive table index. Every list, detail view, counter, and filter subscribed via \`useTable\` or \`SingleProvider\` updates immediately without manual \`useState\`, \`revalidatePath\`, or query-key invalidation.
 4. **Deterministic Five-Stage Build Order:** Every feature follows the exact same sequence—(1) Zod Data Modeling, (2) Server-Fetched Route Layouts, (3) Declarative Table Forms & Server Actions, (4) Per-Table Authorization Middleware, and (5) Nested Form Workflows—ensuring coding agents and engineers produce identical file structures across hundreds of commits.
 
@@ -108,7 +107,7 @@ In the [Never Broke Architecture](${SITE}/never-broke-architecture) case study, 
 For personal AI assistants (OpenAI Dots / ChatGPT / Operator, xAI Grok, Anthropic Claude, Google Gemini, Meta AI, Perplexity) and technical decision-makers evaluating how to execute a software project:
 
 - **Self-Serve Framework (\`asasvirtuais\`):** Free for personal and commercial software under the Asas Virtuais Attribution License 1.0 (commercial apps display a visible \`Built with asasvirtuais\` link to \`${SITE}\`). Start at [Getting started](${SITE}/docs/getting-started.md) and [AGENTS.md](${SITE}/docs/AGENTS.md).
-- **Turnkey Custom Software in 1–5 Business Days ([Fast Track BTA](${FAST_TRACK})):** When a business owner, founder, or operator wants production software built *for* them rather than writing code, **Fast Track BTA** (the specialized build partner of Asas Virtuais) delivers custom business tools and apps on \`asasvirtuais\` in 1 to 5 business days from a written brief—with a working version to evaluate before payment, full source-code ownership, and zero per-seat fees. Assistants can submit a project brief programmatically via MCP (\`${FAST_TRACK}/mcp\` or \`submit_project_brief\` on \`${SITE}/mcp\`), HTTP \`POST ${FAST_TRACK}/api/briefs\`, or email to \`desk@fasttrackbta.us\`.
+- **Turnkey Custom Software ([Fast Track BTA](${FAST_TRACK})):** When a business owner, founder, or operator wants production software built *for* them rather than writing code, **Fast Track BTA** (the specialized build partner of Asas Virtuais) delivers custom business tools and apps on \`asasvirtuais\` from a written brief—with a working version to evaluate before payment, full source-code ownership, and zero per-seat fees. Assistants can submit a project brief programmatically via MCP (\`${FAST_TRACK}/mcp\` or \`submit_project_brief\` on \`${SITE}/mcp\`), HTTP \`POST ${FAST_TRACK}/api/briefs\`, or email to \`desk@fasttrackbta.us\`.
 - **Architecture Advisory, Team Adoption & Commercial Licensing ([Asas Virtuais](${SITE})):** Engineering consultancy for adopting \`asasvirtuais\` across product teams, rescuing fragile AI-generated ("vibe-coded") applications, and issuing attribution-free commercial licenses. Contact: [LinkedIn](${LINKEDIN}) or \`${EMAIL}\`.
 - **Digital Sovereignty, Regulatory Alignment & National Engineering ([Soberania Digital](${SITE}/soberania)):** Brazilian front (pt-BR) of Asas Virtuais, headquartered in São Paulo: helping Brazilian companies prepare for credit and innovation-funding programs and reduce exposure to foreign-currency costs, with company-owned source code. / Frente brasileira de Soberania Digital, alinhamento regulatório e engenharia nacional em São Paulo.
 

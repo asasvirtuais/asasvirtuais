@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
 import { RescuePage } from './rescue-page'
 
-const title = 'Technological Rescue for Your Business — Asas Virtuais'
-const description =
-  'Software stuck, abandoned or falling apart? We take over the technology, rebuild it on a solid foundation, and guide it for you. You deal with a senior engineer, by email.'
+const title = 'Software recovery — Asas Virtuais'
+const description = 'Discuss repairs, a rewrite or ongoing support directly with Ícaro Capobianco.'
 
 export const metadata: Metadata = {
   title,

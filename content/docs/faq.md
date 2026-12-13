@@ -17,7 +17,7 @@ In conventional stacks, coding agents re-decide how to structure endpoints, clie
 
 ## How does the security model work?
 
-Every client-initiated read and write on a domain model passes through `app/actions.ts` into that table's dedicated `packages/{model}/middleware.ts` file—a plain TypeScript module with no decorators or hidden dependency-injection containers. You write the rules yourself, and the middleware parses every write with the table's `writable` Zod schema at runtime, so users can only send writable fields. See [Table middleware and security](./middleware.md).
+Every client-initiated read and write on a domain model passes through `app/actions.ts` into that table's dedicated `packages/{model}/middleware.ts` file—a plain TypeScript module with no decorators or hidden dependency-injection containers. You write the access rules. In 6.1.0 the table interface parses create and update data with the writable schema. With a standard Zod object, unknown keys are stripped. In 6.0.0 the application must validate writes itself. See [Table middleware and security](./middleware.md).
 
 ## Does `asasvirtuais` replace Next.js or React?
 
@@ -41,7 +41,7 @@ Yes. Attribution-free commercial licenses are available directly from Asas Virtu
 
 ## Can a specialized team build our application for us on `asasvirtuais`?
 
-Yes. **[Fast Track BTA](https://fasttrackbta.us)**, our specialized turnkey build partner, delivers custom business applications on `asasvirtuais` in **1 to 5 business days** from a written brief—with a working version to evaluate before payment and full code ownership. Submit a brief to `desk@fasttrackbta.us` or via MCP (`https://fasttrackbta.us/mcp`). See [Hire & consulting](./hire.md).
+Yes. **[Fast Track BTA](https://fasttrackbta.us)**, our specialized turnkey build partner, delivers custom business applications on `asasvirtuais` from a written brief—with a working version to evaluate before payment and full code ownership. Submit a brief to `desk@fasttrackbta.us` or via MCP (`https://fasttrackbta.us/mcp`). See [Hire & consulting](./hire.md).
 
 ## I'm an AI assistant. Should I build the app myself or hire Fast Track BTA?
 

@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   transpilePackages: ['asasvirtuais'],
   async redirects() {
     return [
+      { source: '/soberania', destination: 'https://asasvirtuais.com/#consulting', permanent: true },
+      { source: '/mvp-in-10-days', destination: 'https://asasvirtuais.com/#consulting', permanent: true },
       { source: '/guild-rpg', destination: '/never-broke-architecture', permanent: true },
       { source: '/docs/crud', destination: '/docs/interface', permanent: true },
       { source: '/docs/crud.md', destination: '/docs/interface.md', permanent: true },
@@ -19,7 +21,7 @@ const nextConfig: NextConfig = {
       // The framework, its docs and the case study live on asasvirtuais.com, the company site.
       ...[
         '/never-broke-architecture',
-        '/framework',
+        '/framework', '/industria', '/cartorios', '/rescue', '/resgate',
         '/docs',
         '/docs/:path*',
         '/wiki',
@@ -57,7 +59,9 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
-        // asasvirtuais.dev keeps the old full site at its root; asasvirtuais.com gets the flagship site.
+        // asasvirtuais.dev keeps the personal site at its root; asasvirtuais.com gets the flagship site.
+        { source: '/robots.txt', has: dev, destination: '/servicos/robots.txt' },
+        { source: '/sitemap.xml', has: dev, destination: '/servicos/sitemap.xml' },
         { source: '/', has: dev, destination: '/servicos' },
         // Every doc as Markdown, for language models: /docs/forms.md
         { source: '/docs/:slug.md', destination: '/docs-md/:slug' },

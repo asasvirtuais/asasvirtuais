@@ -33,11 +33,11 @@ const stats = [
   ['48', 'authorization changes', 'each rule found and changed in the one place it lives'],
   ['19', 'tables', 'an internal economy, group activities and a game engine'],
   ['240', 'commits', 'the last feature built the same way as the first'],
-  ['0', 'times it broke', 'no rewrite, no second way of doing things'],
+  ['10', 'days', 'from the first commit to the complete MVP'],
 ] as const
 
 export default async function NeverBrokeArchitecturePage() {
-  const markdown = await readFile(path.join(process.cwd(), 'content/guild-rpg-case-study.md'), 'utf8')
+  const [markdown, examples] = (await readFile(path.join(process.cwd(), 'content/guild-rpg-case-study.md'), 'utf8')).split('<!-- examples -->')
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -46,7 +46,7 @@ export default async function NeverBrokeArchitecturePage() {
     url,
     image: `${SITE}/og/never-broke-architecture.png`,
     inLanguage: 'en',
-    author: { '@type': 'Organization', name: 'Asas Virtuais', url: SITE },
+    author: { '@type': 'Person', name: 'Ícaro Capobianco', url: 'https://asasvirtuais.dev' },
     publisher: { '@type': 'Organization', name: 'Asas Virtuais', url: SITE },
     about: [
       { '@type': 'SoftwareSourceCode', name: 'asasvirtuais', codeRepository: REPO, url: `${SITE}/framework` },
@@ -64,9 +64,8 @@ export default async function NeverBrokeArchitecturePage() {
             <p className="nb-kicker">Case study · asasvirtuais</p>
             <h1 id="nb-title">{name}.</h1>
             <p className="nb-lead">
-              Guild RPG is a live, multi-tenant AI SaaS built with AI on the asasvirtuais framework, complete in 10 days. In 240
-              commits it went through 50 schema changes, 48 authorization changes and 5 full-app refactors. Every
-              feature was still built the same way as the first one.
+              I built Guild RPG with AI in ten days. Each guild has its own economy, group activities and a game engine.
+              During the build I redesigned how players acquire and own items. The architecture I started with was still in place when the complete MVP went live.
             </p>
             <div className="nb-ctas">
               <a className="sx-btn" href="/framework">See the framework</a>
@@ -82,7 +81,7 @@ export default async function NeverBrokeArchitecturePage() {
         <section className="nb-stats" aria-label="Results">
           <dl>
             {stats.map(([n, label, note]) => (
-              <div key={label} className={n === '0' ? 'zero' : undefined}>
+              <div key={label}>
                 <dt>{label}</dt>
                 <dd><strong>{n}</strong><span>{note}</span></dd>
               </div>
@@ -94,6 +93,10 @@ export default async function NeverBrokeArchitecturePage() {
           <Toc items={headings(markdown)} />
           <article className="nb-article">
             <Markdown>{markdown}</Markdown>
+            <details className="nb-examples">
+              <summary>Explore ten implementation examples</summary>
+              <Markdown>{examples}</Markdown>
+            </details>
           </article>
         </div>
 
@@ -104,10 +107,7 @@ export default async function NeverBrokeArchitecturePage() {
           </div>
           <div>
             <p>
-              asasvirtuais is a feature-driven framework of architectural decisions. How the app is put together was settled
-              before the first feature, so the AI building Guild RPG only had to reason about the product itself, inside
-              rails that were already laid. That is why a full redesign of the economy, halfway through, was a change of
-              rules and not a rewrite.
+              I designed asasvirtuais for junior developers building one feature at a time. Guild RPG gave me a way to test those same architectural decisions with AI, across independent sessions and a substantial change in the product.
             </p>
             <div className="nb-links">
               <a href="/framework">Framework overview</a>

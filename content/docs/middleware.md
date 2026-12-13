@@ -57,7 +57,7 @@ export const remove = action(async (props: RemoveProps) => middleware(props.tabl
 - **One secured door per domain.** Every read and write of a table goes through its middleware. There is no second
   path to the data from the client.
 - **Your rules, your code.** The framework adds no rules of its own: what a middleware allows is what you write in it.
-- **Writable schemas, enforced at runtime.** A middleware made with `asasvirtuaisInterface(schema, …)` parses `data`
+- **Runtime validation in version 6.1.0.** A middleware made with `asasvirtuaisInterface(schema, …)` parses `data`
   with the table's `writable` schema before `create` and `update` run. Fields outside it are dropped, and data that
   breaks it is refused with `Invalid data`. On `update` only the fields sent are checked and kept, so defaults never
   overwrite stored values. Server-set fields (owner, tenant, timestamps) are added inside the middleware, after the parse.
