@@ -1,34 +1,16 @@
-## Inside a guild
+## How development went
 
-In Guild RPG, players create characters and take turns in missions run by an AI game master. Between missions they can earn currency, order items from the guild store and craft new ones. Each guild sets its own permissions and manages its own stock.
+Development stayed flat and predictable from the first commit to the 240th.
 
-I started with the asasvirtuais framework. The architectural decisions behind a store purchase also applied to a character approval or a change of role. I could spend my time deciding who could approve a character and what a player could buy.
+- **Exhaustion-free velocity.** Features went in one after another, each wired the exact same way as the one before it. Because new features never introduced competing patterns, the 240th commit was as straightforward to deliver as the first.
+- **Zero architectural guesswork.** The framework already decides how data is fetched, how forms mutate the server, how client state updates, and where authorization lives. The only decisions left during development were about the product itself: what it does and what each screen shows.
+- **Stateless consistency.** Every coding agent session started with a fresh context window and zero memory of the previous session. Guided only by the framework's conventions and a single `AGENTS.md` file, every session placed code in the exact same places.
+- **Obvious debugging.** Bugs were rare, and when one appeared, its location was deterministic: a table's access rules live in its middleware, its data shape in its schema, and its mutations in its forms. There was never a need to grep across the codebase to find where a state bug or permission leak originated.
+- **Painless structural pivots.** When the rules of the framework itself were refined mid-project—moving to one folder per component, isolating permissions into per-table middleware, or shifting all initial data fetching to the server—the agent applied the new rule across the entire 19-table codebase in a day or less while features kept shipping.
 
-## Changing the economy
+## Ten things that never happened
 
-On October 9, I split the store model into cards and copies. A card describes an item the store offers. A copy records ownership. That distinction matters when two players buy the same card and one of them later uses it for crafting.
-
-I then changed the inventory to support quantities and shared stock. Existing references had to be migrated along with the data. The store, inventory and ordering flows all depended on those decisions.
-
-## Five application-wide refactors
-
-Each change took a day or less. Feature development continued throughout.
-
-- **Oct 2 — Component-directory refactor:** The entire UI layer was reorganized into one directory per component with colocated server actions.
-- **Oct 4 — Per-table middleware isolation:** Authorization rules across the entire application were extracted and unified into isolated `middleware.ts` files per table across seven sequential commits in a single day.
-- **Oct 7 — Server-first data hydration:** Every page across the app was switched to fetch rows in Server Components and hydrate client table providers via `asAbove`.
-- **Oct 9 — Economy table split:** The store's core tables were renamed and split mid-flight—turning SKUs into cards and owned items into copies across the whole economy.
-- **Oct 9 — Inventory quantity migration:** Owned items were converted into stackable quantities with guild-wide shared stock, including a data migration remapping every existing reference.
-
-## Working across AI sessions
-
-Each session began without the previous conversation. The agent could use the framework conventions and the project’s AGENTS.md to reason about where a new rule belonged. When I changed a convention, I applied it across the application, including features already in use.
-
-## What held up
-
-There were bugs. What held up across 240 commits was the architecture. I could change the game economy, migrate existing records and keep building on the same foundation. The ten days describe this particular MVP and its scope.
-
-<!-- examples -->
+In a standard codebase, weeks of rapid feature delivery usually produce diverging patterns: ad-hoc endpoints, duplicated `useState` hooks, scattered permission checks, and stale caches. Because the architecture came solved at the framework level, these ten failure modes never appeared in the codebase.
 
 ### 1. No manual state management written on every screen
 
@@ -358,3 +340,31 @@ There is no separate approvals table.
 | Card order  | card `requested`      | `offered` to the player     |
 | Sheet edit  | revision `pending`    | the sheet is replaced       |
 ````
+
+## Five full-app refactors, each done in a day or less
+
+An architecture proves its resilience when the structure or domain model changes mid-flight. Each of these codebase-wide changes was completed in a day or less while feature delivery continued uninterrupted:
+
+- **Oct 2 — Component-directory refactor:** The entire UI layer was reorganized into one directory per component with colocated server actions.
+- **Oct 4 — Per-table middleware isolation:** Authorization rules across the entire application were extracted and unified into isolated `middleware.ts` files per table across seven sequential commits in a single day.
+- **Oct 7 — Server-first data hydration:** Every page across the app was switched to fetch rows in Server Components and hydrate client table providers via `asAbove`.
+- **Oct 9 — Economy table split:** The store's core tables were renamed and split mid-flight—turning SKUs into cards and owned items into copies across the whole economy.
+- **Oct 9 — Inventory quantity migration:** Owned items were converted into stackable quantities with guild-wide shared stock, including a data migration remapping every existing reference.
+
+## The production app: Guild RPG
+
+The test application built on asasvirtuais is Guild RPG, a multiplayer play-by-post role-playing platform with an in-game economy, multi-tenant permissions, approval workflows, and AI orchestration throughout:
+
+- **Multi-tenant guilds:** Five role tiers, per-guild configurable permissions, member approval queues, and invite/claim links that work while signed out.
+- **AI-drafted characters:** Character sheets and portraits generated from plain-text descriptions, complete with revision approval flows.
+- **A card economy:** A guild store with shared stock, batch orders, crafting, training, custom card requests, player wallets, and transaction logs.
+- **Autonomous AI missions:** An AI game master that sets scenes, resolves multi-player turns, illustrates moments, and compiles the guild's canon history.
+- **Player model routing:** Per-user selection of text models, image generation models, and visual art styles.
+- **Platform features:** Web push notifications, an automated What's New feed, and interactive self-playing demos on the landing page.
+
+Delivery timeline across 14 phases:
+
+- **Oct 1 (Phases 1–6):** Core data model, onboarding, multi-tenant guilds, turn-based AI game master sessions, council review workflows, and public guild histories.
+- **Oct 3 (Phases 7–10.2):** Server-autonomous AI sessions, store and background activities, per-tenant onboarding presets, player marketplace with batch orders, multi-step creation flows, and audit logs.
+- **Oct 4–6 (Phases 10.3–10.4):** Full refactoring of authorization into per-table middleware and owner-configurable role permissions per guild.
+- **Oct 9–11 (Phases 11–11.2):** Inventory quantity and shared stock migration, custom item review queues, and web push notifications.

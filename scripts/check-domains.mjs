@@ -36,7 +36,7 @@ try {
   for (const domain of [dev, 'www.' + dev]) {
     await check(domain, study, 'https://' + com + study)
   }
-  await check(com, study, /Changing the economy/)
+  await check(com, study, /Ten things that never happened/)
   await check(dev, '/robots.txt', /asasvirtuais\.dev\/sitemap\.xml/)
   const personal = await check(dev, '/sitemap.xml', /asasvirtuais\.dev/)
   assert.doesNotMatch(personal, /asasvirtuais\.com/)

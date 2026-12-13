@@ -17,13 +17,15 @@ const description =
   'Guild RPG, a live multi-tenant AI SaaS, was built on asasvirtuais across 240 commits, 50 schema changes, 48 authorization changes and 5 full-app refactors. The architecture never broke.'
 const url = `${SITE}/never-broke-architecture`
 const APP = 'https://guildrpg.vercel.app'
+const ORIGINAL_ARTICLE = 'https://github.com/asasvirtuais/asasvirtuais/blob/ff6148eb6c4ec3660c4c2f8e65b51a1ab35fa7ea/content/guild-rpg-case-study.md'
+const ORIGINAL_CONTEXT = 'https://github.com/asasvirtuais/asasvirtuais/blob/ff6148eb6c4ec3660c4c2f8e65b51a1ab35fa7ea/app/guild-rpg/case-study.tsx'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title,
   description,
   alternates: { canonical: url },
-  openGraph: { title: name, description, url, siteName: 'asasvirtuais', images: [{ url: '/og/never-broke-architecture.png', width: 1200, height: 630, alt: 'Never Broke Architecture: Guild RPG, a multi-tenant app built with AI in 10 days on asasvirtuais' }], type: 'article' },
+  openGraph: { title: name, description, url, siteName: 'asasvirtuais', images: [{ url: '/og/never-broke-architecture.png', width: 1200, height: 630, alt: 'Never Broke Architecture: Guild RPG, a multi-tenant app built with AI in about ten working days on asasvirtuais' }], type: 'article' },
   twitter: { card: 'summary_large_image', title: name, description, images: ['/og/never-broke-architecture.png'] },
 }
 
@@ -33,11 +35,11 @@ const stats = [
   ['48', 'authorization changes', 'each rule found and changed in the one place it lives'],
   ['19', 'tables', 'an internal economy, group activities and a game engine'],
   ['240', 'commits', 'the last feature built the same way as the first'],
-  ['10', 'days', 'from the first commit to the complete MVP'],
+  ['~10', 'working days', 'October 1–12, 2026'],
 ] as const
 
 export default async function NeverBrokeArchitecturePage() {
-  const [markdown, examples] = (await readFile(path.join(process.cwd(), 'content/guild-rpg-case-study.md'), 'utf8')).split('<!-- examples -->')
+  const markdown = await readFile(path.join(process.cwd(), 'content/guild-rpg-case-study.md'), 'utf8')
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -64,7 +66,7 @@ export default async function NeverBrokeArchitecturePage() {
             <p className="nb-kicker">Case study · asasvirtuais</p>
             <h1 id="nb-title">{name}.</h1>
             <p className="nb-lead">
-              I built Guild RPG with AI in ten days. Each guild has its own economy, group activities and a game engine.
+              I built Guild RPG with AI in about ten working days. Each guild has its own economy, group activities and a game engine.
               During the build I redesigned how players acquire and own items. The architecture I started with was still in place when the complete MVP went live.
             </p>
             <div className="nb-ctas">
@@ -89,14 +91,23 @@ export default async function NeverBrokeArchitecturePage() {
           </dl>
         </section>
 
+        <aside className="nb-publication" aria-labelledby="nb-publication-title">
+          <h2 className="nb-kicker" id="nb-publication-title">From the original publication · October 2026</h2>
+          <blockquote cite={ORIGINAL_CONTEXT}>
+            Claude Code built it from a written specification in about ten working days, from a phone.
+          </blockquote>
+          <p><strong>240</strong> commits by the agent · <strong>0</strong> lines of code changed by hand.</p>
+          <p>
+            <a href={ORIGINAL_ARTICLE} target="_blank" rel="noreferrer">Read the original case study ↗</a>
+            {' · '}
+            <a href={ORIGINAL_CONTEXT} target="_blank" rel="noreferrer">Original introduction and results ↗</a>
+          </p>
+        </aside>
+
         <div className="nb-body">
           <Toc items={headings(markdown)} />
           <article className="nb-article">
             <Markdown>{markdown}</Markdown>
-            <details className="nb-examples">
-              <summary>Explore ten implementation examples</summary>
-              <Markdown>{examples}</Markdown>
-            </details>
           </article>
         </div>
 
