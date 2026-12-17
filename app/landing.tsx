@@ -18,40 +18,39 @@ function Company() {
       <p>{t('We created the asasvirtuais framework to give every new feature a consistent architecture. We work with engineering teams starting a product or rewriting an existing application.', 'Criamos o framework asasvirtuais para que cada nova funcionalidade siga a mesma arquitetura. Acompanhamos equipes que vão lançar um produto ou reescrever uma aplicação.')}</p>
       <nav><a className="primary" href="/framework">{t('Explore the framework','Conhecer o framework')} →</a><a href="#consulting">{t('Consulting','Consultoria')} ↓</a></nav>
     </section>
+    <section className="feature">
+      <div>
+        <small>{t('Featured project', 'Projeto em destaque')}</small>
+        <h2>{t('We launched Guild RPG in ten working days.', 'Lançamos o Guild RPG em dez dias úteis.')}</h2>
+        <p>{t('Guild RPG is a multiplayer game where each guild manages its own economy. Players collect cards, trade them and complete missions together.', 'Guild RPG é um jogo multijogador em que cada guilda administra a própria economia. Os jogadores colecionam e trocam cartas e participam de missões em grupo.')}</p>
+        <a href="/never-broke-architecture">{t('Read the Guild RPG case study', 'Ler o estudo de caso do Guild RPG')} →</a>
+      </div>
+      <img src="/software/guild-rpg.png" alt={t('A group mission in Guild RPG', 'Missão em grupo no Guild RPG')} />
+    </section>
     <section className="cases" aria-labelledby="cases-title">
-      <small>{t('Two case studies, one conclusion','Dois estudos de caso, uma conclusão')}</small>
-      <h2 id="cases-title">{t('Many of the mistakes we attribute to AI began in the architecture.','Muitos dos erros que atribuímos à IA começaram na arquitetura.')}</h2>
-      <p>{t('For about two decades, our industry never quite agreed on how a web application should be structured. Each team, agency and vendor settled the same questions again, in its own way, and a large part of what software cost went into deciding them over and over. Coding agents inherited those open questions. When an agent removes a working feature or invents a new pattern, it is very often filling a gap that the architecture left open.','Por cerca de duas décadas, nossa indústria nunca chegou a um acordo sobre como estruturar uma aplicação web. Cada equipe, agência e fornecedor resolveu as mesmas questões de novo, à sua maneira, e boa parte do custo do software foi para decidi-las repetidas vezes. Os agentes de IA herdaram essas questões em aberto. Quando um agente remove uma funcionalidade que funcionava ou inventa um padrão novo, muitas vezes está preenchendo uma lacuna que a arquitetura deixou.')}</p>
-      <p>{t('asasvirtuais settles those decisions once, so neither a person nor an agent has to make them again. We put that to the test twice, under very different conditions.','O asasvirtuais resolve essas decisões uma única vez, para que nem uma pessoa nem um agente precise tomá-las de novo. Colocamos isso à prova duas vezes, em condições bem diferentes.')}</p>
+      <h2 id="cases-title">{t('Case studies', 'Estudos de caso')}</h2>
+      <p>{t('Both projects used the asasvirtuais framework. Guild RPG began with a written specification. For Quick Roleplays, we defined the requirements as we tested each release.', 'Usamos o framework asasvirtuais nos dois projetos. O Guild RPG partiu de uma especificação escrita. No Quick Roleplays, definimos os requisitos à medida que testávamos cada versão.')}</p>
       <div className="case-grid">
         <a href="/never-broke-architecture">
-          <small>01 · Never Broke Architecture</small>
-          <h3>{t('Guild RPG, from a written specification','Guild RPG, a partir de uma especificação escrita')}</h3>
-          <p>{t('About ten working days with Claude Code. A separate economy for each guild, a game engine and a redesign of the economy in the middle of the build. The architecture from the first day was the one that went live.','Cerca de dez dias úteis com o Claude Code. Uma economia própria por guilda, um motor de jogo e uma reformulação da economia no meio do projeto. A arquitetura do primeiro dia foi a que entrou no ar.')}</p>
-          <aside>240 commits · {t('50 schema changes · 5 full-app refactors','50 alterações no modelo de dados · 5 refatorações gerais')}</aside>
-          <span>{t('Read the case study','Ler o estudo de caso')} →</span>
+          <small>Guild RPG</small>
+          <h3>{t('Redesigning the game economy', 'Reformulação da economia do jogo')}</h3>
+          <p>{t('Using Claude Code, we changed the data model so multiple players could own copies of the same card. The application kept its original architecture.', 'Com o Claude Code, alteramos o modelo de dados para que vários jogadores pudessem ter exemplares da mesma carta. Mantivemos a arquitetura original da aplicação.')}</p>
+          <aside>240 commits · {t('50 schema changes', '50 alterações no modelo de dados')}</aside>
+          <span>{t('Read the case study', 'Ler o estudo de caso')} →</span>
         </a>
         <a href="/discover-while-building-it">
-          <small>02 · Discover While Building It</small>
-          <h3>{t('Quick Roleplays, with no specification at all','Quick Roleplays, sem especificação nenhuma')}</h3>
-          <p>{t('Five days with OpenAI’s Astra, the product defined while it was being built. More than half the code written was later removed, the generation layer changed five times, and the same four tables reached production ready to take payments.','Cinco dias com o Astra, da OpenAI, com o produto definido enquanto era construído. Mais da metade do código escrito foi removida depois, a camada de geração mudou cinco vezes, e as mesmas quatro tabelas chegaram à produção prontas para receber pagamentos.')}</p>
-          <aside>141 commits · {t('23 schema changes · 5 providers','23 alterações no modelo de dados · 5 provedores')}</aside>
-          <span>{t('Read the case study','Ler o estudo de caso')} →</span>
+          <small>Quick Roleplays</small>
+          <h3>{t('Developing an AI chat app in five days', 'Desenvolvimento de um chat com IA em cinco dias')}</h3>
+          <p>{t('We used OpenAI’s Astra to build a chat app with AI characters. We added scene controls, illustrations and payments while keeping the original four tables.', 'Usamos o Astra da OpenAI para criar um chat com personagens de IA. Adicionamos controles de cena, ilustrações e pagamentos e mantivemos as quatro tabelas originais.')}</p>
+          <aside>141 commits · {t('23 schema changes', '23 alterações no modelo de dados')}</aside>
+          <span>{t('Read the case study', 'Ler o estudo de caso')} →</span>
         </a>
       </div>
-      <p>{t('Two products, two different coding agents, the same outcome: once the structure is settled, AI builds software that holds together.','Dois produtos, dois agentes de IA diferentes, o mesmo resultado: com a estrutura definida, a IA constrói software que se sustenta.')}</p>
-      <p>{t('WordPress made it possible for people who understood their subject to publish websites without learning how to engineer a content management system. asasvirtuais aims to do the same for applications: people who understand their industry can build what it needs without first learning how to engineer an application architecture. You can build on it yourself. It is free to use, and it does not depend on hiring a developer, an agency or a proprietary platform.','O WordPress permitiu que quem entendia do seu assunto publicasse sites sem precisar aprender a construir um sistema de gerenciamento de conteúdo. O asasvirtuais busca fazer o mesmo pelas aplicações: quem entende do seu setor pode construir o que ele precisa sem antes aprender a projetar a arquitetura de uma aplicação. Você mesmo pode construir com ele. O uso é gratuito e não depende de contratar um programador, uma agência ou uma plataforma proprietária.')}</p>
-      <nav><a className="primary" href="/docs/getting-started">{t('Start building','Começar a construir')} →</a><a href="/framework">{t('See how it works','Ver como funciona')}</a></nav>
     </section>
-    <section className="feature">
-      <div><small>Never Broke Architecture</small>
-        <h2>{t('Guild RPG went live in ten days.', 'O Guild RPG entrou no ar em dez dias.')}</h2>
-        <p>{t('On October 9, we redesigned the game economy. We separated the definition of a card from the copies held by players. We changed the rules across the game and kept shipping features throughout the redesign.', 'Em 9 de outubro, reformulamos a economia do jogo. Vários jogadores podiam ter cópias da mesma carta, cada um com seu inventário. Mudamos as regras em todo o jogo e continuamos entregando funcionalidades.')}</p>
-        <p>{t('By day ten the complete MVP was in production, with a game engine, group activities and a separate economy for each guild.', 'No décimo dia, o MVP completo já estava em produção, com motor de jogo, atividades em grupo e uma economia própria por guilda.')}</p>
-        <aside>240 commits · {t('50 schema changes · 5 full-app refactors','50 alterações no modelo de dados · 5 refatorações gerais')}</aside>
-        <a href="/never-broke-architecture">{t('Read the case study','Ler o estudo de caso')} →</a>
-      </div>
-      <img src="/software/guild-rpg.png" alt={t('A group mission in Guild RPG','Missão em grupo no Guild RPG')} />
+    <section>
+      <h2>{t('How asasvirtuais compares to WordPress', 'Comparação entre o asasvirtuais e o WordPress')}</h2>
+      <p>{t('WordPress lets people publish a website without building a content management system. Our goal with asasvirtuais is to make application development more accessible. The framework provides a standard way to build forms, manage data and control access.', 'Com o WordPress, é possível publicar um site sem desenvolver um sistema de gestão de conteúdo. Com o asasvirtuais, queremos tornar o desenvolvimento de aplicações mais acessível. O framework oferece uma forma padronizada de criar formulários, gerenciar dados e controlar o acesso.')}</p>
+      <nav><a className="primary" href="/docs/getting-started">{t('Get started', 'Primeiros passos')} →</a><a href="/framework">{t('Explore the framework', 'Conhecer o framework')}</a></nav>
     </section>
     <section><h2>{t('The framework','O framework')}</h2>
       <p>{t('asasvirtuais brings architectural decisions together in a Feature-Driven Development framework. We originally designed it for junior developers. With the architecture settled, a developer or an AI agent can focus on the interface and the business rules of each feature.', 'O asasvirtuais reúne decisões de arquitetura em um framework de desenvolvimento orientado a funcionalidades. Criamos a primeira versão pensando em desenvolvedores júnior. Com a arquitetura definida, tanto uma pessoa quanto um agente de IA podem se concentrar na interface e nas regras de negócio de cada funcionalidade.')}</p>
