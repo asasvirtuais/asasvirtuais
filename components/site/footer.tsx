@@ -20,7 +20,8 @@ export function SiteFooter() {
         <div>
           <h4>Company</h4>
           <a href="/">Asas Virtuais</a>
-          <a href="/never-broke-architecture">Case study</a>
+          <a href="/never-broke-architecture">Never Broke Architecture</a>
+          <a href="/discover-while-building-it">Discover While Building It</a>
           <a href="/#consulting">Consulting</a>
           <a href={FAST_TRACK}>Fast Track BTA</a>
           <a href="/docs/license">License</a>
