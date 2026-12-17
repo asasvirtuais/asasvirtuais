@@ -47,7 +47,7 @@ function Portfolio() {
     </section>
     {[{title:t('Experience','Experiência'), rows:experience},{title:t('Working with me','Como posso ajudar'),rows:roles}].map(({title,rows})=>
       <section key={title}><h2>{title}</h2>{rows.map(([label,body])=><div className="entry" key={label}><b>{label}</b><p>{body}</p></div>)}</section>)}
-    <section><h2>{t('About me','Sobre mim')}</h2>
+    <section id="about"><h2>{t('About me','Sobre mim')}</h2>
       <p>{t('I’m a self-taught engineer based in São Paulo. I started freelancing on Upwork in 2019. Today I run ', 'Sou engenheiro autodidata e moro em São Paulo. Comecei como freelancer no Upwork em 2019. Hoje estou à frente da ')}<a href={company}>Asas Virtuais</a>{t(', the consultancy behind the framework, and ', ', consultoria responsável pelo framework, e da ')}<a href="https://fasttrackbta.us">Fast Track BTA</a>.</p>
       <small>{t('Interactive demos in Portuguese','Demonstrações interativas')}</small>
       <nav><a href={company+'/industria'}>{t('Equipment configurator','Configurador industrial')} ↗</a><a href={company+'/cartorios'}>{t('Accessible registry portal','Portal de cartório')} ↗</a></nav>

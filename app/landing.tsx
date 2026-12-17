@@ -27,9 +27,14 @@ function Company() {
       </div>
       <img src="/software/guild-rpg.png" alt={t('A group mission in Guild RPG', 'Missão em grupo no Guild RPG')} />
     </section>
+    <section>
+      <h2>{t('Is asasvirtuais the next WordPress?', 'O asasvirtuais é o próximo WordPress?')}</h2>
+      <p>{t('WordPress lets people publish a website without building a content management system. Our goal with asasvirtuais is to make application development more accessible. The framework provides a standard way to build forms, manage data and control access.', 'Com o WordPress, é possível publicar um site sem desenvolver um sistema de gestão de conteúdo. Com o asasvirtuais, queremos tornar o desenvolvimento de aplicações mais acessível. O framework oferece uma forma padronizada de criar formulários, gerenciar dados e controlar o acesso.')}</p>
+      <nav><a className="primary" href="/docs/getting-started">{t('Get started', 'Primeiros passos')} →</a><a href="/framework">{t('Explore the framework', 'Conhecer o framework')}</a></nav>
+    </section>
     <section className="cases" aria-labelledby="cases-title">
-      <h2 id="cases-title">{t('Case studies', 'Estudos de caso')}</h2>
-      <p>{t('Both projects used the asasvirtuais framework. Guild RPG began with a written specification. For Quick Roleplays, we defined the requirements as we tested each release.', 'Usamos o framework asasvirtuais nos dois projetos. O Guild RPG partiu de uma especificação escrita. No Quick Roleplays, definimos os requisitos à medida que testávamos cada versão.')}</p>
+      <h2 id="cases-title">{t('The Proof', 'A prova')}</h2>
+      <p>{t('Our team built and launched both products with asasvirtuais. We modeled Guild RPG on how Adventurers League guilds already played on Discord. For Quick Roleplays, we knew the experience we wanted, but we had no model to follow. We tested different approaches in production.', 'Nossa equipe desenvolveu e lançou os dois produtos com o asasvirtuais. No Guild RPG, seguimos o modelo das guildas de Adventurers League que já jogavam no Discord. No Quick Roleplays, sabíamos qual experiência queríamos oferecer, mas não tínhamos um modelo a seguir. Testamos diferentes abordagens em produção.')}</p>
       <div className="case-grid">
         <a href="/never-broke-architecture">
           <small>Guild RPG</small>
@@ -47,11 +52,6 @@ function Company() {
         </a>
       </div>
     </section>
-    <section>
-      <h2>{t('How asasvirtuais compares to WordPress', 'Comparação entre o asasvirtuais e o WordPress')}</h2>
-      <p>{t('WordPress lets people publish a website without building a content management system. Our goal with asasvirtuais is to make application development more accessible. The framework provides a standard way to build forms, manage data and control access.', 'Com o WordPress, é possível publicar um site sem desenvolver um sistema de gestão de conteúdo. Com o asasvirtuais, queremos tornar o desenvolvimento de aplicações mais acessível. O framework oferece uma forma padronizada de criar formulários, gerenciar dados e controlar o acesso.')}</p>
-      <nav><a className="primary" href="/docs/getting-started">{t('Get started', 'Primeiros passos')} →</a><a href="/framework">{t('Explore the framework', 'Conhecer o framework')}</a></nav>
-    </section>
     <section><h2>{t('The framework','O framework')}</h2>
       <p>{t('asasvirtuais brings architectural decisions together in a Feature-Driven Development framework. We originally designed it for junior developers. With the architecture settled, a developer or an AI agent can focus on the interface and the business rules of each feature.', 'O asasvirtuais reúne decisões de arquitetura em um framework de desenvolvimento orientado a funcionalidades. Criamos a primeira versão pensando em desenvolvedores júnior. Com a arquitetura definida, tanto uma pessoa quanto um agente de IA podem se concentrar na interface e nas regras de negócio de cada funcionalidade.')}</p>
       <nav><a href="/framework#demo">{t('Try the live demo','Testar a demonstração')} →</a><a href="/docs">{t('Documentation','Documentação')}</a></nav>
@@ -59,6 +59,10 @@ function Company() {
     <section id="consulting"><h2>{t('Consulting','Consultoria')}</h2>
       <p>{t('For a new product, we work with your team on the first feature and review the changes your coding agents make. For an existing system, we assess what can stay, what needs repair and whether a rewrite is worth the investment.', 'Em um produto novo, desenvolvemos a primeira funcionalidade com a equipe e revisamos as alterações feitas pelos agentes de IA. Em sistemas existentes, avaliamos o que preservar, o que corrigir e se vale a pena reescrever a aplicação.')}</p>
       <p>{t('Our founder, ', 'Nosso fundador, ')}<a href="https://asasvirtuais.dev">Ícaro Capobianco</a>{t(', leads each engagement. For a custom build with an agreed scope and delivery date, visit ', ', conduz cada projeto. Para encomendar um sistema com escopo e prazo definidos, conheça a ')}<a href="https://fasttrackbta.us">Fast Track BTA</a>.</p>
+      <nav aria-label={t('Ícaro Capobianco’s profile', 'Perfil de Ícaro Capobianco')}>
+        <a href="https://asasvirtuais.dev/#about">{t('About Me', 'Sobre mim')}</a>
+        <a href="https://linkedin.com/in/asasvirtuais">LinkedIn ↗</a>
+      </nav>
       <nav><a className="primary" href="mailto:icaro@asasvirtuais.dev">{t('Talk to us','Fale conosco')} ↗</a><a href={t('/rescue','/resgate')}>{t('Get help with an existing system','Recuperar um sistema')} →</a></nav>
     </section>
     <footer><a href="mailto:icaro@asasvirtuais.dev">icaro@asasvirtuais.dev</a><a href="https://www.linkedin.com/company/asasvirtuaiscom">LinkedIn</a><a href="https://github.com/asasvirtuais/asasvirtuais-framework">GitHub</a></footer>

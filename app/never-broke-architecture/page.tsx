@@ -92,10 +92,10 @@ export default async function NeverBrokeArchitecturePage() {
         </section>
 
         <aside className="nb-publication" aria-labelledby="nb-publication-title">
-          <h2 className="nb-kicker" id="nb-publication-title">From the original publication · October 2026</h2>
-          <blockquote cite={ORIGINAL_CONTEXT}>
-            Claude Code built it from a written specification in about ten working days, from a phone.
-          </blockquote>
+          <h2 className="nb-kicker" id="nb-publication-title">Project background · October 2026</h2>
+          <p className="nb-context">
+            We modeled Guild RPG on how Adventurers League guilds organized games on Discord. We built it in about ten working days using Claude Code, mostly from a phone.
+          </p>
           <p><strong>240</strong> commits by the agent · <strong>0</strong> lines of code changed by hand.</p>
           <p>
             <a href={ORIGINAL_ARTICLE} target="_blank" rel="noreferrer">Read the original case study ↗</a>

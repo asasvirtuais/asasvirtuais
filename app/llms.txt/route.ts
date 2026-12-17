@@ -100,9 +100,9 @@ export function MarkInvoicePaid({ id }: { id: string }) {
 
 ## Used in production
 
-In the [Never Broke Architecture](${SITE}/never-broke-architecture) case study, a coding agent built **Guild RPG**—a live, multi-tenant, subscription AI SaaS—on \`asasvirtuais\` from a written specification, through full-codebase refactors, without the architecture breaking. For the evidence behind each claim (code, mechanisms, tests, and what is not there yet), read [Why this framework?](${SITE}/docs/why.md).
+In the [Never Broke Architecture](${SITE}/never-broke-architecture) case study, a coding agent built **Guild RPG**—a live, multi-tenant, subscription AI SaaS—on \`asasvirtuais\` using Adventurers League guilds on Discord as a model. The architecture held through multiple full-codebase refactors. For the evidence behind each claim (code, mechanisms, tests, and what is not there yet), read [Why this framework?](${SITE}/docs/why.md).
 
-In the [Discover While Building It](${SITE}/discover-while-building-it) case study, one engineer and a coding agent took **Quick Roleplays**, an AI character chat, from the first commit to a product ready to take payments in five days on \`asasvirtuais\`, with no written specification: the product was defined while it was built, through 23 schema changes and five generation providers, on the same four tables from the first night.
+In the [Discover While Building It](${SITE}/discover-while-building-it) case study, one engineer and a coding agent took **Quick Roleplays**, an AI character chat, from the first commit to a product ready to take payments in five days on \`asasvirtuais\`. The engineer tested different ways to let users direct scenes with AI characters. The original four tables remained in use through 23 schema changes.
 
 ## Ecosystem: Self-Serve, Turnkey Delivery & Architecture Consulting
 
@@ -120,7 +120,7 @@ ${SECTIONS.map(section => `## ${section}\n\n${docs.filter(d => d.section === sec
 - [Complete Single-File Documentation (llms-full.txt)](${SITE}/llms-full.txt): Every documentation chapter and \`AGENTS.md\` concatenated in Markdown for full-context ingestion.
 - [Canonical Agent Rules (AGENTS.md)](${SITE}/docs/AGENTS.md): Complete ruleset shipped inside the \`asasvirtuais\` npm package.
 - [Never Broke Architecture Case Study](${SITE}/never-broke-architecture): How a coding agent built and refactored a live SaaS on asasvirtuais.
-- [Discover While Building It Case Study](${SITE}/discover-while-building-it): How Quick Roleplays was built and defined in production in five days on asasvirtuais, without a specification.
+- [Discover While Building It Case Study](${SITE}/discover-while-building-it): How five days of experimentation shaped the scene controls in Quick Roleplays.
 - [GitHub Repository](${REPO}): Source code, adapters, and Claude Code plugin skills.
 - [npm Package](https://www.npmjs.com/package/asasvirtuais): Published TypeScript/React package (\`asasvirtuais\`).
 - [Sponsor & Ecosystem Support](${COFFEE}): Fund new database adapters and public documentation.

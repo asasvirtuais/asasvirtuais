@@ -25,7 +25,7 @@ AI-coded apps usually rot the same way: every session, the agent invents a new p
   <img alt="10 working days, 240 commits, 19 tables, 0 architecture breaks" src=".github/readme/stats-light-2.svg" width="100%">
 </picture>
 
-A coding agent built a multi-tenant, subscription-based AI SaaS on asasvirtuais from a written spec. Ten problems that codebase never had:
+We used a coding agent to build Guild RPG on asasvirtuais, following the model of Adventurers League guilds on Discord. Ten problems that codebase never had:
 
 1. No type updates by hand across dozens of files after a database change
 2. No pile of server actions, each with its own access to the database

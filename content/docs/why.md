@@ -245,7 +245,7 @@ next session starts from the written state of the project, not from a guess.
 ### How much intervention complete tasks need
 
 In the [Never Broke Architecture](https://asasvirtuais.com/never-broke-architecture) case study, a coding agent built
-a multi-tenant AI SaaS from a written spec, prompted mostly from a phone, with no lines changed by hand, including
+Guild RPG, a multi-tenant AI SaaS modeled on Adventurers League guilds on Discord. The engineer prompted the agent mostly from a phone and made no manual code changes, even during
 full-codebase refactors. The human decisions were product decisions.
 
 ## 4. Evolution and maintenance

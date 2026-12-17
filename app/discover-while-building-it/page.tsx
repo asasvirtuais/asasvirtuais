@@ -100,9 +100,9 @@ export default async function DiscoverWhileBuildingItPage() {
 
         <aside className="nb-publication" aria-labelledby="nb-publication-title">
           <h2 className="nb-kicker" id="nb-publication-title">How it relates to the first case study</h2>
-          <blockquote>
-            Guild RPG started from a written specification. Quick Roleplays started with knowledge of the industry and no specification, so the product had to be worked out in production while it was being built.
-          </blockquote>
+          <p className="nb-context">
+            For Guild RPG, we could follow how Adventurers League guilds organized games on Discord. For Quick Roleplays, we knew the experience we wanted but had no clear way to achieve it. We tested different ways to choose who speaks next, guide the dialogue and revise a scene until we found an approach that worked.
+          </p>
           <p>
             <a href="/never-broke-architecture">Never Broke Architecture</a> showed the architecture holding through ten days of changing requirements on Guild RPG.
           </p>

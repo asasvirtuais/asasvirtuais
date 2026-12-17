@@ -52,7 +52,7 @@ Authorization for `todos` is written once inside `packages/todos/middleware.ts`.
 
 ## Used in production
 
-In the [Never Broke Architecture](https://asasvirtuais.com/never-broke-architecture) case study, a coding agent built [Guild RPG](https://guildrpg.vercel.app)—a live, multi-tenant, subscription AI SaaS—on `asasvirtuais` from a written specification. The codebase went through full refactors, schema changes and authorization changes without the architecture breaking. The evidence behind each claim is in [Why this framework?](./why.md).
+In the [Never Broke Architecture](https://asasvirtuais.com/never-broke-architecture) case study, a coding agent built [Guild RPG](https://guildrpg.vercel.app)—a live, multi-tenant, subscription AI SaaS—on `asasvirtuais` using Adventurers League guilds on Discord as a model. The codebase went through full refactors, schema changes and authorization changes without the architecture breaking. The evidence behind each claim is in [Why this framework?](./why.md).
 
 ## Technical stack & compatibility
 
