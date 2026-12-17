@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
       { source: '/wiki/:path*', destination: '/docs/:path*', permanent: true },
       // The framework, its docs and the case study live on asasvirtuais.com, the company site.
       ...[
-        '/never-broke-architecture',
+        '/never-broke-architecture', '/discover-while-building-it',
         '/framework', '/industria', '/cartorios', '/rescue', '/resgate',
         '/docs',
         '/docs/:path*',
