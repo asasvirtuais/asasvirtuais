@@ -34,19 +34,19 @@ function Company() {
     </section>
     <section className="cases" aria-labelledby="cases-title">
       <h2 id="cases-title">{t('The Proof', 'A prova')}</h2>
-      <p>{t('Our team built and launched both products with asasvirtuais. We modeled Guild RPG on how Adventurers League guilds already played on Discord. For Quick Roleplays, we knew the experience we wanted, but we had no model to follow. We tested different approaches in production.', 'Nossa equipe desenvolveu e lançou os dois produtos com o asasvirtuais. No Guild RPG, seguimos o modelo das guildas de Adventurers League que já jogavam no Discord. No Quick Roleplays, sabíamos qual experiência queríamos oferecer, mas não tínhamos um modelo a seguir. Testamos diferentes abordagens em produção.')}</p>
+      <p>{t('Guild RPG followed the model of Adventurers League guilds on Discord. For Quick Roleplays, we knew the experience we wanted, but we had to discover how to create it.', 'O Guild RPG seguiu o modelo das guildas de Adventurers League no Discord. No Quick Roleplays, sabíamos que experiência queríamos oferecer, mas ainda precisávamos descobrir como criá-la.')}</p>
       <div className="case-grid">
         <a href="/never-broke-architecture">
           <small>Guild RPG</small>
-          <h3>{t('Redesigning the game economy', 'Reformulação da economia do jogo')}</h3>
-          <p>{t('Using Claude Code, we changed the data model so multiple players could own copies of the same card. The application kept its original architecture.', 'Com o Claude Code, alteramos o modelo de dados para que vários jogadores pudessem ter exemplares da mesma carta. Mantivemos a arquitetura original da aplicação.')}</p>
+          <h3>{t('Testing the architecture', 'A arquitetura em teste')}</h3>
+          <p>{t('Our first case study proved that the asasvirtuais architecture could withstand five full-application refactors. We shipped Guild RPG in ten working days with its original architecture intact.', 'Nosso primeiro estudo de caso comprovou que a arquitetura do asasvirtuais resistiu a cinco refatorações completas da aplicação. Lançamos o Guild RPG em dez dias úteis com a arquitetura original intacta.')}</p>
           <aside>240 commits · {t('50 schema changes', '50 alterações no modelo de dados')}</aside>
           <span>{t('Read the case study', 'Ler o estudo de caso')} →</span>
         </a>
         <a href="/discover-while-building-it">
           <small>Quick Roleplays</small>
-          <h3>{t('Developing an AI chat app in five days', 'Desenvolvimento de um chat com IA em cinco dias')}</h3>
-          <p>{t('We used OpenAI’s Astra to build a chat app with AI characters. We added scene controls, illustrations and payments while keeping the original four tables.', 'Usamos o Astra da OpenAI para criar um chat com personagens de IA. Adicionamos controles de cena, ilustrações e pagamentos e mantivemos as quatro tabelas originais.')}</p>
+          <h3>{t('Discovering the product', 'Descoberta do produto')}</h3>
+          <p>{t('Then we did it again, this time focusing on feature discovery. We tested features in production, decided which ones to keep and shipped Quick Roleplays in five days.', 'Repetimos a experiência, desta vez para descobrir quais funcionalidades fariam parte do produto. Testamos cada uma em produção, decidimos quais manter e lançamos o Quick Roleplays em cinco dias.')}</p>
           <aside>141 commits · {t('23 schema changes', '23 alterações no modelo de dados')}</aside>
           <span>{t('Read the case study', 'Ler o estudo de caso')} →</span>
         </a>
