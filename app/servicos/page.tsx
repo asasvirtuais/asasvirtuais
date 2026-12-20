@@ -19,9 +19,17 @@ function Portfolio() {
     ['SDK Co', t('I wrote technical documentation, helped developers get started and researched blockchain integrations.', 'Escrevi documentação técnica, acompanhei os primeiros passos de novos desenvolvedores e pesquisei integrações com blockchain.')],
     ['Expert Ready', t('I started my career building WordPress themes and writing custom plugins in PHP.', 'Comecei minha carreira criando temas para WordPress e desenvolvendo plugins em PHP.')],
   ]
-  const roles = [
+  const roles: [string, React.ReactNode][] = [
     [t('Full-stack development', 'Desenvolvimento full-stack'), t('I can join your team for a specific project or take a product from the first screen to production myself.', 'Posso integrar sua equipe em um projeto específico ou desenvolver o produto inteiro, da primeira tela à publicação.')],
-    [t('Fractional CTO', 'CTO fracionado'), t('I work directly with founders to decide what to build first, choose the technology and plan when to hire. I write the software, too.', 'Trabalho com você para definir o que construir primeiro, escolher a tecnologia e decidir quando contratar. Também escrevo o código.')],
+    [t('Fractional CTO', 'CTO fracionado'), <>
+      {t('I help founders take AI-built products from prototype to paying customers. Whether you have an idea or a prototype that’s getting hard to maintain, I take responsibility for getting it into production. We decide what to build first and when to hire. I write the software, too.', 'Ajudo fundadores a levar produtos feitos com IA do protótipo aos primeiros clientes pagantes. Se você tem uma ideia ou um protótipo difícil de manter, assumo a responsabilidade de colocar o produto em produção. Juntos decidimos o que construir primeiro e quando contratar. Também escrevo o código.')}
+      <br /><br />
+      {t('I built two products with accounts and payments. I shipped the first in ', 'Desenvolvi dois produtos com contas de usuário e pagamentos. Lancei o primeiro em ')}
+      <a href={company+'/never-broke-architecture'}>{t('ten working days', 'dez dias úteis')}</a>
+      {t(' while changing how ownership worked throughout the app. In ', ' enquanto mudava as regras de propriedade de itens em toda a aplicação. Em ')}
+      <a href={company+'/discover-while-building-it'}>{t('five days', 'cinco dias')}</a>
+      {t(' I took the second from an idea to a working checkout while testing the experience and changing how users would pay.', ' levei o segundo da ideia ao checkout funcionando enquanto testava a experiência de uso e mudava o modelo de cobrança.')}
+    </>],
     [t('AI technical leadership', 'Liderança técnica em IA'), t('I help teams decide which work to entrust to coding agents, how to review their changes and how to keep features consistent across sessions.', 'Ajudo a equipe a decidir o que delegar aos agentes de IA, como revisar o código e como manter a arquitetura consistente entre sessões.')],
   ]
   return <main className="profile personal" lang={t('en','pt-BR')}>

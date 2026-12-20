@@ -5,6 +5,7 @@ import { fontClasses } from '@/lib/fonts'
 import { SiteHeader } from '@/components/site/header'
 import { SiteFooter } from '@/components/site/footer'
 import { SITE, REPO, COFFEE, LINKEDIN, EMAIL } from '@/lib/docs'
+import { explorePrompt } from '@/lib/explore'
 import { LiveDemo } from './components/live-demo'
 import { CopyButton, Stages } from './components/interactive'
 import { before, after, countLines, mcpConfig, pluginInstall } from './components/code'
@@ -176,6 +177,10 @@ export default function FrameworkPage() {
           </p>
           <p className="fw-lead">We designed it so junior developers could build complete features independently. With the architecture in place, they can focus on the interface and the business rules.</p>
           <p className="fw-lead">An AI agent can reason within those same decisions, even in a fresh session. That gives founders a way to maintain and extend their products with AI on their own.</p>
+            <div className="fw-learn">
+              <CopyButton value={explorePrompt.en} label="Learn about the framework with AI" className="sx-btn blue" />
+              <p>Copy the prompt and paste it into your assistant. It will read the <a href="/llms-full.txt">full documentation</a> and walk you through an example.</p>
+            </div>
         </div>
         <div className="fw-proof">
           <span className="fw-proof-title">Proven on Guild RPG</span>

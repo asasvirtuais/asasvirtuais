@@ -22,6 +22,11 @@
 .fw-hero { max-width: calc(1240px + 10vw); margin: 0 auto; }
 .fw-hero h1 { margin: 0; font-size: clamp(40px, 4.9vw, 70px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; max-width: 19ch; }
 .fw-lead { margin: 22px 0 0; font-size: clamp(17px, 1.5vw, 19px); color: var(--muted); max-width: 58ch; }
+.fw-learn { margin-top: 24px; }
+.fw-learn button { cursor: pointer; white-space: normal; text-align: center; max-width: 100%; }
+.fw-learn p { margin: 10px 0 0; color: var(--muted); font-size: 15px; max-width: 54ch; }
+.fw-learn a { color: inherit; text-decoration: underline; }
+.fw-learn textarea { width: 100%; margin-top: 12px; font: inherit; }
 .fw-ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
 .fw-install { display: inline-flex; align-items: center; gap: 14px; margin-top: 14px; border: 1px solid var(--line); border-radius: 10px; padding: 7px 7px 7px 14px; background: #fff; max-width: 100%; }
 .fw-install code { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

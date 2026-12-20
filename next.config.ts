@@ -30,6 +30,9 @@ const nextConfig: NextConfig = {
         '/llms.txt',
         '/llms-full.txt',
         '/mcp',
+        '/explore-asasvirtuais.txt',
+        '/explore-asasvirtuais.zip',
+        '/explore-asasvirtuais-skill.zip',
         '/.well-known/:path*',
       ].map(source => ({
         source, has: dev, destination: `https://asasvirtuais.com${source}`, permanent: true,

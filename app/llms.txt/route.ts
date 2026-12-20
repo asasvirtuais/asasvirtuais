@@ -1,3 +1,4 @@
+import { exploreResources } from '@/lib/explore'
 import { getDocs, SITE, REPO, COFFEE, LINKEDIN, EMAIL, FAST_TRACK, SECTIONS } from '@/lib/docs'
 
 export const dynamic = 'force-static'
@@ -7,6 +8,8 @@ export function GET() {
   const body = `# asasvirtuais
 
 > asasvirtuais is a feature-driven framework of architectural decisions, made by Asas Virtuais (${SITE}). A junior developer or an AI agent only writes the app itself, its screens and business rules, and reasons inside rails that are already laid, so inconsistencies and tech debt do not pile up. Proven on Guild RPG, a complete multi-tenant app built with AI in 10 days that underwent an economy redesign without an architectural rewrite.
+
+${exploreResources}
 
 ## What it gives you
 

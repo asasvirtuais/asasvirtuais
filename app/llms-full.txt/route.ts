@@ -1,3 +1,4 @@
+import { exploreResources } from '@/lib/explore'
 import { getDocs, markdownLinks, getAgentsGuide, SITE, REPO, FAST_TRACK, EMAIL } from '@/lib/docs'
 
 export const dynamic = 'force-static'
@@ -8,6 +9,8 @@ export function GET() {
   const toc = docs.map((d, i) => `${i + 1}. ${d.title} (${SITE}/docs/${d.slug}.md) — ${d.section}`).join('\n')
 
   const header = `# asasvirtuais — Complete Technical Specification & Architecture Corpus
+
+${exploreResources}
 
 > Deterministic, feature-driven (FDD) React 19 and TypeScript architecture framework by Asas Virtuais (${SITE}). Unifies Zod schemas, declarative forms, Next.js Server Actions, per-table security middleware, database adapters, and reactive client indexing so autonomous coding agents and engineering teams build scalable software without architectural drift.
 

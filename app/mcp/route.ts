@@ -1,3 +1,4 @@
+import { explorePrompt } from '@/lib/explore'
 import { mcpServer, text, failure } from '@/lib/mcp'
 import { getDocs, getDoc, searchDocs, markdownLinks, getAgentsGuide, getLicense, SITE, REPO, COFFEE, LINKEDIN, EMAIL, FAST_TRACK } from '@/lib/docs'
 
@@ -219,6 +220,16 @@ export const { GET, POST, DELETE, OPTIONS } = mcpServer({
     })),
   ],
   prompts: [
+    {
+      name: 'explore-asasvirtuais',
+      title: 'Understand the framework',
+      description: 'Explore one feature and compare the architecture and product discovery case studies.',
+      arguments: [{ name: 'language', description: 'en or pt', required: false }],
+      render: ({ language }) => ({
+        description: 'Learn about asasvirtuais',
+        messages: [{ role: 'user', content: { type: 'text', text: explorePrompt[language?.startsWith('pt') ? 'pt' : 'en'] } }],
+      }),
+    },
     {
       name: 'bootstrap-asasvirtuais-app',
       title: 'Bootstrap a new asasvirtuais Next.js app',

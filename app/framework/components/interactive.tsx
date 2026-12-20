@@ -2,13 +2,23 @@
 
 import { useState } from 'react'
 
-export function CopyButton({ value, label = 'Copy' }: { value: string, label?: string }) {
-  const [copied, setCopied] = useState(false)
-  return (
-    <button className="fw-copy" onClick={() => navigator.clipboard.writeText(value).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500) })}>
-      {copied ? 'Copied' : label}
+export function CopyButton({ value, label = 'Copy', className = 'fw-copy' }: { value: string, label?: string, className?: string }) {
+  const [state, setState] = useState<'ready' | 'copied' | 'manual'>('ready')
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(value)
+      setState('copied')
+      setTimeout(() => setState('ready'), 2500)
+    } catch {
+      setState('manual')
+    }
+  }
+  return <>
+    <button type="button" className={className} onClick={copy} aria-live="polite">
+      {state === 'copied' ? 'Copied' : label}
     </button>
-  )
+    {state === 'manual' && <textarea aria-label="Select and copy manually" autoFocus readOnly rows={5} value={value} onFocus={e => e.target.select()} />}
+  </>
 }
 
 const STAGES = [
