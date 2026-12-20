@@ -16,15 +16,18 @@ const title = `${name} | asasvirtuais`
 const description =
   'One engineer and the asasvirtuais framework took Quick Roleplays, an AI character chat, from the first commit to a product ready to take payments in five days, with the product itself defined during those same five days.'
 const url = `${SITE}/discover-while-building-it`
-const image = { url: '/og/asasvirtuais-com.png', width: 1200, height: 630, alt: 'Discover While Building It: Quick Roleplays, built on asasvirtuais in five days' }
+const ogTitle = 'Discover While Building It: an AI product shipped in 5 days, defined along the way'
+const ogDescription =
+  'Quick Roleplays went from first commit to taking payments in five days, while the product itself was still being worked out: 23 schema changes, 5 AI providers swapped, the same 4 tables from night one.'
+const image = { url: '/og/discover-while-building-it.png', width: 1200, height: 630, alt: 'Discover While Building It: Quick Roleplays, built on asasvirtuais in five days, 23 schema changes on the same four tables' }
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title,
   description,
   alternates: { canonical: url },
-  openGraph: { title: name, description, url, siteName: 'asasvirtuais', images: [image], type: 'article' },
-  twitter: { card: 'summary_large_image', title: name, description, images: [image.url] },
+  openGraph: { title: ogTitle, description: ogDescription, url, siteName: 'asasvirtuais', images: [image], type: 'article' },
+  twitter: { card: 'summary_large_image', title: ogTitle, description: ogDescription, images: [image.url] },
 }
 
 const stats = [
