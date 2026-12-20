@@ -27,7 +27,7 @@ function Portfolio() {
       {t('I built two products with accounts and payments. I shipped the first in ', 'Desenvolvi dois produtos com contas de usuário e pagamentos. Lancei o primeiro em ')}
       <a href={company+'/never-broke-architecture'}>{t('ten working days', 'dez dias úteis')}</a>
       {t(' while changing how ownership worked throughout the app. In ', ' enquanto mudava as regras de propriedade de itens em toda a aplicação. Em ')}
-      <a href={company+'/discover-while-building-it'}>{t('five days', 'cinco dias')}</a>
+      <a href={company+'/discover-while-building'}>{t('five days', 'cinco dias')}</a>
       {t(' I took the second from an idea to a working checkout while testing the experience and changing how users would pay.', ' levei o segundo da ideia ao checkout funcionando enquanto testava a experiência de uso e mudava o modelo de cobrança.')}
     </>],
     [t('AI technical leadership', 'Liderança técnica em IA'), t('I help teams decide which work to entrust to coding agents, how to review their changes and how to keep features consistent across sessions.', 'Ajudo a equipe a decidir o que delegar aos agentes de IA, como revisar o código e como manter a arquitetura consistente entre sessões.')],

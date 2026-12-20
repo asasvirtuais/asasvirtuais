@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE}/cartorios`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE}/docs`, lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${SITE}/never-broke-architecture`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${SITE}/discover-while-building-it`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${SITE}/discover-while-building`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     ...docs.map(d => ({
       url: `${SITE}/docs/${d.slug}`,
       lastModified: now,

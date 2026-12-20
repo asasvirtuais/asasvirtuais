@@ -15,11 +15,11 @@ const name = 'Discover While Building It'
 const title = `${name} | asasvirtuais`
 const description =
   'One engineer and the asasvirtuais framework took Quick Roleplays, an AI character chat, from the first commit to a product ready to take payments in five days, with the product itself defined during those same five days.'
-const url = `${SITE}/discover-while-building-it`
+const url = `${SITE}/discover-while-building`
 const ogTitle = 'Discover While Building It: an AI product shipped in 5 days, defined along the way'
 const ogDescription =
   'Quick Roleplays went from first commit to taking payments in five days, while the product itself was still being worked out: 23 schema changes, 5 AI providers swapped, nearly 10,000 lines written and thrown away.'
-const image = { url: '/og/discover-while-building-it.png', width: 1200, height: 630, alt: 'Discover While Building It: Quick Roleplays, built on asasvirtuais in five days, 23 schema changes and nearly 10,000 lines thrown away along the way' }
+const image = { url: '/og/discover-while-building.png', width: 1200, height: 630, alt: 'Discover While Building It: Quick Roleplays, built on asasvirtuais in five days, 23 schema changes and nearly 10,000 lines thrown away along the way' }
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

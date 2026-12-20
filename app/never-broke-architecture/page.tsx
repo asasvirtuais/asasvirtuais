@@ -124,7 +124,7 @@ export default async function NeverBrokeArchitecturePage() {
               <a href="/framework">Framework overview</a>
               <a href="/docs/getting-started">Getting started</a>
               <a href="/docs/comparison">Comparison</a>
-              <a href="/discover-while-building-it">Discover While Building It, the second case study</a>
+              <a href="/discover-while-building">Discover While Building It, the second case study</a>
               <a href={REPO} target="_blank" rel="noreferrer">GitHub</a>
             </div>
           </div>
