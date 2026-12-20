@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
     return [
       { source: '/soberania', destination: 'https://asasvirtuais.com/#consulting', permanent: true },
       { source: '/mvp-in-10-days', destination: 'https://asasvirtuais.com/#consulting', permanent: true },
+      // Old and short names for the Quick Roleplays case study.
+      { source: '/discovery-is-engineering', destination: '/discover-while-building-it', permanent: true },
+      { source: '/discover-while-building', destination: '/discover-while-building-it', permanent: true },
       { source: '/guild-rpg', destination: '/never-broke-architecture', permanent: true },
       { source: '/docs/crud', destination: '/docs/interface', permanent: true },
       { source: '/docs/crud.md', destination: '/docs/interface.md', permanent: true },
