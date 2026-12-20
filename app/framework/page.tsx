@@ -177,10 +177,6 @@ export default function FrameworkPage() {
           </p>
           <p className="fw-lead">We designed it so junior developers could build complete features independently. With the architecture in place, they can focus on the interface and the business rules.</p>
           <p className="fw-lead">An AI agent can reason within those same decisions, even in a fresh session. That gives founders a way to maintain and extend their products with AI on their own.</p>
-            <div className="fw-learn">
-              <CopyButton value={explorePrompt.en} label="Learn about the framework with AI" className="sx-btn blue" />
-              <p>Copy the prompt and paste it into your assistant. It will read the <a href="/llms-full.txt">full documentation</a> and walk you through an example.</p>
-            </div>
         </div>
         <div className="fw-proof">
           <span className="fw-proof-title">Proven on Guild RPG</span>
@@ -199,6 +195,14 @@ export default function FrameworkPage() {
             <CopyButton value={install} />
           </div>
         </div>
+        <aside className="fw-learn" aria-labelledby="fw-learn-title">
+          <div>
+            <h2 id="fw-learn-title">Learn with AI</h2>
+            <p>Paste this prompt into your assistant to explore the framework.</p>
+          </div>
+          <blockquote>{explorePrompt.en}</blockquote>
+          <CopyButton value={explorePrompt.en} label="Copy prompt" className="fw-prompt-copy" />
+        </aside>
       </section>
 
       <section className="fw-demo band" id="demo" aria-labelledby="fw-demo-title">

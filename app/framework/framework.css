@@ -22,11 +22,27 @@
 .fw-hero { max-width: calc(1240px + 10vw); margin: 0 auto; }
 .fw-hero h1 { margin: 0; font-size: clamp(40px, 4.9vw, 70px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; max-width: 19ch; }
 .fw-lead { margin: 22px 0 0; font-size: clamp(17px, 1.5vw, 19px); color: var(--muted); max-width: 58ch; }
-.fw-learn { margin-top: 24px; }
-.fw-learn button { cursor: pointer; white-space: normal; text-align: center; max-width: 100%; }
-.fw-learn p { margin: 10px 0 0; color: var(--muted); font-size: 15px; max-width: 54ch; }
-.fw-learn a { color: inherit; text-decoration: underline; }
-.fw-learn textarea { width: 100%; margin-top: 12px; font: inherit; }
+.fw-hero .fw-learn {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 3fr) auto;
+  align-items: start;
+  gap: clamp(18px, 3vw, 44px);
+  background: #f2f5ff;
+  border-top: 3px solid var(--blue);
+  padding: clamp(20px, 2.4vw, 32px);
+}
+@media (min-width: 1001px) { .fw-hero .fw-learn { margin-top: 42px; } }
+.fw-learn h2 { font-size: 24px; color: var(--ink); }
+.fw-learn p { margin: 9px 0 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.fw-learn blockquote { margin: 0; font-size: 17px; line-height: 1.55; overflow-wrap: anywhere; user-select: all; }
+.fw-prompt-copy { font: inherit; font-weight: 600; font-size: 15px; color: var(--blue); background: white; border: 1px solid; border-radius: 8px; cursor: pointer; padding: 11px 16px; min-width: 130px; }
+.fw-prompt-copy:hover { color: white; background: var(--blue); }
+.fw-learn textarea { grid-column: 1 / -1; width: 100%; font: inherit; }
+@media (max-width: 860px) {
+  .fw-hero .fw-learn { grid-template-columns: 1fr; justify-items: start; }
+  .fw-learn blockquote { font-size: 16px; }
+}
 .fw-ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
 .fw-install { display: inline-flex; align-items: center; gap: 14px; margin-top: 14px; border: 1px solid var(--line); border-radius: 10px; padding: 7px 7px 7px 14px; background: #fff; max-width: 100%; }
 .fw-install code { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
