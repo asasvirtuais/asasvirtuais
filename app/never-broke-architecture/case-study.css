@@ -66,7 +66,7 @@
   .nb-stats dl > div:nth-child(2n) { padding-left: 16px; border-left: 1px solid var(--line); }
 }
 
-/* /discover-while-building-it: the four tables in place of a screenshot */
+/* /discover-while-building: the four tables in place of a screenshot */
 .nb-schema { align-self: stretch; align-content: center; }
 .nb-schema ol { list-style: none; margin: 0; padding: 0; width: min(100%, 420px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; counter-reset: t; }
 .nb-schema li { counter-increment: t; position: relative; display: grid; gap: 6px; padding: 18px 16px 16px; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--blue); border-radius: 10px; box-shadow: 0 14px 28px rgba(10,10,10,.08); }

@@ -43,7 +43,7 @@ function Company() {
           <aside>240 commits · {t('50 schema changes', '50 alterações no modelo de dados')}</aside>
           <span>{t('Read the case study', 'Ler o estudo de caso')} →</span>
         </a>
-        <a href="/discover-while-building-it">
+        <a href="/discover-while-building">
           <small>Quick Roleplays</small>
           <h3>{t('Discovering the product', 'Descoberta do produto')}</h3>
           <p>{t('Then we did it again, this time focusing on feature discovery. We tested features in production, decided which ones to keep and shipped Quick Roleplays in five days.', 'Repetimos a experiência, desta vez para descobrir quais funcionalidades fariam parte do produto. Testamos cada uma em produção, decidimos quais manter e lançamos o Quick Roleplays em cinco dias.')}</p>
